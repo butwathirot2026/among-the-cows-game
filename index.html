@@ -60,6 +60,40 @@
     <p id="status">กำลังเชื่อมต่อ LINE...</p>
     <p id="customer"></p>
 
+    
+<div id="farmSection" hidden>
+  <hr>
+
+  <h2>🐮 MY LITTLE FARM</h2>
+
+  <div style="font-size:90px; margin:20px;">
+    🐮
+  </div>
+
+  <h3 id="farmCowName">MOO MOO</h3>
+
+  <p id="farmLevel">LEVEL 1</p>
+
+  <p id="farmExp">0 EXP</p>
+
+  <div style="
+    background:#171613;
+    border-radius:20px;
+    height:12px;
+    overflow:hidden;
+    margin:15px 0;
+  ">
+    <div id="expBar" style="
+      background:#C6A77B;
+      width:0%;
+      height:12px;
+    "></div>
+  </div>
+
+  <p>GOOD BEEF. GOOD MOOD.</p>
+</div>
+
+
     <button id="loginButton" hidden onclick="startLogin()">
       เข้าสู่ระบบด้วย LINE
     </button>
@@ -216,6 +250,61 @@ if (!idToken) {
     status.textContent = "เกิดข้อผิดพลาด: " + error.message;
     button.disabled = false;
     button.textContent = "บันทึกชื่อวัว";
+  }
+}
+
+    
+async function loadCowProfile() {
+  const status = document.getElementById("status");
+
+  try {
+    const idToken = liff.getIDToken();
+
+    if (!idToken) {
+      throw new Error("ไม่พบ LINE ID Token");
+    }
+
+    const response = await fetch(
+      "https://script.google.com/macros/s/AKfycbzfCU76qAcoYV0kBUFRKwYYTrYT6_RaxeBfiI059_jmDVTedRcxE7m3kEPMaEIh4gUqbA/exec",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify({
+          action: "getProfile",
+          idToken: idToken
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!result.success || !result.hasCow) {
+      return false;
+    }
+
+    document.getElementById("farmCowName").textContent =
+      result.cowName || "วัวของคุณ";
+
+    document.getElementById("farmLevel").textContent =
+      "LEVEL " + result.level;
+
+    document.getElementById("farmExp").textContent =
+      result.exp + " EXP";
+
+    document.getElementById("farmSection").hidden = false;
+    document.getElementById("adoptButton").hidden = true;
+    document.getElementById("nameSection").hidden = true;
+
+    status.textContent = "ยินดีต้อนรับกลับฟาร์ม!";
+
+    return true;
+
+  } catch (error) {
+    console.error(error);
+    status.textContent = "โหลดข้อมูลวัวไม่สำเร็จ: " + error.message;
+    return false;
   }
 }
 
