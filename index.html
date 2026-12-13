@@ -99,7 +99,13 @@ async function adoptCow() {
     button.disabled = true;
     button.textContent = "กำลังรับวัว...";
 
-    const idToken = liff.getIDToken();
+   await liff.getProfile();
+
+const idToken = liff.getIDToken();
+
+if (!idToken) {
+  throw new Error("ไม่สามารถสร้าง LINE ID Token ใหม่ได้ กรุณาเข้าสู่ระบบอีกครั้ง");
+}
 
     if (!idToken) {
       throw new Error("ไม่พบ LINE ID Token");
@@ -165,7 +171,13 @@ async function adoptCow() {
     button.disabled = true;
     button.textContent = "กำลังบันทึก...";
 
-    const idToken = liff.getIDToken();
+   await liff.getProfile();
+
+const idToken = liff.getIDToken();
+
+if (!idToken) {
+  throw new Error("ไม่สามารถสร้าง LINE ID Token ใหม่ได้ กรุณาเข้าสู่ระบบอีกครั้ง");
+}
 
     const response = await fetch(
       "https://script.google.com/macros/s/AKfycbzfCU76qAcoYV0kBUFRKwYYTrYT6_RaxeBfiI059_jmDVTedRcxE7m3kEPMaEIh4gUqbA/exec",
