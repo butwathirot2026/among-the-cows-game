@@ -342,7 +342,11 @@ if (!idToken) {
     document.getElementById("customer").textContent =
       "สวัสดีคุณ " + profile.displayName;
 
-    document.getElementById("adoptButton").hidden = false;
+    const hasCow = await loadCowProfile();
+
+if (!hasCow) {
+  document.getElementById("adoptButton").hidden = false;
+}
 
   } catch (error) {
     console.error("LIFF ERROR:", error);
