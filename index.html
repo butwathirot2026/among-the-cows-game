@@ -121,6 +121,8 @@ async function adoptCow() {
 
     const result = await response.json();
 
+    console.log("ADOPT RESULT:", result);
+
     if (!result.success) {
       throw new Error(result.message || "รับวัวไม่สำเร็จ");
     }
