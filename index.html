@@ -128,30 +128,39 @@ async function adoptCow() {
 
 
     async function initLIFF() {
-      const status = document.getElementById("status");
+  const status = document.getElementById("status");
 
-      try {
-        await liff.init({ liffId: LIFF_ID });
+  try {
+    status.textContent = "กำลังโหลด LINE SDK...";
 
-        if (!liff.isLoggedIn()) {
-          status.textContent = "กรุณาเข้าสู่ระบบ LINE";
-          document.getElementById("loginButton").hidden = false;
-          return;
-        }
-
-        status.textContent = "เชื่อมต่อ LINE สำเร็จแล้ว!";
-        const profile = await liff.getProfile();
-
-        document.getElementById("customer").textContent =
-          "สวัสดีคุณ " + profile.displayName;
-
-        document.getElementById("adoptButton").hidden = false;
-
-      } catch (error) {
-        status.textContent = "เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่";
-        console.error(error);
-      }
+    if (typeof liff === "undefined") {
+      throw new Error("โหลด LINE SDK ไม่สำเร็จ");
     }
+
+    status.textContent = "กำลังเริ่มต้น LIFF...";
+
+    await liff.init({ liffId: LIFF_ID });
+
+    if (!liff.isLoggedIn()) {
+      status.textContent = "กรุณาเข้าสู่ระบบ LINE";
+      document.getElementById("loginButton").hidden = false;
+      return;
+    }
+
+    status.textContent = "เชื่อมต่อ LINE สำเร็จแล้ว!";
+
+    const profile = await liff.getProfile();
+
+    document.getElementById("customer").textContent =
+      "สวัสดีคุณ " + profile.displayName;
+
+    document.getElementById("adoptButton").hidden = false;
+
+  } catch (error) {
+    console.error("LIFF ERROR:", error);
+    status.textContent = "ผิดพลาด: " + error.message;
+  }
+}
 
     function startLogin() {
       liff.login();
