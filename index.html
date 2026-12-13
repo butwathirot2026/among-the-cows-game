@@ -236,6 +236,12 @@ if (!idToken) {
 
     const profile = await liff.getProfile();
 
+    const idToken = liff.getIDToken();
+
+if (!idToken) {
+  throw new Error("ไม่พบ LINE ID Token กรุณาเข้าสู่ระบบใหม่");
+}
+
     document.getElementById("customer").textContent =
       "สวัสดีคุณ " + profile.displayName;
 
