@@ -74,6 +74,59 @@
   <script>
     const LIFF_ID = "2013156469-8S7koNFT";
 
+    ```
+async function adoptCow() {
+  const button = document.getElementById("adoptButton");
+  const status = document.getElementById("status");
+
+  try {
+    button.disabled = true;
+    button.textContent = "กำลังรับวัว...";
+
+    const idToken = liff.getIDToken();
+
+    if (!idToken) {
+      throw new Error("ไม่พบ LINE ID Token");
+    }
+
+    const response = await fetch(
+      "https://script.google.com/macros/s/AKfycbz5XT9ZrhLdiAiHVcClujKWHt_2y6Wn9Ms75CmtXNavT7ev9-HVLOBLMfL5OvoK-umeIg/exec",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify({
+          action: "adopt",
+          idToken: idToken
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error(result.message || "รับวัวไม่สำเร็จ");
+    }
+
+    status.textContent = result.isNew
+      ? "🐮 รับวัวตัวแรกสำเร็จแล้ว!"
+      : "ยินดีต้อนรับกลับมาที่ฟาร์ม";
+
+    button.textContent = "รับวัวเรียบร้อย";
+
+    document.getElementById("customer").textContent =
+      result.cowName || "วัวของคุณ";
+
+  } catch (error) {
+    console.error(error);
+    status.textContent = "เกิดข้อผิดพลาด: " + error.message;
+    button.disabled = false;
+    button.textContent = "ลองรับวัวอีกครั้ง";
+  }
+}  ใส่ตรงไหน
+```
+
     async function initLIFF() {
       const status = document.getElementById("status");
 
