@@ -92,6 +92,8 @@
         document.getElementById("customer").textContent =
           "สวัสดีคุณ " + profile.displayName;
 
+        document.getElementById("adoptButton").hidden = false;
+
       } catch (error) {
         status.textContent = "เชื่อมต่อไม่สำเร็จ กรุณาลองใหม่";
         console.error(error);
