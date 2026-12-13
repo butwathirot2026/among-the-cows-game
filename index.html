@@ -103,6 +103,14 @@ async function adoptCow() {
 
 const idToken = liff.getIDToken();
 
+    const payload = JSON.parse(
+  atob(idToken.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))
+);
+
+console.log("TOKEN ISSUED:", new Date(payload.iat * 1000));
+console.log("TOKEN EXPIRES:", new Date(payload.exp * 1000));
+console.log("CURRENT TIME:", new Date());
+
 if (!idToken) {
   throw new Error("ไม่สามารถสร้าง LINE ID Token ใหม่ได้ กรุณาเข้าสู่ระบบอีกครั้ง");
 }
