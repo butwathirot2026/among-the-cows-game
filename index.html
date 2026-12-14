@@ -782,6 +782,7 @@ const hatBrim = new THREE.Mesh(
 
 hatBrim.rotation.x = Math.PI / 2;
 cowboyHat.add(hatBrim);
+    console.log("BRIM:", hatBrim.geometry.parameters);
 
 // ตัวหมวก
 const hatTop = new THREE.Mesh(
@@ -792,6 +793,7 @@ const hatTop = new THREE.Mesh(
 hatTop.rotation.x = Math.PI / 2;
 hatTop.position.z = 0.13;
 cowboyHat.add(hatTop);
+    console.log("TOP:", hatTop.geometry.parameters);
 
 // ปรับขนาดและตำแหน่งเพื่อทดสอบ
 cowboyHat.scale.setScalar(2);
