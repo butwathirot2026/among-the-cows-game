@@ -717,6 +717,34 @@ if (container) {
     // จัดวัวให้อยู่กลางจอ
     cow.position.sub(center);
 
+    // ระบบลากหมุนวัว 360 องศา
+let isDragging = false;
+let previousX = 0;
+
+renderer.domElement.addEventListener("pointerdown", function (event) {
+  isDragging = true;
+  previousX = event.clientX;
+  renderer.domElement.setPointerCapture(event.pointerId);
+});
+
+renderer.domElement.addEventListener("pointermove", function (event) {
+  if (!isDragging) return;
+
+  const deltaX = event.clientX - previousX;
+
+  cow.rotation.z -= deltaX * 0.01;
+
+  previousX = event.clientX;
+});
+
+renderer.domElement.addEventListener("pointerup", function () {
+  isDragging = false;
+});
+
+renderer.domElement.addEventListener("pointercancel", function () {
+  isDragging = false;
+});
+
     // คำนวณระยะกล้องให้เห็นวัวทั้งตัว
     const maxSize = Math.max(size.x, size.y, size.z);
     const distance = (maxSize / 2) /
