@@ -716,12 +716,7 @@ if (container) {
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3());
 
-    // จัดตำแหน่งเงาให้อยู่ใต้เท้า
-const cowBox = new THREE.Box3().setFromObject(cow);
-const cowBottom = cowBox.min.z;
-
-cowShadow.position.set(0, 0, cowBottom - 0.01);
-cowShadow.scale.set(size.x * 0.38, size.y * 0.16, 1);
+    
 
     // จัดวัวให้อยู่กลางจอ
     cow.position.sub(center);
