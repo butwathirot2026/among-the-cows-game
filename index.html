@@ -946,7 +946,7 @@ cow.position.z =
 if (isPetting) {
   pettingTime += 0.05;
 
-  const petMotion = Math.sin(pettingTime * 8) * 0.06;
+ const petMotion = Math.sin(pettingTime * 3) * 0.015;
 
   cow.rotation.x =
     idleBaseRotationX + petMotion;
