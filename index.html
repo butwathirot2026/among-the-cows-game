@@ -725,6 +725,8 @@ if (container) {
   function (gltf) {
     const cow = gltf.scene;
 
+    console.log("COW MODEL LOADED");
+
   cow.traverse(obj => {
   if (obj.name) {
     console.log("PART:", obj.name);
