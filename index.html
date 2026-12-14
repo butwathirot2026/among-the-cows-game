@@ -12,25 +12,47 @@
     * { box-sizing: border-box; }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background: #171613;
-      color: #E9E0D0;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
+  margin: 0;
+  min-height: 100vh;
+
+  background:
+    linear-gradient(
+      rgba(23, 22, 19, 0.35),
+      rgba(23, 22, 19, 0.55)
+    ),
+    url("https://cdn.phototourl.com/anon/2026-12-14-14ce52a6-3cf2-4b81-bd71-5574abe7fa87.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  color: #E9E0D0;
+  font-family: Arial, sans-serif;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 24px;
+  text-align: center;
+}
 
     .game {
-      width: 100%;
-      max-width: 420px;
-      padding: 32px 24px;
-      background: #393329;
-      border: 1px solid #C6A77B;
-      border-radius: 20px;
-    }
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 24px;
+
+  background: rgba(35, 30, 24, 0.78);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(198, 167, 123, 0.65);
+  border-radius: 20px;
+
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
 
     h1 { color: #C6A77B; letter-spacing: 2px; }
     .cow { font-size: 90px; margin: 24px; }
