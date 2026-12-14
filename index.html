@@ -750,6 +750,11 @@ if (container) {
 
     // บันทึกท่ายืนเริ่มต้น
 const idleBasePosition = cow.position.clone();
+
+    // ระบบตอบสนองเมื่อลูบหัว
+let isPetting = false;
+let pettingTime = 0;
+    
 const idleBaseRotationX = cow.rotation.x;
 
     // สร้างจุดหมุนหาง
@@ -847,6 +852,12 @@ const cowBaseScale = cow.scale.clone();
 let isDragging = false;
 let previousX = 0;
 
+ // ตรวจจับการลูบวัว
+renderer.domElement.addEventListener("pointerdown", function (event) {
+  isPetting = true;
+  pettingTime = 0;
+});   
+
 renderer.domElement.addEventListener("pointerdown", function (event) {
   isDragging = true;
   previousX = event.clientX;
@@ -861,6 +872,15 @@ renderer.domElement.addEventListener("pointermove", function (event) {
   cow.rotation.z += deltaX * 0.01;
 
   previousX = event.clientX;
+});
+
+    // หยุดการลูบเมื่อปล่อยนิ้วหรือเมาส์
+renderer.domElement.addEventListener("pointerup", function () {
+  isPetting = false;
+});
+
+renderer.domElement.addEventListener("pointercancel", function () {
+  isPetting = false;
 });
 
 renderer.domElement.addEventListener("pointerup", function () {
@@ -919,6 +939,16 @@ cow.rotation.x =
 // ท่ายืนรอ: ขยับขึ้นลงเล็กน้อย
 cow.position.z =
   idleBasePosition.z + Math.sin(tailTime * 1.8) * 0.008;
+
+     // วัวตอบสนองเมื่อลูบหัว
+if (isPetting) {
+  pettingTime += 0.05;
+
+  const petMotion = Math.sin(pettingTime * 8) * 0.06;
+
+  cow.rotation.x =
+    idleBaseRotationX + petMotion;
+}
 
   let blinkScale = 1;
 
