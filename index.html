@@ -725,6 +725,16 @@ if (container) {
   function (gltf) {
     const cow = gltf.scene;
 
+    console.log("MODEL TREE:");
+cow.traverse(obj => {
+  console.log(
+    obj.type,
+    obj.name,
+    obj.position.toArray(),
+    obj.scale.toArray()
+  );
+});
+
     cow.traverse(obj => {
   if (obj.name) {
     console.log("MODEL PART:", obj.name);
