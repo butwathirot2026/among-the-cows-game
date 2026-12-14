@@ -732,7 +732,7 @@ renderer.domElement.addEventListener("pointermove", function (event) {
 
   const deltaX = event.clientX - previousX;
 
-  cow.rotation.z -= deltaX * 0.01;
+  cow.rotation.z += deltaX * 0.01;
 
   previousX = event.clientX;
 });
