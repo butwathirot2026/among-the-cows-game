@@ -174,26 +174,95 @@ input:focus {
   color: #E2C69A;
 }
 
-.cow-status p {
-  margin: 5px 0;
-  font-size: 13px;
+
+/* กล่องข้อมูลวัว */
+.cow-status {
+  position: absolute;
+  top: 25px;
+  left: 20px;
+  z-index: 2;
+  width: 220px;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(255, 248, 235, 0.94);
+  color: #493522;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+  text-align: left;
 }
 
-/* แถบ EXP */
+/* ส่วนโปรไฟล์วัว */
+.cow-profile {
+  padding: 8px 10px 12px;
+}
+
+.profile-label {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: #A9824F;
+}
+
+.cow-profile h3 {
+  margin: 5px 0 9px;
+  font-size: 21px;
+  color: #493522;
+}
+
+/* ป้าย LEVEL */
+.level-badge {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: #E8D2AD;
+  color: #654622;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* กล่อง EXP แยก */
+.exp-card {
+  padding: 11px;
+  border-radius: 13px;
+  background: #F0E3CE;
+}
+
+.exp-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: bold;
+  color: #795A36;
+}
+
+#farmExp {
+  font-size: 11px;
+  color: #493522;
+}
+
 .exp-container {
   height: 9px;
   margin-top: 10px;
   overflow: hidden;
   border-radius: 20px;
-  background: rgba(255,255,255,0.25);
+  background: #D5C2A5;
 }
 
 #expBar {
   width: 0%;
   height: 100%;
   border-radius: 20px;
-  background: #E2C69A;
+  background: linear-gradient(90deg, #B68A4F, #E5BD78);
 }
+
+.exp-card p {
+  margin: 8px 0 0;
+  font-size: 10px;
+  color: #8B765C;
+}
+
 
 /* ชื่อฟาร์ม */
 .farm-title {
@@ -290,17 +359,25 @@ body:has(.game.farm-mode) {
   </section>
 
  <!-- หน้าฟาร์ม -->
-<section id="farmPage" hidden>
-
-  <!-- ข้อมูลวัวมุมบนซ้าย -->
-  <div class="cow-status">
-    <h3 id="farmCowName">MOO MOO</h3>
-    <p id="farmLevel">LEVEL 1</p>
-    <p id="farmExp">0 EXP</p>
-
-    <div class="exp-container">
-      <div id="expBar"></div>
+ <div class="cow-profile">
+      <span class="profile-label">MY LITTLE COW</span>
+      <h3 id="farmCowName">MOO MOO</h3>
+      <span class="level-badge" id="farmLevel">LEVEL 1</span>
     </div>
+
+    <div class="exp-card">
+      <div class="exp-heading">
+        <span>⭐ EXPERIENCE</span>
+        <span id="farmExp">0 EXP</span>
+      </div>
+
+      <div class="exp-container">
+        <div id="expBar"></div>
+      </div>
+
+      <p>เก็บ EXP เพื่อเพิ่ม Level</p>
+    </div>
+
   </div>
 
   <!-- ชื่อฟาร์ม -->
