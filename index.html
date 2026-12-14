@@ -799,6 +799,15 @@ cowboyHat.position.set(
 );
 
 cow.add(cowboyHat);
+
+    const testBall = new THREE.Mesh(
+  new THREE.SphereGeometry(0.3, 32, 32),
+  new THREE.MeshBasicMaterial({ color: 0xff0000 })
+);
+
+testBall.position.set(0, 0, 0);
+cow.add(testBall);
+    
     cowboyHat.position.set(0, 0, 0);
 cowboyHat.scale.setScalar(1);
 
