@@ -703,26 +703,40 @@ if (container) {
 
   const loader = new GLTFLoader();
 
-  loader.load(
-    "./my_little_cow_base.glb",
-    function (gltf) {
-      const cow = gltf.scene;
-      scene.add(cow);
+ loader.load(
+  "./my_little_cow_base.glb",
+  function (gltf) {
+    const cow = gltf.scene;
+    scene.add(cow);
 
-      cow.position.set(0, 0, 0);
+    // คำนวณขนาดโมเดล
+    const box = new THREE.Box3().setFromObject(cow);
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
 
-      function animate() {
-        requestAnimationFrame(animate);
-        renderer.render(scene, camera);
-      }
+    // จัดวัวให้อยู่กลางจอ
+    cow.position.sub(center);
 
-      animate();
-    },
-    undefined,
-    function (error) {
-      console.error("โหลดโมเดลวัวไม่สำเร็จ:", error);
+    // คำนวณระยะกล้องให้เห็นวัวทั้งตัว
+    const maxSize = Math.max(size.x, size.y, size.z);
+    const distance = (maxSize / 2) /
+      Math.tan(THREE.MathUtils.degToRad(35 / 2)) * 1.5;
+
+    camera.position.set(0, distance, maxSize * 0.15);
+    camera.lookAt(0, 0, 0);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      renderer.render(scene, camera);
     }
-  );
+
+    animate();
+  },
+  undefined,
+  function (error) {
+    console.error("โหลดโมเดลวัวไม่สำเร็จ:", error);
+  }
+);
 
  const resizeObserver = new ResizeObserver(function () {
   const width = container.clientWidth;
