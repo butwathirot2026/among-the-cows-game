@@ -152,6 +152,12 @@ input:focus {
   min-height: 100vh;
   padding: 20px;
   overflow: hidden;
+
+  background-image: var(--farm-background);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 1s ease;
 }
 
 
@@ -423,6 +429,38 @@ body:has(.game.farm-mode) {
 
   <script>
     const LIFF_ID = "2013156469-8S7koNFT";
+
+    
+// เปลี่ยนภาพพื้นหลังฟาร์มตามเวลาประเทศไทย
+function updateFarmBackground() {
+  const time = new Date().toLocaleTimeString("en-GB", {
+    timeZone: "Asia/Bangkok",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  });
+
+  const [hour, minute] = time.split(":").map(Number);
+  const currentTime = hour * 60 + minute;
+
+  let background;
+
+  if (currentTime >= 330 && currentTime < 1020) {
+    background = "url('https://cdn.phototourl.com/anon/2026-12-14-7af548f1-1e51-4319-bd90-52b141a47a0a.jpg')";
+  } else if (currentTime >= 1020 && currentTime < 1110) {
+    background = "url('https://cdn.phototourl.com/anon/2026-12-14-a25eb3d5-435c-422e-af9e-72ed206fb216.jpg')";
+  } else {
+    background = "url('https://cdn.phototourl.com/anon/2026-12-14-ac64e658-0da1-4e6a-94da-37009b4feb0a.jpg')";
+  }
+
+  document.getElementById("farmPage").style.setProperty(
+    "--farm-background",
+    background
+  );
+}
+
+updateFarmBackground();
+setInterval(updateFarmBackground, 60000);
 
     
 function showPage(page) {
