@@ -762,50 +762,45 @@ cow.traverse(obj => {
     // จัดวัวให้อยู่กลางจอ
     cow.position.sub(center);
 
-    // ===== หมวกคาวบอย 3D =====
+   // ===== หมวกคาวบอย 3D =====
 const cowboyHat = new THREE.Group();
-
-// ปีกหมวก
-const hatBrimGeometry = new THREE.CylinderGeometry(
-  0.32, 0.32, 0.035, 32
-);
 
 const hatMaterial = new THREE.MeshStandardMaterial({
   color: 0x8B542F,
   roughness: 0.85
 });
 
+// ปีกหมวก
 const hatBrim = new THREE.Mesh(
-  hatBrimGeometry,
+  new THREE.CylinderGeometry(0.32, 0.32, 0.035, 32),
   hatMaterial
 );
 
+hatBrim.rotation.x = Math.PI / 2;
 cowboyHat.add(hatBrim);
 
 // ตัวหมวก
-const hatTopGeometry = new THREE.CylinderGeometry(
-  0.15, 0.19, 0.24, 32
-);
-
 const hatTop = new THREE.Mesh(
-  hatTopGeometry,
+  new THREE.CylinderGeometry(0.15, 0.19, 0.24, 32),
   hatMaterial
 );
 
-hatTop.position.y = 0.13;
+hatTop.rotation.x = Math.PI / 2;
+hatTop.position.z = 0.13;
 cowboyHat.add(hatTop);
+
+// ปรับขนาดและตำแหน่ง
+cowboyHat.scale.setScalar(size.z * 0.7);
 
 cowboyHat.position.set(
   0,
   0,
-  size.z * 0.65
+  size.z * 0.45
 );
 
-cowboyHat.scale.setScalar(2);
-
 cow.add(cowboyHat);
-    console.log("HAT ADDED:", cowboyHat.position);
-console.log("COW SIZE:", size);
+
+console.log("HAT ADDED");
 
     
 
