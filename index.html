@@ -787,6 +787,9 @@ eyeParts.forEach(eye => {
 
 const blinkClock = new THREE.Clock();
 
+    // บันทึกขนาดตัววัวก่อนเริ่มหายใจ
+const cowBaseScale = cow.scale.clone();
+
     // ระบบลากหมุนวัว 360 องศา
 let isDragging = false;
 let previousX = 0;
@@ -835,6 +838,11 @@ if (tailPivot) {
   tailPivot.rotation.z =
     Math.sin(tailTime * 3) * 0.22;
 }
+
+     // ระบบหายใจเบา ๆ
+const breathe = 1 + Math.sin(tailTime * 2) * 0.006;
+
+cow.scale.copy(cowBaseScale).multiplyScalar(breathe);
 
   let blinkScale = 1;
 
