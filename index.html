@@ -717,6 +717,10 @@ if (container) {
     // จัดวัวให้อยู่กลางจอ
     cow.position.sub(center);
 
+    // บันทึกท่ายืนเริ่มต้น
+const idleBasePosition = cow.position.clone();
+const idleBaseRotationX = cow.rotation.x;
+
     // สร้างจุดหมุนหาง
 const tailNames = [
   "Tail_base_shaft",
@@ -843,6 +847,14 @@ if (tailPivot) {
 const breathe = 1 + Math.sin(tailTime * 2) * 0.006;
 
 cow.scale.copy(cowBaseScale).multiplyScalar(breathe);
+
+     // ท่ายืนรอ: โยกตัวเบา ๆ
+cow.rotation.x =
+  idleBaseRotationX + Math.sin(tailTime * 1.2) * 0.025;
+
+// ท่ายืนรอ: ขยับขึ้นลงเล็กน้อย
+cow.position.z =
+  idleBasePosition.z + Math.sin(tailTime * 1.8) * 0.008;
 
   let blinkScale = 1;
 
