@@ -765,9 +765,9 @@ cow.traverse(obj => {
    // ===== หมวกคาวบอย 3D =====
 const cowboyHat = new THREE.Group();
 
-const hatMaterial = new THREE.MeshStandardMaterial({
-  color: 0x8B542F,
-  roughness: 0.85
+const hatMaterial = new THREE.MeshBasicMaterial({
+  color: 0xffaa00,
+  side: THREE.DoubleSide
 });
 
 // ปีกหมวก
