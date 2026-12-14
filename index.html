@@ -795,12 +795,13 @@ const hatTop = new THREE.Mesh(
 hatTop.position.y = 0.13;
 cowboyHat.add(hatTop);
 
-// วางหมวกไว้เหนือหัววัว
 cowboyHat.position.set(
   0,
   0,
-  size.z * 0.42
+  size.z * 0.65
 );
+
+cowboyHat.scale.setScalar(2);
 
 cow.add(cowboyHat);
     console.log("HAT ADDED:", cowboyHat.position);
