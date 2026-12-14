@@ -717,6 +717,51 @@ if (container) {
     // จัดวัวให้อยู่กลางจอ
     cow.position.sub(center);
 
+    // สร้างจุดหมุนหาง
+const tailNames = [
+  "Tail_base_shaft",
+  "Tail_base_end_a",
+  "Tail_base_end_b",
+  "Tail_tip_shaft",
+  "Tail_tip_end_a",
+  "Tail_tip_end_b",
+  "Tail_tuft"
+];
+
+const tailParts = tailNames
+  .map(name => cow.getObjectByName(name))
+  .filter(Boolean);
+
+const tailBase = cow.getObjectByName("Tail_base_shaft");
+
+let tailPivot = null;
+
+if (tailBase && tailParts.length === 7) {
+  cow.updateMatrixWorld(true);
+
+  const tailBox = new THREE.Box3()
+    .setFromObject(tailBase);
+
+  const pivotWorld = tailBox.getCenter(
+    new THREE.Vector3()
+  );
+
+  const pivotLocal = cow.worldToLocal(pivotWorld);
+
+  tailPivot = new THREE.Group();
+  tailPivot.position.copy(pivotLocal);
+
+  cow.add(tailPivot);
+
+  tailParts.forEach(part => {
+    tailPivot.attach(part);
+  });
+
+  console.log("สร้างจุดหมุนหางสำเร็จ");
+} else {
+  console.warn("ตรวจสอบชิ้นส่วนหางไม่ครบ");
+}
+
     // ระบบกระพริบตาอัตโนมัติ
 const eyeNames = [
   "Eye_white",
@@ -782,6 +827,14 @@ renderer.domElement.addEventListener("pointercancel", function () {
   requestAnimationFrame(animate);
 
   const t = blinkClock.getElapsedTime() % 4.2;
+
+     // ระบบแกว่งหางอัตโนมัติ
+const tailTime = blinkClock.getElapsedTime();
+
+if (tailPivot) {
+  tailPivot.rotation.z =
+    Math.sin(tailTime * 3) * 0.22;
+}
 
   let blinkScale = 1;
 
