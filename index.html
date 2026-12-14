@@ -725,7 +725,7 @@ if (container) {
   function (gltf) {
     const cow = gltf.scene;
 
-    cow.traverse(obj => {
+   cow.traverse(obj => {
   if (/ear/i.test(obj.name)) {
     console.log("EAR NAME:", obj.name);
   }
