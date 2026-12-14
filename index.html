@@ -1001,13 +1001,64 @@ renderer.domElement.addEventListener("pointercancel", function () {
     camera.position.set(0, distance, maxSize * 0.15);
     camera.lookAt(0, 0, 0);
 
+    // ===== ระบบอารมณ์ลูกวัว =====
+let cowMood = "HAPPY";
+let moodStartTime = Date.now();
+let lastInteractionTime = Date.now();
+let moodDuration = 30000;
+
    function animate() {
   requestAnimationFrame(animate);
 
   const t = blinkClock.getElapsedTime() % 4.2;
 
+     // ตรวจสอบอารมณ์ทุก 1 วินาที
+if (!window.moodCheckTime) {
+  window.moodCheckTime = 0;
+}
+
      // ระบบแกว่งหางอัตโนมัติ
 const tailTime = blinkClock.getElapsedTime();
+
+     
+// ===== เปลี่ยนอารมณ์ตามเวลา =====
+
+     const now = Date.now();
+
+if (now - window.moodCheckTime >= 1000) {
+  window.moodCheckTime = now;
+// ===== เปลี่ยนอารมณ์ตามเวลาและพฤติกรรม =====
+
+
+const hour = Number(
+  new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Bangkok",
+    hour: "2-digit",
+    hourCycle: "h23"
+  }).format(new Date())
+);
+
+// ถ้ากำลังลูบวัว ให้ถือว่ามีปฏิสัมพันธ์
+if (isPetting && cowMood !== "SLEEPY") {
+  lastInteractionTime = now;
+}
+
+const inactiveTime = now - lastInteractionTime;
+
+if (hour >= 22 || hour < 6) {
+  cowMood = "SLEEPY";
+}
+else if (inactiveTime >= 120000) {
+  cowMood = "SAD";
+}
+else if (inactiveTime >= 30000) {
+  cowMood = "CURIOUS";
+}
+else {
+  cowMood = "HAPPY";
+}
+}
+
 
 if (tailPivot) {
   tailPivot.rotation.z =
@@ -1034,14 +1085,39 @@ const breathe = 1 + Math.sin(tailTime * 2) * 0.006;
 
 cow.scale.copy(cowBaseScale).multiplyScalar(breathe);
 
-     // ท่ายืนรอ: โยกตัวเบา ๆ
-cow.rotation.x =
-  idleBaseRotationX + Math.sin(tailTime * 1.2) * 0.025;
+     
 
-// ท่ายืนรอ: ขยับขึ้นลงเล็กน้อย
-cow.position.z =
-  idleBasePosition.z + Math.sin(tailTime * 1.8) * 0.008;
 
+
+    // ท่าทางพื้นฐานและท่าทางตามอารมณ์
+if (cowMood === "HAPPY") {
+  cow.rotation.x =
+    idleBaseRotationX + Math.sin(tailTime * 1.2) * 0.025;
+
+  cow.position.z =
+    idleBasePosition.z + Math.sin(tailTime * 1.8) * 0.008;
+}
+else if (cowMood === "SLEEPY") {
+  cow.rotation.x =
+    idleBaseRotationX + Math.sin(tailTime * 0.8) * 0.06;
+
+  cow.position.z =
+    idleBasePosition.z - 0.025;
+}
+else if (cowMood === "CURIOUS") {
+  cow.rotation.x =
+    idleBaseRotationX + Math.sin(tailTime * 1.5) * 0.045;
+
+  cow.position.z =
+    idleBasePosition.z + Math.sin(tailTime * 1.8) * 0.008;
+}
+else if (cowMood === "SAD") {
+  cow.rotation.x =
+    idleBaseRotationX - 0.05;
+
+  cow.position.z =
+    idleBasePosition.z - 0.01;
+}
      // วัวตอบสนองเมื่อลูบหัว
 if (isPetting) {
   pettingTime += 0.05;
