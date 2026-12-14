@@ -665,6 +665,76 @@ if (hasCow) {
 
     
   </script>
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js";
+
+const container = document.getElementById("cowViewer");
+
+if (container) {
+  const scene = new THREE.Scene();
+
+  const camera = new THREE.PerspectiveCamera(
+    35,
+    container.clientWidth / container.clientHeight,
+    0.1,
+    100
+  );
+
+  camera.position.set(0, 4, 2.5);
+  camera.up.set(0, 0, 1);
+  camera.lookAt(0, 0, 1.5);
+
+  const renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: true
+  });
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  container.appendChild(renderer.domElement);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 1.8));
+
+  const light = new THREE.DirectionalLight(0xffffff, 2);
+  light.position.set(3, 4, 6);
+  scene.add(light);
+
+  const loader = new GLTFLoader();
+
+  loader.load(
+    "./my_little_cow_base.glb",
+    function (gltf) {
+      const cow = gltf.scene;
+      scene.add(cow);
+
+      cow.position.set(0, 0, 0);
+
+      function animate() {
+        requestAnimationFrame(animate);
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    },
+    undefined,
+    function (error) {
+      console.error("โหลดโมเดลวัวไม่สำเร็จ:", error);
+    }
+  );
+
+  window.addEventListener("resize", function () {
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height);
+  });
+}
+</script>
+  
 </body>
 </html>
 
