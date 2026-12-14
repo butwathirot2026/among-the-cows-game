@@ -709,10 +709,38 @@ if (container) {
     const cow = gltf.scene;
     scene.add(cow);
 
+    // เงาวงรีใต้เท้าลูกวัว
+const shadowGeometry = new THREE.CircleGeometry(1, 64);
+
+const shadowMaterial = new THREE.MeshBasicMaterial({
+  color: 0x000000,
+  transparent: true,
+  opacity: 0.18,
+  depthWrite: false
+});
+
+const cowShadow = new THREE.Mesh(
+  shadowGeometry,
+  shadowMaterial
+);
+
+cowShadow.rotation.x = 0;
+cowShadow.scale.set(0.85, 0.32, 1);
+cowShadow.position.set(0, 0, 0.01);
+
+scene.add(cowShadow);
+
     // คำนวณขนาดโมเดล
     const box = new THREE.Box3().setFromObject(cow);
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3());
+
+    // จัดตำแหน่งเงาให้อยู่ใต้เท้า
+const cowBox = new THREE.Box3().setFromObject(cow);
+const cowBottom = cowBox.min.z;
+
+cowShadow.position.set(0, 0, cowBottom + 0.005);
+cowShadow.scale.set(size.x * 0.38, size.y * 0.16, 1);
 
     // จัดวัวให้อยู่กลางจอ
     cow.position.sub(center);
