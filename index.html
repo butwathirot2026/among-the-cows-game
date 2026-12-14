@@ -154,25 +154,7 @@ input:focus {
   overflow: hidden;
 }
 
-/* ข้อมูลวัวมุมบนซ้าย */
-.cow-status {
-  position: absolute;
-  top: 25px;
-  left: 20px;
-  z-index: 2;
-  width: 155px;
-  padding: 14px;
-  border-radius: 14px;
-  background: rgba(25, 22, 17, 0.65);
-  color: #F5EBDD;
-  backdrop-filter: blur(5px);
-}
 
-.cow-status h3 {
-  margin: 0 0 8px;
-  font-size: 19px;
-  color: #E2C69A;
-}
 
 
 /* กล่องข้อมูลวัว */
@@ -359,7 +341,11 @@ body:has(.game.farm-mode) {
   </section>
 
  <!-- หน้าฟาร์ม -->
- <div class="cow-profile">
+<section id="farmPage" hidden>
+
+  <div class="cow-status">
+
+    <div class="cow-profile">
       <span class="profile-label">MY LITTLE COW</span>
       <h3 id="farmCowName">MOO MOO</h3>
       <span class="level-badge" id="farmLevel">LEVEL 1</span>
@@ -380,13 +366,9 @@ body:has(.game.farm-mode) {
 
   </div>
 
-  <!-- ชื่อฟาร์ม -->
   <h2 class="farm-title">MY LITTLE FARM</h2>
 
-  <!-- วัวตรงกลาง -->
-  <div class="farm-cow">
-    🐮
-  </div>
+  <div class="farm-cow">🐮</div>
 
   <p class="farm-slogan">GOOD BEEF. GOOD MOOD.</p>
 
