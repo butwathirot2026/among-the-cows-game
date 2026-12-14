@@ -285,8 +285,16 @@ input:focus {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 110px;
-  animation: cowFloat 2s ease-in-out infinite;
+  width: min(80vw, 360px);
+  height: min(70vh, 420px);
+  z-index: 1;
+  touch-action: none;
+}
+
+.farm-cow canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* ข้อความด้านล่าง */
