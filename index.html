@@ -814,6 +814,23 @@ eyeParts.forEach(eye => {
 
 const blinkClock = new THREE.Clock();
 
+    // ระบบกระดิกหู
+const earNames = [
+  "Ear_outer",
+  "Ear_inner",
+  "Ear_outer_mirrored",
+  "Ear_inner_mirrored"
+];
+
+const earParts = earNames
+  .map(name => cow.getObjectByName(name))
+  .filter(Boolean);
+
+const earBaseRotations = earParts.map(ear => ({
+  ear: ear,
+  rotation: ear.rotation.clone()
+}));
+
     // บันทึกขนาดตัววัวก่อนเริ่มหายใจ
 const cowBaseScale = cow.scale.clone();
 
@@ -865,6 +882,17 @@ if (tailPivot) {
   tailPivot.rotation.z =
     Math.sin(tailTime * 3) * 0.22;
 }
+
+     // ระบบกระดิกหูเป็นครั้งคราว
+const earFlick =
+  Math.sin(tailTime * 5) *
+  0.10 *
+  Math.exp(-Math.pow((tailTime % 5) - 1, 2) * 5);
+
+earBaseRotations.forEach(item => {
+  item.ear.rotation.x =
+    item.rotation.x + earFlick;
+});
 
      // ระบบหายใจเบา ๆ
 const breathe = 1 + Math.sin(tailTime * 2) * 0.006;
