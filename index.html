@@ -724,6 +724,12 @@ if (container) {
   "./my_little_cow_base.glb",
   function (gltf) {
     const cow = gltf.scene;
+
+    cow.traverse(obj => {
+  if (/ear/i.test(obj.name)) {
+    console.log("EAR NAME:", obj.name);
+  }
+});
     scene.add(cow);
 
     
@@ -828,6 +834,7 @@ const earParts = earNames
 
 const earBaseRotations = earParts.map(ear => ({
   ear: ear,
+  name: ear.name,
   rotation: ear.rotation.clone()
 }));
 
@@ -883,13 +890,17 @@ if (tailPivot) {
     Math.sin(tailTime * 3) * 0.22;
 }
 
-     // ระบบกระดิกหูเป็นครั้งคราว
-const earFlick =
-  Math.sin(tailTime * 5) *
-  0.10 *
-  Math.exp(-Math.pow((tailTime % 5) - 1, 2) * 5);
-
+    // ระบบกระดิกหูซ้าย-ขวาไม่พร้อมกัน
 earBaseRotations.forEach(item => {
+  const isLeft = /mirrored/i.test(item.name);
+
+  const offset = isLeft ? 2.5 : 0;
+
+  const earFlick =
+    Math.sin((tailTime + offset) * 5) *
+    0.10 *
+    Math.exp(-Math.pow(((tailTime + offset) % 5) - 1, 2) * 5);
+
   item.ear.rotation.x =
     item.rotation.x + earFlick;
 });
