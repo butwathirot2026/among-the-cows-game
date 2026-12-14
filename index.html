@@ -144,6 +144,109 @@ input:focus {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
+
+    /* FARM PAGE LAYOUT */
+#farmPage {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+  overflow: hidden;
+}
+
+/* ข้อมูลวัวมุมบนซ้าย */
+.cow-status {
+  position: absolute;
+  top: 25px;
+  left: 20px;
+  z-index: 2;
+  width: 155px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(25, 22, 17, 0.65);
+  color: #F5EBDD;
+  backdrop-filter: blur(5px);
+}
+
+.cow-status h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  color: #E2C69A;
+}
+
+.cow-status p {
+  margin: 5px 0;
+  font-size: 13px;
+}
+
+/* แถบ EXP */
+.exp-container {
+  height: 9px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.25);
+}
+
+#expBar {
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+  background: #E2C69A;
+}
+
+/* ชื่อฟาร์ม */
+.farm-title {
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  margin: 0;
+  font-size: 23px;
+  color: #FFF4DE;
+  text-shadow: 0 2px 8px #000;
+}
+
+/* วัวตรงกลาง */
+.farm-cow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 110px;
+  animation: cowFloat 2s ease-in-out infinite;
+}
+
+/* ข้อความด้านล่าง */
+.farm-slogan {
+  position: absolute;
+  bottom: 25px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  color: #FFF4DE;
+  font-size: 14px;
+  text-shadow: 0 2px 6px #000;
+}
+
+    /* FULL SCREEN FARM */
+body:has(.game.farm-mode) {
+  display: block;
+  padding: 0;
+  text-align: center;
+}
+
+.game.farm-mode {
+  min-height: 100vh;
+  height: 100vh;
+  padding: 0;
+}
+
+#farmPage {
+  min-height: 100vh;
+  height: 100%;
+}
     
   </style>
 </head>
@@ -473,90 +576,7 @@ if (hasCow) {
 
     initLIFF();
 
-    /* FARM PAGE LAYOUT */
-#farmPage {
-  position: relative;
-  width: 100%;
-  min-height: 100vh;
-  padding: 20px;
-  overflow: hidden;
-}
-
-/* ข้อมูลวัวมุมบนซ้าย */
-.cow-status {
-  position: absolute;
-  top: 25px;
-  left: 20px;
-  z-index: 2;
-  width: 155px;
-  padding: 14px;
-  border-radius: 14px;
-  background: rgba(25, 22, 17, 0.65);
-  color: #F5EBDD;
-  backdrop-filter: blur(5px);
-}
-
-.cow-status h3 {
-  margin: 0 0 8px;
-  font-size: 19px;
-  color: #E2C69A;
-}
-
-.cow-status p {
-  margin: 5px 0;
-  font-size: 13px;
-}
-
-/* แถบ EXP */
-.exp-container {
-  height: 9px;
-  margin-top: 10px;
-  overflow: hidden;
-  border-radius: 20px;
-  background: rgba(255,255,255,0.25);
-}
-
-#expBar {
-  width: 0%;
-  height: 100%;
-  border-radius: 20px;
-  background: #E2C69A;
-}
-
-/* ชื่อฟาร์ม */
-.farm-title {
-  position: absolute;
-  top: 25px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  margin: 0;
-  font-size: 23px;
-  color: #FFF4DE;
-  text-shadow: 0 2px 8px #000;
-}
-
-/* วัวตรงกลาง */
-.farm-cow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 110px;
-  animation: cowFloat 2s ease-in-out infinite;
-}
-
-/* ข้อความด้านล่าง */
-.farm-slogan {
-  position: absolute;
-  bottom: 25px;
-  left: 0;
-  width: 100%;
-  margin: 0;
-  color: #FFF4DE;
-  font-size: 14px;
-  text-shadow: 0 2px 6px #000;
-}
+    
   </script>
 </body>
 </html>
