@@ -726,28 +726,7 @@ cowShadow.scale.set(size.x * 0.38, size.y * 0.16, 1);
     // จัดวัวให้อยู่กลางจอ
     cow.position.sub(center);
 
-    // เงานุ่มใต้เท้าลูกวัว
-const shadowGeometry = new THREE.CircleGeometry(1, 64);
-
-const shadowMaterial = new THREE.MeshBasicMaterial({
-  color: 0x000000,
-  transparent: true,
-  opacity: 0.22,
-  depthWrite: false,
-  side: THREE.DoubleSide
-});
-
-const cowShadow = new THREE.Mesh(
-  shadowGeometry,
-  shadowMaterial
-);
-
-// วางวงเงาบนระนาบพื้น XY โดยใช้ Z เป็นแกนขึ้น
-cowShadow.position.set(0, 0, -size.z / 2 - 0.015);
-cowShadow.scale.set(size.x * 0.42, size.y * 0.18, 1);
-
-scene.add(cowShadow);
-cowShadow.renderOrder = 1;
+    
 
     // บันทึกท่ายืนเริ่มต้น
 const idleBasePosition = cow.position.clone();
