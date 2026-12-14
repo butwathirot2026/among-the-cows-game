@@ -717,6 +717,31 @@ if (container) {
     // จัดวัวให้อยู่กลางจอ
     cow.position.sub(center);
 
+    // ระบบกระพริบตาอัตโนมัติ
+const eyeNames = [
+  "Eye_white",
+  "Eye_dark",
+  "Eye_glint",
+  "Eye_white_second",
+  "Eye_dark_second",
+  "Eye_glint_second"
+];
+
+const eyeParts = eyeNames
+  .map(name => cow.getObjectByName(name))
+  .filter(Boolean);
+
+eyeParts.forEach(eye => {
+  eye.geometry.computeBoundingBox();
+
+  const center = eye.geometry.boundingBox
+    .getCenter(new THREE.Vector3());
+
+  eye.userData.blinkCenterZ = center.z;
+});
+
+const blinkClock = new THREE.Clock();
+
     // ระบบลากหมุนวัว 360 องศา
 let isDragging = false;
 let previousX = 0;
@@ -753,12 +778,31 @@ renderer.domElement.addEventListener("pointercancel", function () {
     camera.position.set(0, distance, maxSize * 0.15);
     camera.lookAt(0, 0, 0);
 
-    function animate() {
-      requestAnimationFrame(animate);
-      renderer.render(scene, camera);
-    }
+   function animate() {
+  requestAnimationFrame(animate);
 
-    animate();
+  const t = blinkClock.getElapsedTime() % 4.2;
+
+  let blinkScale = 1;
+
+  if (t < 0.18) {
+    const p = t / 0.18;
+
+    blinkScale = p < 0.5
+      ? 1 - 0.92 * (p / 0.5)
+      : 0.08 + 0.92 * ((p - 0.5) / 0.5);
+  }
+
+  eyeParts.forEach(eye => {
+    eye.scale.z = blinkScale;
+    eye.position.z =
+      eye.userData.blinkCenterZ * (1 - blinkScale);
+  });
+
+  renderer.render(scene, camera);
+}
+
+animate();
   },
   undefined,
   function (error) {
