@@ -811,6 +811,15 @@ if (container) {
     const cow = gltf.scene;
 
     cow.traverse((obj) => {
+  if (obj.name.startsWith("Smile_")) {
+    console.log("MOUTH DATA:", obj.name, {
+      rotation: obj.rotation.toArray(),
+      position: obj.position.toArray()
+    });
+  }
+});
+
+    cow.traverse((obj) => {
   if (
     obj.name.includes("Smile_left_shaft") ||
     obj.name.includes("Smile_right_shaft")
