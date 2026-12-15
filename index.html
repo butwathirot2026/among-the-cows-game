@@ -1086,23 +1086,31 @@ const hour = Number(
 );
 
 // ถ้ากำลังลูบวัว ให้ถือว่ามีปฏิสัมพันธ์
-if (isPetting && cowMood !== "SLEEPY") {
+if (isPetting) {
   lastInteractionTime = now;
 }
 
 const inactiveTime = now - lastInteractionTime;
 
+let newMood;
+
 if (hour >= 22 || hour < 6) {
-  cowMood = "SLEEPY";
+  newMood = "SLEEPY";
 }
 else if (inactiveTime >= 120000) {
-  cowMood = "SAD";
+  newMood = "SAD";
 }
 else if (inactiveTime >= 30000) {
-  cowMood = "CURIOUS";
+  newMood = "CURIOUS";
 }
 else {
-  cowMood = "HAPPY";
+  newMood = "HAPPY";
+}
+
+if (newMood !== cowMood) {
+  cowMood = newMood;
+  moodStartTime = now;
+  console.log("Cow Mood:", cowMood);
 }
 }
 
