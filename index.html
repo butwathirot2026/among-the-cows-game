@@ -1082,7 +1082,7 @@ if (now - window.moodCheckTime >= 1000) {
   window.moodCheckTime = now;
 // ===== เปลี่ยนอารมณ์ตามเวลาและพฤติกรรม =====
 
-
+const testSleepy = window.testSleepy === true;
 const hour = Number(
   new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Bangkok",
@@ -1100,7 +1100,7 @@ const inactiveTime = now - lastInteractionTime;
 
 let newMood;
 
-if (hour >= 22 || hour < 6) {
+if (testSleepy || hour >= 22 || hour < 6) {
   newMood = "SLEEPY";
 }
 else if (inactiveTime >= 120000) {
