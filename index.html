@@ -1171,8 +1171,14 @@ else {
 if (newMood !== cowMood) {
   cowMood = newMood;
   moodStartTime = now;
-   window.setCowMouthMood(cowMood);
   console.log("Cow Mood:", cowMood);
+}
+  if (
+  typeof window.setCowMouthMood === "function" &&
+  window.lastMouthMood !== cowMood
+) {
+  window.setCowMouthMood(cowMood);
+  window.lastMouthMood = cowMood;
 }
 }
 
