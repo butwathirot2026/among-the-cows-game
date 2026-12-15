@@ -860,6 +860,14 @@ cow.traverse(obj => {
   cow.traverse(obj => {
   if (obj.name) {
     console.log("PART:", obj.name);
+    cow.traverse((obj) => {
+  if (obj.name.startsWith("Smile_")) {
+    console.log("MOUTH DATA:", obj.name, {
+      rotation: obj.rotation.toArray(),
+      position: obj.position.toArray()
+    });
+  }
+});
   }
 });
     scene.add(cow);
