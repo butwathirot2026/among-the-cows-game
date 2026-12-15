@@ -829,7 +829,8 @@ console.log(
   "MOUTH ORIGINALS SAVED:",
   window.cowMouthOriginals.size
 );
-    // เปลี่ยนรูปปากตามอารมณ์
+  
+// เปลี่ยนรูปปากตามอารมณ์
 window.setCowMouthMood = function(mood) {
 
   if (!window.cow || !window.cowMouthOriginals) return;
@@ -846,16 +847,36 @@ window.setCowMouthMood = function(mood) {
     for (let i = 0; i < original.length; i += 3) {
 
       const x = original[i];
-      const ratio = Math.min(1, Math.abs(x) / 0.14);
 
+      // คืน Vertex เป็นรูปเดิมก่อน
       position.array[i] = original[i];
       position.array[i + 1] = original[i + 1];
       position.array[i + 2] = original[i + 2];
 
       if (mood === "SAD") {
-        const changeY =
-          (0.018 * (1 - ratio)) -
-          (0.012 * ratio);
+
+        let changeY = 0;
+
+        if (obj.name.includes("shaft")) {
+
+          const ratio = Math.min(1, Math.abs(x) / 0.14);
+
+          changeY =
+            (0.018 * (1 - ratio)) -
+            (0.025 * ratio);
+
+        } 
+        else if (
+          obj.name === "Smile_left_end_a" ||
+          obj.name === "Smile_right_end_b"
+        ) {
+          // มุมปากด้านนอกกดลง
+          changeY = -0.025;
+        }
+        else {
+          // ปลายปากด้านในยกขึ้นเล็กน้อย
+          changeY = 0.018;
+        }
 
         position.array[i + 1] += changeY;
       }
@@ -864,8 +885,10 @@ window.setCowMouthMood = function(mood) {
     position.needsUpdate = true;
     obj.geometry.computeVertexNormals();
     obj.geometry.computeBoundingSphere();
+
   });
 };
+
 
     console.log("COW MODEL LOADED");
 
