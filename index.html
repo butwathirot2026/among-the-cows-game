@@ -863,19 +863,28 @@ cow.traverse(obj => {
   }
 });
 
-    console.log("COW MODEL LOADED");
+   console.log("COW MODEL LOADED");
 
-  cow.traverse((obj) => {
+cow.traverse((obj) => {
   if (obj.name.startsWith("Smile_")) {
-    console.log("MOUTH DATA:", obj.name, {
-      rotation: obj.rotation.toArray(),
-      position: obj.position.toArray()
-    });
+    console.log(
+      "MOUTH DATA:",
+      obj.name,
+      "ROTATION:",
+      obj.rotation.x,
+      obj.rotation.y,
+      obj.rotation.z,
+      "POSITION:",
+      obj.position.x,
+      obj.position.y,
+      obj.position.z
+    );
   }
 });
+
+scene.add(cow);
   }
 });
-    scene.add(cow);
 
     
 
