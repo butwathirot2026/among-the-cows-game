@@ -431,6 +431,53 @@ body:has(.game.farm-mode) {
     const LIFF_ID = "2013156469-8S7koNFT";
 
     
+// ===== MY LITTLE COW BACKGROUND MUSIC =====
+
+const bgMusic = new Audio(
+  "https://www.image2url.com/r2/default/audio/1797307327160-40a2a247-ef66-47e2-bbb4-e55ce88ff038.aac"
+);
+
+bgMusic.loop = true;
+bgMusic.volume = 0.35;
+
+let musicStarted = false;
+
+async function playBackgroundMusic() {
+  if (musicStarted) return;
+
+  try {
+    await bgMusic.play();
+    musicStarted = true;
+
+    const musicButton = document.getElementById("musicToggle");
+    if (musicButton) musicButton.textContent = "🔊";
+
+  } catch (error) {
+    console.log("รอการอนุญาตเล่นเพลงจากผู้ใช้");
+  }
+}
+
+function toggleBackgroundMusic() {
+  if (bgMusic.paused) {
+    bgMusic.play().then(() => {
+      musicStarted = true;
+      document.getElementById("musicToggle").textContent = "🔊";
+    }).catch(console.error);
+  } else {
+    bgMusic.pause();
+    musicStarted = false;
+    document.getElementById("musicToggle").textContent = "🔇";
+  }
+}
+
+// พยายามเล่นเพลงเมื่อเปิดเกม
+playBackgroundMusic();
+
+// หากเบราว์เซอร์บล็อก ให้เริ่มเมื่อผู้เล่นแตะหน้าจอ
+document.addEventListener("pointerdown", playBackgroundMusic, { once: true });
+
+
+    
 // เปลี่ยนภาพพื้นหลังฟาร์มตามเวลาประเทศไทย
 function updateFarmBackground() {
   const time = new Date().toLocaleTimeString("en-GB", {
