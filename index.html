@@ -1072,6 +1072,11 @@ const tailTime = blinkClock.getElapsedTime();
 
      const now = Date.now();
 
+     window.getCowMood = () => cowMood;
+window.setCowMoodTest = (seconds) => {
+  lastInteractionTime = Date.now() - seconds * 1000;
+};
+
 if (now - window.moodCheckTime >= 1000) {
   window.moodCheckTime = now;
 // ===== เปลี่ยนอารมณ์ตามเวลาและพฤติกรรม =====
