@@ -1122,9 +1122,31 @@ if (newMood !== cowMood) {
 }
 
 
+// ===== หางแสดงอารมณ์ตาม Mood =====
 if (tailPivot) {
+
+  let tailSpeed = 3;
+  let tailPower = 0.22;
+
+  if (cowMood === "HAPPY") {
+    tailSpeed = 5;
+    tailPower = 0.32;
+  }
+  else if (cowMood === "CURIOUS") {
+    tailSpeed = 2;
+    tailPower = 0.12;
+  }
+  else if (cowMood === "SAD") {
+    tailSpeed = 1;
+    tailPower = 0.04;
+  }
+  else if (cowMood === "SLEEPY") {
+    tailSpeed = 0.6;
+    tailPower = 0.025;
+  }
+
   tailPivot.rotation.z =
-    Math.sin(tailTime * 3) * 0.22;
+    Math.sin(tailTime * tailSpeed) * tailPower;
 }
 
     // ระบบกระดิกหูซ้าย-ขวาไม่พร้อมกัน
