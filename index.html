@@ -1083,6 +1083,7 @@ if (now - window.moodCheckTime >= 1000) {
 // ===== เปลี่ยนอารมณ์ตามเวลาและพฤติกรรม =====
 
 const testSleepy = window.testSleepy === true;
+  window.getSleepyTest = () => testSleepy;
 const hour = Number(
   new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Bangkok",
