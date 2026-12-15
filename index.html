@@ -1149,21 +1149,38 @@ if (tailPivot) {
     Math.sin(tailTime * tailSpeed) * tailPower;
 }
 
-    // ระบบกระดิกหูซ้าย-ขวาไม่พร้อมกัน
+    // ===== หูแสดงอารมณ์ตาม Mood =====
 earBaseRotations.forEach(item => {
-  const isLeft = /mirrored/i.test(item.name);
 
+  const isLeft = /mirrored/i.test(item.name);
   const offset = isLeft ? 2.5 : 0;
 
+  let earSpeed = 5;
+  let earPower = 0.10;
+
+  if (cowMood === "HAPPY") {
+    earSpeed = 7;
+    earPower = 0.14;
+  }
+  else if (cowMood === "CURIOUS") {
+    earSpeed = 4;
+    earPower = 0.18;
+  }
+  else if (cowMood === "SAD") {
+    earSpeed = 1.5;
+    earPower = 0.025;
+  }
+  else if (cowMood === "SLEEPY") {
+    earSpeed = 0.8;
+    earPower = 0.015;
+  }
+
   const earFlick =
-    Math.sin((tailTime + offset) * 5) *
-    0.10 *
-    Math.exp(-Math.pow(((tailTime + offset) % 5) - 1, 2) * 5);
+    Math.sin((tailTime + offset) * earSpeed) * earPower;
 
   item.ear.rotation.x =
     item.rotation.x + earFlick;
 });
-
      // ระบบหายใจเบา ๆ
 const breathe = 1 + Math.sin(tailTime * 2) * 0.006;
 
