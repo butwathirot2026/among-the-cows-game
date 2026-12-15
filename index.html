@@ -1190,34 +1190,47 @@ cow.scale.copy(cowBaseScale).multiplyScalar(breathe);
 
 
 
-    // ท่าทางพื้นฐานและท่าทางตามอารมณ์
+   // ===== ท่าทางหัวและลำตัวตาม Mood =====
+
 if (cowMood === "HAPPY") {
+
+  // ร่าเริง ขยับหัวและตัวเบา ๆ
   cow.rotation.x =
-    idleBaseRotationX + Math.sin(tailTime * 1.2) * 0.025;
+    idleBaseRotationX + Math.sin(tailTime * 1.8) * 0.035;
 
   cow.position.z =
-    idleBasePosition.z + Math.sin(tailTime * 1.8) * 0.008;
+    idleBasePosition.z + Math.abs(Math.sin(tailTime * 2.5)) * 0.012;
+
+}
+else if (cowMood === "CURIOUS") {
+
+  // สนใจสิ่งรอบตัว เชิดหัวเล็กน้อย
+  cow.rotation.x =
+    idleBaseRotationX + Math.sin(tailTime * 1.2) * 0.025 - 0.045;
+
+  cow.position.z =
+    idleBasePosition.z + Math.sin(tailTime * 1.5) * 0.008;
+
+}
+else if (cowMood === "SAD") {
+
+  // ก้มหน้าและขยับตัวน้อยลง
+  cow.rotation.x =
+    idleBaseRotationX - 0.09 + Math.sin(tailTime * 0.7) * 0.008;
+
+  cow.position.z =
+    idleBasePosition.z - 0.018;
+
 }
 else if (cowMood === "SLEEPY") {
+
+  // หัวโยกช้า ๆ เหมือนกำลังง่วง
   cow.rotation.x =
-    idleBaseRotationX + Math.sin(tailTime * 0.8) * 0.06;
+    idleBaseRotationX + Math.sin(tailTime * 0.7) * 0.045 + 0.025;
 
   cow.position.z =
     idleBasePosition.z - 0.025;
-}
-else if (cowMood === "CURIOUS") {
-  cow.rotation.x =
-    idleBaseRotationX + Math.sin(tailTime * 1.5) * 0.045;
 
-  cow.position.z =
-    idleBasePosition.z + Math.sin(tailTime * 1.8) * 0.008;
-}
-else if (cowMood === "SAD") {
-  cow.rotation.x =
-    idleBaseRotationX - 0.05;
-
-  cow.position.z =
-    idleBasePosition.z - 0.01;
 }
      // วัวตอบสนองเมื่อลูบหัว
 if (isPetting) {
