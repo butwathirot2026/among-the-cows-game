@@ -811,6 +811,62 @@ if (container) {
     const cow = gltf.scene;
     window.cow = cow;
 
+    // เก็บรูปทรงปากต้นฉบับไว้สำหรับเปลี่ยน Mood
+window.cowMouthOriginals = new Map();
+
+cow.traverse((obj) => {
+  if (obj.name.startsWith("Smile_") && obj.isMesh) {
+    const position = obj.geometry.attributes.position;
+
+    window.cowMouthOriginals.set(
+      obj.name,
+      position.array.slice()
+    );
+  }
+});
+
+console.log(
+  "MOUTH ORIGINALS SAVED:",
+  window.cowMouthOriginals.size
+);
+    // เปลี่ยนรูปปากตามอารมณ์
+window.setCowMouthMood = function(mood) {
+
+  if (!window.cow || !window.cowMouthOriginals) return;
+
+  window.cow.traverse((obj) => {
+
+    if (!obj.name.startsWith("Smile_") || !obj.isMesh) return;
+
+    const original = window.cowMouthOriginals.get(obj.name);
+    if (!original) return;
+
+    const position = obj.geometry.attributes.position;
+
+    for (let i = 0; i < original.length; i += 3) {
+
+      const x = original[i];
+      const ratio = Math.min(1, Math.abs(x) / 0.14);
+
+      position.array[i] = original[i];
+      position.array[i + 1] = original[i + 1];
+      position.array[i + 2] = original[i + 2];
+
+      if (mood === "SAD") {
+        const changeY =
+          (0.018 * (1 - ratio)) -
+          (0.012 * ratio);
+
+        position.array[i + 1] += changeY;
+      }
+    }
+
+    position.needsUpdate = true;
+    obj.geometry.computeVertexNormals();
+    obj.geometry.computeBoundingSphere();
+  });
+};
+
     console.log("COW MODEL LOADED");
 
     // ตรวจสอบชิ้นส่วนปากและค่าการหมุน
