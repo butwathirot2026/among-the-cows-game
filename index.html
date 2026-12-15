@@ -810,79 +810,27 @@ if (container) {
   function (gltf) {
     const cow = gltf.scene;
 
-    cow.traverse((obj) => {
-  if (obj.name.startsWith("Smile_")) {
-    console.log(
-      "MOUTH DATA:",
-      obj.name,
-      "ROTATION:",
-      obj.rotation.x,
-      obj.rotation.y,
-      obj.rotation.z,
-      "POSITION:",
-      obj.position.x,
-      obj.position.y,
-      obj.position.z
-    );
-  }
-});
+    console.log("COW MODEL LOADED");
 
+    // ตรวจสอบชิ้นส่วนปากและค่าการหมุน
     cow.traverse((obj) => {
-  if (
-    obj.name.includes("Smile_left_shaft") ||
-    obj.name.includes("Smile_right_shaft")
-  ) {
-    console.log("MOUTH PART:", {
-      name: obj.name,
-      rotation: obj.rotation.toArray(),
-      position: obj.position.toArray(),
-      parent: obj.parent?.name
+      if (obj.name.startsWith("Smile_")) {
+        console.log(
+          "MOUTH DATA:",
+          obj.name,
+          "ROTATION:",
+          obj.rotation.x,
+          obj.rotation.y,
+          obj.rotation.z,
+          "POSITION:",
+          obj.position.x,
+          obj.position.y,
+          obj.position.z
+        );
+      }
     });
-  }
-});
-    
-    cow.traverse((obj) => {
-  if (obj.isMesh) {
-    console.log("COW PART:", obj.name);
-  }
-});
 
-    console.log("MODEL TREE:");
-cow.traverse(obj => {
-  console.log(
-    obj.type,
-    obj.name,
-    obj.position.toArray(),
-    obj.scale.toArray()
-  );
-});
-
-    cow.traverse(obj => {
-  if (obj.name) {
-    console.log("MODEL PART:", obj.name);
-  }
-});
-
-   console.log("COW MODEL LOADED");
-
-cow.traverse((obj) => {
-  if (obj.name.startsWith("Smile_")) {
-    console.log(
-      "MOUTH DATA:",
-      obj.name,
-      "ROTATION:",
-      obj.rotation.x,
-      obj.rotation.y,
-      obj.rotation.z,
-      "POSITION:",
-      obj.position.x,
-      obj.position.y,
-      obj.position.z
-    );
-  }
-});
-
-scene.add(cow);
+    scene.add(cow);
   }
 });
 
