@@ -397,6 +397,46 @@ body:has(.game.farm-mode) {
   display: block;
 } 
 
+/* WARDROBE CATEGORY BUTTONS */
+.wardrobe-category-bar {
+  display: none;
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94%, 480px);
+  display: none;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  z-index: 15;
+}
+
+.wardrobe-category-bar button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.wardrobe-category-bar button img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wardrobe-category-bar button.active {
+  outline: 3px solid #B58A5A;
+  transform: translateY(-5px);
+}
+
+/* แสดงเฉพาะหน้า WARDROBE */
+.wardrobe-mode .wardrobe-category-bar {
+  display: grid;
+}
+
     
   </style>
 </head>
@@ -847,6 +887,17 @@ if (hasCow) {
 
     initLIFF();
 
+    // ===== WARDROBE CATEGORY SELECTION =====
+
+function selectWardrobeCategory(category, button) {
+
+  document.querySelectorAll(".wardrobe-category-bar button")
+    .forEach(item => item.classList.remove("active"));
+
+  button.classList.add("active");
+
+  console.log("WARDROBE CATEGORY:", category);
+}
     
   </script>
 
