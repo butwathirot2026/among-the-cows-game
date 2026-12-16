@@ -1422,7 +1422,8 @@ if (isPetting) {
 if (
   document.querySelector(".game").classList.contains("wardrobe-mode")
 ) {
-  cow.position.z += maxSize * 0.15;
+  cow.position.z =
+    idleBasePosition.z + maxSize * 0.8;
 }
 
   renderer.render(scene, camera);
