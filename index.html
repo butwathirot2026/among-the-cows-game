@@ -437,6 +437,40 @@ body:has(.game.farm-mode) {
   display: grid;
 }
 
+    /* WARDROBE ITEM PANEL */
+.wardrobe-item-panel {
+  display: none;
+  position: absolute;
+  bottom: 105px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 420px);
+  min-height: 120px;
+  padding: 14px;
+  box-sizing: border-box;
+  background: rgba(45, 32, 23, 0.92);
+  border: 1px solid rgba(220, 190, 150, 0.7);
+  border-radius: 16px;
+  color: #f5e8d5;
+  z-index: 14;
+}
+
+.wardrobe-mode .wardrobe-item-panel:not([hidden]) {
+  display: block;
+}
+
+.wardrobe-item-panel h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.wardrobe-item-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
     
   </style>
 </head>
