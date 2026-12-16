@@ -1166,50 +1166,95 @@ window.setCowMouthMood = function(mood) {
     // จัดวัวให้อยู่กลางจอ
     cow.position.sub(center);
 
-   // ===== หมวกคาวบอย 3D =====
+  
+// ===== WESTERN COWBOY HAT 3D =====
+
 const cowboyHat = new THREE.Group();
 
+// วัสดุหมวก
 const hatMaterial = new THREE.MeshBasicMaterial({
-  color: 0xffaa00,
+  color: 0x704522,
   side: THREE.DoubleSide
+});
+
+const hatDarkMaterial = new THREE.MeshBasicMaterial({
+  color: 0x3b2418,
+  side: THREE.DoubleSide
+});
+
+const hatGoldMaterial = new THREE.MeshBasicMaterial({
+  color: 0xc99a45
 });
 
 // ปีกหมวก
 const hatBrim = new THREE.Mesh(
-  new THREE.CylinderGeometry(0.32, 0.32, 0.035, 32),
+  new THREE.CylinderGeometry(0.36, 0.36, 0.04, 48),
   hatMaterial
 );
 
 hatBrim.rotation.x = Math.PI / 2;
-
-   
+hatBrim.scale.set(1.15, 1, 0.9);
 cowboyHat.add(hatBrim);
-    console.log("BRIM:", hatBrim.geometry.parameters);
 
-// ตัวหมวก
+// ขอบปีกหมวก
+const brimEdge = new THREE.Mesh(
+  new THREE.TorusGeometry(0.35, 0.012, 8, 48),
+  hatDarkMaterial
+);
+
+brimEdge.scale.set(1.15, 0.9, 1);
+brimEdge.position.z = 0.015;
+cowboyHat.add(brimEdge);
+
+// ทรงยอดหมวกแบบคาวบอย
+const crownProfile = [
+  new THREE.Vector2(0, 0),
+  new THREE.Vector2(0.17, 0),
+  new THREE.Vector2(0.19, 0.05),
+  new THREE.Vector2(0.16, 0.15),
+  new THREE.Vector2(0.12, 0.23),
+  new THREE.Vector2(0.13, 0.27),
+  new THREE.Vector2(0.10, 0.29),
+  new THREE.Vector2(0, 0.29)
+];
+
 const hatTop = new THREE.Mesh(
-  new THREE.CylinderGeometry(0.15, 0.19, 0.24, 32),
+  new THREE.LatheGeometry(crownProfile, 48),
   hatMaterial
 );
 
 hatTop.rotation.x = Math.PI / 2;
-hatTop.position.z = 0.13;
+hatTop.position.z = 0.02;
 cowboyHat.add(hatTop);
-    console.log("TOP:", hatTop.geometry.parameters);
 
+// แถบหนังรอบหมวก
+const hatBand = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.17, 0.18, 0.045, 48),
+  hatDarkMaterial
+);
 
-// ปรับขนาดและตำแหน่งหมวก
-cowboyHat.scale.setScalar(1.5);
+hatBand.rotation.x = Math.PI / 2;
+hatBand.position.z = 0.09;
+cowboyHat.add(hatBand);
 
+// หัวเข็มขัดสีทองด้านหน้า
+const hatBuckle = new THREE.Mesh(
+  new THREE.BoxGeometry(0.065, 0.018, 0.045),
+  hatGoldMaterial
+);
+
+hatBuckle.position.set(0, -0.175, 0.105);
+cowboyHat.add(hatBuckle);
+
+// ขนาดและตำแหน่งเดิมที่ปรับไว้
+cowboyHat.scale.setScalar(1.6);
 cowboyHat.position.set(0, 0.50, 3.13);
-
 cowboyHat.rotation.set(0, 0, 0);
-    
+
 cow.add(cowboyHat);
 
+console.log("WESTERN COWBOY HAT ADDED");
 
-
-console.log("HAT ADDED");
 
     
 
