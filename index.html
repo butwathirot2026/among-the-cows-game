@@ -347,6 +347,26 @@ body:has(.game.farm-mode) {
   min-height: 100vh;
   height: 100%;
 }
+
+    
+/* ปุ่มเปิดตู้เสื้อผ้า */
+.wardrobe-button {
+  position: absolute;
+  top: 22px;
+  right: 20px;
+  z-index: 10;
+  padding: 10px 16px;
+  border: 2px solid #D9A66B;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #B8793E, #80502B);
+  color: #FFF3DC;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 0 #68401F;
+  cursor: pointer;
+}
+
     
   </style>
 </head>
@@ -392,6 +412,15 @@ body:has(.game.farm-mode) {
  <!-- หน้าฟาร์ม -->
 <section id="farmPage" hidden>
 
+  <button
+  type="button"
+  class="wardrobe-button"
+  onclick="showPage('wardrobe')"
+>
+  👕 WARDROBE
+</button>
+
+  
   <div class="cow-status">
 
     <div class="cow-profile">
