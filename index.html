@@ -578,6 +578,13 @@ bgMusic.volume = 0.35;
 wardrobeMusic.loop = true;
 wardrobeMusic.volume = 0.35;
 
+    // เสียงคลิกปุ่มหมวดชุด
+const wardrobeClickSound = new Audio(
+  "https://raw.githubusercontent.com/butwathirot2026/among-the-cows-game/main/my_little_cow_click.wav"
+);
+
+wardrobeClickSound.volume = 0.45;
+
 // สลับเพลงตามหน้าที่เปิดอยู่
 function playMusicForPage(page) {
 
@@ -922,6 +929,11 @@ if (hasCow) {
 
 function selectWardrobeCategory(category, button) {
 
+  // เล่นเสียงคลิก
+  wardrobeClickSound.currentTime = 0;
+  wardrobeClickSound.play().catch(() => {});
+
+  // เปลี่ยนสถานะปุ่มที่เลือก
   document.querySelectorAll(".wardrobe-category-bar button")
     .forEach(item => item.classList.remove("active"));
 
