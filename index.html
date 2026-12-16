@@ -587,10 +587,12 @@ function playMusicForPage(page) {
   const activeMusic =
     page === "wardrobe" ? wardrobeMusic : bgMusic;
 
-  activeMusic.currentTime = 0;
+  activeMusic.load();
 
-  activeMusic.play().catch(error => {
-    console.log("รอการอนุญาตเล่นเพลง");
+  activeMusic.play().catch(() => {
+    document.addEventListener("pointerdown", function playAgain() {
+      activeMusic.play();
+    }, { once: true });
   });
 }
 
