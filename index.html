@@ -678,14 +678,6 @@ showPage("farm");
     button.textContent = "บันทึกชื่อวัว";
   }
 }
-
-  } catch (error) {
-    status.textContent = "เกิดข้อผิดพลาด: " + error.message;
-    button.disabled = false;
-    button.textContent = "บันทึกชื่อวัว";
-  }
-}
-
     
 async function loadCowProfile() {
   const status = document.getElementById("status");
