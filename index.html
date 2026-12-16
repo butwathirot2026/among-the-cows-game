@@ -1403,19 +1403,6 @@ else if (cowMood === "SLEEPY") {
 }
 
      
-  // ===== ท่าเอียงหัวเมื่อสงสัย =====
-  if (cowMood === "CURIOUS") {
-
-    headPivot.rotation.z =
-      headBaseRotationZ +
-      Math.sin(tailTime * 1.5) * 0.12;
-
-  } else {
-
-    // อารมณ์อื่นให้หัวกลับมาตรง
-    headPivot.rotation.z = headBaseRotationZ;
-
-  }
 
      // วัวตอบสนองเมื่อลูบหัว
 if (isPetting) {
