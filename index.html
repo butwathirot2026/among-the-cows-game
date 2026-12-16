@@ -1002,18 +1002,7 @@ function selectWardrobeCategory(category, button) {
   console.log("WARDROBE CATEGORY:", category);
 }
 
-  // เล่นเสียงคลิก
-  wardrobeClickSound.currentTime = 0;
-  wardrobeClickSound.play().catch(() => {});
-
-  // เปลี่ยนสถานะปุ่มที่เลือก
-  document.querySelectorAll(".wardrobe-category-bar button")
-    .forEach(item => item.classList.remove("active"));
-
-  button.classList.add("active");
-
-  console.log("WARDROBE CATEGORY:", category);
-}
+  
     
   </script>
 
