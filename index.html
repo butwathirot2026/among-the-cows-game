@@ -1426,6 +1426,14 @@ if (
     idleBasePosition.z + maxSize * 0.40;
 }
 
+     // ปรับมุมกล้องเฉพาะหน้า WARDROBE
+if (
+  document.querySelector(".game").classList.contains("wardrobe-mode")
+) {
+  camera.lookAt(0, 0, maxSize * 0.20);
+} else {
+  camera.lookAt(0, 0, 0);
+}
   renderer.render(scene, camera);
 }
 
