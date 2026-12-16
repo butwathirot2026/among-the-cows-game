@@ -671,6 +671,14 @@ if (!idToken) {
 await loadCowProfile();
 
 showPage("farm");
+setTimeout(() => showPage("wardrobe"), 3000);
+
+  } catch (error) {
+    status.textContent = "เกิดข้อผิดพลาด: " + error.message;
+    button.disabled = false;
+    button.textContent = "บันทึกชื่อวัว";
+  }
+}
 
   } catch (error) {
     status.textContent = "เกิดข้อผิดพลาด: " + error.message;
