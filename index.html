@@ -1440,17 +1440,6 @@ if (
     idleBasePosition.z + maxSize * 0.50;
 }
 
-   // ปรับระยะกล้องเฉพาะ WARDROBE
-if (
-  document.querySelector(".game").classList.contains("wardrobe-mode")
-) {
-  camera.position.copy(farmCameraPosition).multiplyScalar(1.25);
-  camera.lookAt(0, 0, 0);
-} else {
-  camera.position.copy(farmCameraPosition);
-  camera.lookAt(0, 0, 0);
-}
-     
   renderer.render(scene, camera);
 }
 
