@@ -1063,18 +1063,6 @@ const earParts = earNames
   .map(name => cow.getObjectByName(name))
   .filter(Boolean);
 
-    
-// ตรวจสอบ Parent ของหู
-earParts.forEach(ear => {
-  console.log(
-    "EAR:",
-    ear.name,
-    "| PARENT:",
-    ear.parent?.name
-  );
-});
-
-
 const earBaseRotations = earParts.map(ear => ({
   ear: ear,
   name: ear.name,
