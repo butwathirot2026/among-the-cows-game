@@ -975,6 +975,37 @@ function selectWardrobeCategory(category, button) {
   wardrobeClickSound.currentTime = 0;
   wardrobeClickSound.play().catch(() => {});
 
+  // เปลี่ยนปุ่มที่เลือก
+  document.querySelectorAll(".wardrobe-category-bar button")
+    .forEach(item => item.classList.remove("active"));
+
+  button.classList.add("active");
+
+  // เปิดหน้าต่างรายการ
+  const panel = document.getElementById("wardrobeItemPanel");
+  const title = document.getElementById("wardrobePanelTitle");
+  const itemList = document.getElementById("wardrobeItemList");
+
+  panel.hidden = false;
+
+  const categoryNames = {
+    hat: "HAT",
+    glasses: "GLASSES",
+    necklace: "NECKLACE",
+    top: "TOPS",
+    bottom: "BOTTOMS"
+  };
+
+  title.textContent = categoryNames[category];
+  itemList.innerHTML = "";
+
+  console.log("WARDROBE CATEGORY:", category);
+}
+
+  // เล่นเสียงคลิก
+  wardrobeClickSound.currentTime = 0;
+  wardrobeClickSound.play().catch(() => {});
+
   // เปลี่ยนสถานะปุ่มที่เลือก
   document.querySelectorAll(".wardrobe-category-bar button")
     .forEach(item => item.classList.remove("active"));
