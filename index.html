@@ -1186,9 +1186,22 @@ renderer.domElement.addEventListener("pointercancel", function () {
     const distance = (maxSize / 2) /
       Math.tan(THREE.MathUtils.degToRad(35 / 2)) * 1.5;
 
-    camera.position.set(0, distance, maxSize * 0.15);
-    camera.lookAt(0, 0, 0);
+    const wardrobeLift = maxSize * 0.70;
 
+if (
+  document.querySelector(".game").classList.contains("wardrobe-mode")
+) {
+  camera.position.set(
+    0,
+    distance,
+    maxSize * 0.15 + wardrobeLift
+  );
+
+  camera.lookAt(0, 0, wardrobeLift);
+} else {
+  camera.position.set(0, distance, maxSize * 0.15);
+  camera.lookAt(0, 0, 0);
+}
     // ===== ระบบอารมณ์ลูกวัว =====
 let cowMood = "HAPPY";
 let moodStartTime = Date.now();
@@ -1426,14 +1439,6 @@ if (
     idleBasePosition.z + maxSize * 0.70;
 }
 
-     // ปรับมุมกล้องเฉพาะหน้า WARDROBE
-if (
-  document.querySelector(".game").classList.contains("wardrobe-mode")
-) {
-  camera.lookAt(0, 0, maxSize * 0.30);
-} else {
-  camera.lookAt(0, 0, 0);
-}
   renderer.render(scene, camera);
 }
 
