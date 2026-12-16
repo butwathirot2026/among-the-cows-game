@@ -912,8 +912,6 @@ window.setCowMouthMood = function(mood) {
     });
 
    scene.add(cow);
-window.lastMouthMood = "SAD";
-window.setCowMouthMood("SAD");
     
 
     // คำนวณขนาดโมเดล
@@ -1132,6 +1130,9 @@ let cowMood = "HAPPY";
 let moodStartTime = Date.now();
 let lastInteractionTime = Date.now();
 let moodDuration = 30000;
+    
+    window.lastMouthMood = "SAD";
+window.setCowMouthMood("SAD");
 
    function animate() {
   requestAnimationFrame(animate);
