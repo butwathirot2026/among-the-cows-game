@@ -499,45 +499,36 @@ const bgMusic = new Audio(
   "https://www.image2url.com/r2/default/audio/1797307327160-40a2a247-ef66-47e2-bbb4-e55ce88ff038.aac"
 );
 
+const wardrobeMusic = new Audio(
+  "https://cold-chocolate-awy7waft.edgeone.dev/"
+);
+
 bgMusic.loop = true;
 bgMusic.volume = 0.35;
 
-let musicStarted = false;
+wardrobeMusic.loop = true;
+wardrobeMusic.volume = 0.35;
 
-async function playBackgroundMusic() {
-  if (musicStarted) return;
+// สลับเพลงตามหน้าที่เปิดอยู่
+function playMusicForPage(page) {
 
-  try {
-    await bgMusic.play();
-    musicStarted = true;
+  bgMusic.pause();
+  wardrobeMusic.pause();
 
-    const musicButton = document.getElementById("musicToggle");
-    if (musicButton) musicButton.textContent = "🔊";
+  const activeMusic =
+    page === "wardrobe" ? wardrobeMusic : bgMusic;
 
-  } catch (error) {
-    console.log("รอการอนุญาตเล่นเพลงจากผู้ใช้");
-  }
+  activeMusic.currentTime = 0;
+
+  activeMusic.play().catch(error => {
+    console.log("รอการอนุญาตเล่นเพลง");
+  });
 }
 
-function toggleBackgroundMusic() {
-  if (bgMusic.paused) {
-    bgMusic.play().then(() => {
-      musicStarted = true;
-      document.getElementById("musicToggle").textContent = "🔊";
-    }).catch(console.error);
-  } else {
-    bgMusic.pause();
-    musicStarted = false;
-    document.getElementById("musicToggle").textContent = "🔇";
-  }
-}
-
-// พยายามเล่นเพลงเมื่อเปิดเกม
-playBackgroundMusic();
-
-// หากเบราว์เซอร์บล็อก ให้เริ่มเมื่อผู้เล่นแตะหน้าจอ
-document.addEventListener("pointerdown", playBackgroundMusic, { once: true });
-
+// เริ่มเล่นเพลงเมื่อผู้ใช้แตะหน้าจอครั้งแรก
+document.addEventListener("pointerdown", function () {
+  playMusicForPage(currentPage);
+}, { once: true });
 
   let currentPage = "farm";  
 // เปลี่ยนภาพพื้นหลังฟาร์มตามเวลาประเทศไทย
@@ -578,6 +569,13 @@ setInterval(updateFarmBackground, 60000);
 
 function showPage(page) {
   currentPage = page;
+  // เปลี่ยนเพลงตามหน้าที่เปิด
+if (page === "farm" || page === "wardrobe") {
+  playMusicForPage(page);
+} else {
+  bgMusic.pause();
+  wardrobeMusic.pause();
+}
 
   document.getElementById("welcomePage").hidden =
     page !== "welcome";
