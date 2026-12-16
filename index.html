@@ -477,9 +477,12 @@ playBackgroundMusic();
 document.addEventListener("pointerdown", playBackgroundMusic, { once: true });
 
 
-    
+  let currentPage = "farm";  
 // เปลี่ยนภาพพื้นหลังฟาร์มตามเวลาประเทศไทย
 function updateFarmBackground() {
+
+  if (currentPage === "wardrobe") return;
+  
   const time = new Date().toLocaleTimeString("en-GB", {
     timeZone: "Asia/Bangkok",
     hour: "2-digit",
@@ -510,18 +513,38 @@ updateFarmBackground();
 setInterval(updateFarmBackground, 60000);
 
     
+
 function showPage(page) {
+  currentPage = page;
+
   document.getElementById("welcomePage").hidden =
     page !== "welcome";
 
   document.getElementById("farmPage").hidden =
-    page !== "farm";
+    page !== "farm" && page !== "wardrobe";
 
   document.querySelector(".game").classList.toggle(
     "farm-mode",
-    page === "farm"
+    page === "farm" || page === "wardrobe"
   );
+
+  document.querySelector(".game").classList.toggle(
+    "wardrobe-mode",
+    page === "wardrobe"
+  );
+
+  if (page === "wardrobe") {
+    document.getElementById("farmPage").style.setProperty(
+      "--farm-background",
+      "url('https://cdn.phototourl.com/anon/2026-12-16-cebc07d0-6f62-4a09-8a91-b43b4030cda3.jpg')"
+    );
+  }
+
+  if (page === "farm") {
+    updateFarmBackground();
+  }
 }
+
     
 
 
