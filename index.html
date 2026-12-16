@@ -1436,8 +1436,15 @@ if (isPetting) {
 if (
   document.querySelector(".game").classList.contains("wardrobe-mode")
 ) {
+  cow.scale.setScalar(0.75);
+
   cow.position.z =
-    idleBasePosition.z + maxSize * 0.20;
+    idleBasePosition.z + maxSize * 0.75;
+
+} else {
+  cow.scale.setScalar(1);
+
+  cow.position.copy(idleBasePosition);
 }
 
   renderer.render(scene, camera);
