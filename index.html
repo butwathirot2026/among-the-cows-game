@@ -1418,6 +1418,13 @@ if (isPetting) {
       eye.userData.blinkCenterZ * (1 - blinkScale);
   });
 
+     // ยกวัวขึ้นบนกองฟางเฉพาะหน้า WARDROBE
+if (
+  document.querySelector(".game").classList.contains("wardrobe-mode")
+) {
+  cow.position.z += maxSize * 0.15;
+}
+
   renderer.render(scene, camera);
 }
 
