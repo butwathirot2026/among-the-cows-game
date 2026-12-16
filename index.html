@@ -1289,16 +1289,20 @@ if (cowMood === "HAPPY") {
     idleBasePosition.z + Math.abs(Math.sin(tailTime * 2.5)) * 0.012;
 
 }
+
 else if (cowMood === "CURIOUS") {
 
-  // สนใจสิ่งรอบตัว เชิดหัวเล็กน้อย
+  // สนใจสิ่งรอบตัว เชิดหัวและโยกเบา ๆ
   cow.rotation.x =
-    idleBaseRotationX + Math.sin(tailTime * 1.2) * 0.025 - 0.045;
+    idleBaseRotationX +
+    Math.sin(tailTime * 1.8) * 0.035 - 0.045;
 
   cow.position.z =
-    idleBasePosition.z + Math.sin(tailTime * 1.5) * 0.008;
+    idleBasePosition.z +
+    Math.sin(tailTime * 1.8) * 0.012;
 
 }
+
 else if (cowMood === "SAD") {
 
   // ก้มหน้าและขยับตัวน้อยลง
