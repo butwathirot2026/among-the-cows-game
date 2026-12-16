@@ -1440,23 +1440,7 @@ if (
     idleBasePosition.z + maxSize * 0.50;
 }
 
-     // เลื่อนกรอบกล้องขึ้นโดยรักษามุมมองเดิม
-if (
-  document.querySelector(".game").classList.contains("wardrobe-mode")
-) {
-  const offset = maxSize * 0.35;
-
-  camera.position.set(
-    farmCameraPosition.x,
-    farmCameraPosition.y,
-    farmCameraPosition.z + offset
-  );
-
-  camera.lookAt(0, 0, offset);
-} else {
-  camera.position.copy(farmCameraPosition);
-  camera.lookAt(0, 0, 0);
-}
+   
      
   renderer.render(scene, camera);
 }
