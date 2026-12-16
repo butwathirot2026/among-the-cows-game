@@ -1246,6 +1246,74 @@ const hatBuckle = new THREE.Mesh(
 hatBuckle.position.set(0, -0.175, 0.105);
 cowboyHat.add(hatBuckle);
 
+    
+// ===== WESTERN HAT DECORATIONS =====
+
+// เส้นเย็บสีครีมรอบปีกหมวก
+const stitchMaterial = new THREE.MeshBasicMaterial({
+  color: 0xe5c99b
+});
+
+const brimStitch = new THREE.Mesh(
+  new THREE.TorusGeometry(0.315, 0.004, 6, 64),
+  stitchMaterial
+);
+
+brimStitch.scale.set(1.15, 0.9, 1);
+brimStitch.position.z = 0.025;
+cowboyHat.add(brimStitch);
+
+// หมุดเงินรอบแถบหนัง
+const silverMaterial = new THREE.MeshBasicMaterial({
+  color: 0xc9c9c9,
+  metalness: 0.7
+});
+
+for (let i = 0; i < 12; i++) {
+  const angle = (i / 12) * Math.PI * 2;
+
+  const stud = new THREE.Mesh(
+    new THREE.SphereGeometry(0.012, 12, 12),
+    silverMaterial
+  );
+
+  stud.position.set(
+    Math.sin(angle) * 0.178,
+    -Math.cos(angle) * 0.178,
+    0.09
+  );
+
+  cowboyHat.add(stud);
+}
+
+// ดาวเงินด้านหน้าหมวก
+const starShape = new THREE.Shape();
+
+for (let i = 0; i < 10; i++) {
+  const angle = (i / 10) * Math.PI * 2 - Math.PI / 2;
+  const radius = i % 2 === 0 ? 0.045 : 0.021;
+
+  const x = Math.cos(angle) * radius;
+  const y = Math.sin(angle) * radius;
+
+  if (i === 0) starShape.moveTo(x, y);
+  else starShape.lineTo(x, y);
+}
+
+starShape.closePath();
+
+const star = new THREE.Mesh(
+  new THREE.ShapeGeometry(starShape),
+  silverMaterial
+);
+
+star.rotation.x = Math.PI / 2;
+star.position.set(0, -0.148, 0.22);
+cowboyHat.add(star);
+
+console.log("WESTERN HAT DECORATIONS ADDED");
+
+
 // ขนาดและตำแหน่งเดิมที่ปรับไว้
 cowboyHat.scale.setScalar(1.6);
 cowboyHat.position.set(0, 0.50, 3.06);
