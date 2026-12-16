@@ -1319,9 +1319,27 @@ cowboyHat.scale.setScalar(1.6);
 cowboyHat.position.set(0, 0.56, 3.06);
 cowboyHat.rotation.set(0, 0, Math.PI);
     
+
 cow.add(cowboyHat);
 
-console.log("WESTERN COWBOY HAT ADDED");
+// ===== HAT ANCHOR =====
+const hatAnchor = new THREE.Group();
+
+hatAnchor.position.copy(cowboyHat.position);
+hatAnchor.rotation.copy(cowboyHat.rotation);
+hatAnchor.scale.copy(cowboyHat.scale);
+
+cow.add(hatAnchor);
+
+// ย้ายหมวกคาวบอยเข้าไปอยู่ในจุดอ้างอิง
+cowboyHat.position.set(0, 0, 0);
+cowboyHat.rotation.set(0, 0, 0);
+cowboyHat.scale.setScalar(1);
+
+hatAnchor.add(cowboyHat);
+
+console.log("HAT ANCHOR READY");
+
 
 
     
