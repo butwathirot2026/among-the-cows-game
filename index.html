@@ -497,6 +497,12 @@ body:has(.game.farm-mode) {
   background: rgba(201, 154, 69, 0.2);
 }
 
+    .wardrobe-item-preview {
+  width: 65px;
+  height: 55px;
+  object-fit: contain;
+  display: block;
+}
     
   </style>
 </head>
@@ -1032,10 +1038,16 @@ function selectWardrobeCategory(category, button) {
 
     const hatItem = document.createElement("button");
     hatItem.className = "wardrobe-item-card";
-    hatItem.innerHTML = `
-      <span class="wardrobe-item-icon">🤠</span>
-      <span>COWBOY HAT</span>
-    `;
+   const previewImage = window.captureCowboyHatPreview();
+
+hatItem.innerHTML = `
+  <img
+    src="${previewImage}"
+    alt="COWBOY HAT"
+    class="wardrobe-item-preview"
+  >
+  <span>COWBOY HAT</span>
+`;
 
     hatItem.onclick = function() {
       if (hatAnchor.children.includes(cowboyHat)) {
@@ -1045,23 +1057,61 @@ function selectWardrobeCategory(category, button) {
         hatAnchor.add(cowboyHat);
         
 // ===== CAPTURE COWBOY HAT PREVIEW =====
+// ===== CAPTURE COWBOY HAT PREVIEW =====
 window.captureCowboyHatPreview = function() {
-  const originalVisible = cowboyHat.visible;
 
-  // ซ่อนวัวส่วนอื่นชั่วคราว
-  cow.visible = false;
-  cowboyHat.visible = true;
+  const previewScene = new THREE.Scene();
 
+  previewScene.add(
+    new THREE.AmbientLight(0xffffff, 1.8)
+  );
+
+  const previewLight = new THREE.DirectionalLight(0xffffff, 2);
+  previewLight.position.set(3, 4, 6);
+  previewScene.add(previewLight);
+
+  // คัดลอกหมวกพร้อมตำแหน่งและทิศทางจาก Anchor
+  const previewHat = hatAnchor.clone(true);
+
+  previewHat.position.set(0, 0, 0);
+  previewScene.add(previewHat);
+
+  // จัดหมวกให้อยู่กลางภาพ
+  const box = new THREE.Box3().setFromObject(previewHat);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+
+  previewHat.position.set(
+    -center.x,
+    -center.y,
+    -center.z
+  );
+
+  const maxSize = Math.max(size.x, size.y, size.z);
+
+  const previewCamera = new THREE.PerspectiveCamera(
+    35,
+    renderer.domElement.width / renderer.domElement.height,
+    0.1,
+    100
+  );
+
+  const distance = (maxSize / 2) /
+    Math.tan(THREE.MathUtils.degToRad(35 / 2)) * 1.5;
+
+  previewCamera.up.set(0, 0, 1);
+  previewCamera.position.set(0, distance, 0.1);
+  previewCamera.lookAt(0, 0, 0);
+
+  // แสดงภาพหมวกชั่วคราว
+  renderer.render(previewScene, previewCamera);
+
+  const image = renderer.domElement.toDataURL("image/png");
+
+  // กลับไปแสดงฉากวัวตามปกติ
   renderer.render(scene, camera);
 
-  const previewImage = renderer.domElement.toDataURL("image/png");
-
-  cow.visible = true;
-  cowboyHat.visible = originalVisible;
-
-  renderer.render(scene, camera);
-
-  return previewImage;
+  return image;
 };
 
         hatItem.classList.add("selected");
