@@ -1063,13 +1063,6 @@ const earParts = earNames
   .map(name => cow.getObjectByName(name))
   .filter(Boolean);
 
-    / ตรวจสอบชื่อชิ้นส่วนทั้งหมดในโมเดล
-cow.traverse((obj) => {
-  if (obj.isMesh) {
-    console.log("MODEL PART:", obj.name);
-  }
-});
-
 const earBaseRotations = earParts.map(ear => ({
   ear: ear,
   name: ear.name,
