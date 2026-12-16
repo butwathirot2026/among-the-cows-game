@@ -1184,10 +1184,10 @@ let newMood;
 if (testSleepy || hour >= 22 || hour < 6) {
   newMood = "SLEEPY";
 }
-else if (inactiveTime >= 120000) {
+else if (inactiveTime >= 300000) {
   newMood = "SAD";
 }
-else if (inactiveTime >= 30000) {
+else if (inactiveTime >= 120000) {
   newMood = "CURIOUS";
 }
 else {
