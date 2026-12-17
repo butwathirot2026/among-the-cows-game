@@ -1384,7 +1384,11 @@ bridge.position.set(0, eyeY + 0.035, eyeZ);
 glasses.add(bridge);
 
 
-  glasses.rotation.set(0, 0, 0);
+ glasses.rotation.set(
+  THREE.MathUtils.degToRad(15),
+  0,
+  0
+);
 // ยึดแว่นกับโมเดลวัว
 cow.add(glasses);
 
