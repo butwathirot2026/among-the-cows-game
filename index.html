@@ -1307,21 +1307,7 @@ window.cow.traverse((obj) => {
 
 console.log("COW MESH LIST:", window.cowMeshNames);
 
-    window.cowEyeData = [];
-
-window.cow.traverse((obj) => {
-  if (obj.name.startsWith("Eye_") && obj.isMesh) {
-    const worldPos = new THREE.Vector3();
-    obj.getWorldPosition(worldPos);
-
-    window.cowEyeData.push({
-      name: obj.name,
-      x: worldPos.x,
-      y: worldPos.y,
-      z: worldPos.z
-    });
-  }
-});
+   
 
 console.log("COW EYE DATA:", window.cowEyeData);
 
@@ -1344,6 +1330,30 @@ console.log("COW EYE DATA:", window.cowEyeData);
     });
 
    scene.add(cow);
+    cow.updateMatrixWorld(true);
+
+window.cowEyeData = [];
+
+cow.traverse((obj) => {
+  if (obj.name.startsWith("Eye_") && obj.isMesh) {
+
+    const box = new THREE.Box3().setFromObject(obj);
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+
+    window.cowEyeData.push({
+      name: obj.name,
+      x: center.x,
+      y: center.y,
+      z: center.z,
+      width: size.x,
+      height: size.y,
+      depth: size.z
+    });
+  }
+});
+
+console.log("COW EYE DATA:", window.cowEyeData);
     
 
     // คำนวณขนาดโมเดล
