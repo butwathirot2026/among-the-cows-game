@@ -1330,6 +1330,66 @@ console.log("COW EYE DATA:", window.cowEyeData);
     });
 
    scene.add(cow);
+    // ===== 3D BLACK GLASSES =====
+const glasses = new THREE.Group();
+
+const blackFrame = new THREE.MeshStandardMaterial({
+  color: 0x171717,
+  roughness: 0.3,
+  metalness: 0.1
+});
+
+const darkLens = new THREE.MeshStandardMaterial({
+  color: 0x101820,
+  roughness: 0.2,
+  metalness: 0.25
+});
+
+// ตำแหน่งกึ่งกลางดวงตา
+const eyeX = 0.34;
+const eyeY = 1.19;
+const eyeZ = 2.68;
+
+// เลนส์สองข้าง
+[-1, 1].forEach(side => {
+  const lens = new THREE.Mesh(
+    new THREE.SphereGeometry(0.205, 32, 24),
+    darkLens
+  );
+
+  lens.scale.set(0.95, 0.68, 0.12);
+  lens.position.set(side * eyeX, eyeY, eyeZ);
+
+  glasses.add(lens);
+
+  // กรอบรอบเลนส์
+  const rim = new THREE.Mesh(
+    new THREE.TorusGeometry(0.19, 0.025, 10, 48),
+    blackFrame
+  );
+
+  rim.scale.set(1, 0.72, 1);
+  rim.position.set(side * eyeX, eyeY, eyeZ + 0.025);
+
+  glasses.add(rim);
+});
+
+// สะพานแว่น
+const bridge = new THREE.Mesh(
+  new THREE.BoxGeometry(0.18, 0.045, 0.045),
+  blackFrame
+);
+
+bridge.position.set(0, eyeY + 0.035, eyeZ);
+glasses.add(bridge);
+
+// ยึดแว่นกับโมเดลวัว
+cow.add(glasses);
+
+window.cowGlasses = glasses;
+glasses.visible = true;
+
+console.log("3D GLASSES CREATED");
     cow.updateMatrixWorld(true);
 
 window.cowEyeData = [];
