@@ -1892,9 +1892,10 @@ brimStitch.position.z = 0.025;
 cowboyHat.add(brimStitch);
 
 // หมุดเงินรอบแถบหนัง
-const silverMaterial = new THREE.MeshBasicMaterial({
+const silverMaterial = new THREE.MeshStandardMaterial({
   color: 0xc9c9c9,
-  metalness: 0.7
+  metalness: 0.7,
+  roughness: 0.25
 });
 
 for (let i = 0; i < 12; i++) {
