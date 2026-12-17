@@ -999,55 +999,7 @@ if (hasCow) {
 
     initLIFF();
 
-    // ===== CAPTURE COWBOY HAT PREVIEW =====
-window.captureCowboyHatPreview = function() {
-
-  const previewScene = new THREE.Scene();
-
-  previewScene.add(
-    new THREE.AmbientLight(0xffffff, 1.8)
-  );
-
-  const previewLight = new THREE.DirectionalLight(0xffffff, 2);
-  previewLight.position.set(3, 4, 6);
-  previewScene.add(previewLight);
-
- const previewHat = cowboyHat.clone(true);
-
-  previewHat.position.set(0, 0, 0);
-  previewScene.add(previewHat);
-
-  const box = new THREE.Box3().setFromObject(previewHat);
-  const center = box.getCenter(new THREE.Vector3());
-  const size = box.getSize(new THREE.Vector3());
-
-  previewHat.position.set(-center.x, -center.y, -center.z);
-
-  const maxSize = Math.max(size.x, size.y, size.z);
-
-  const previewCamera = new THREE.PerspectiveCamera(
-    35,
-    renderer.domElement.width / renderer.domElement.height,
-    0.1,
-    100
-  );
-
-  const distance = (maxSize / 2) /
-    Math.tan(THREE.MathUtils.degToRad(35 / 2)) * 1.5;
-
-  previewCamera.up.set(0, 0, 1);
-  previewCamera.position.set(0, distance, 0.1);
-  previewCamera.lookAt(0, 0, 0);
-
-  renderer.render(previewScene, previewCamera);
-
-  const image = renderer.domElement.toDataURL("image/png");
-
-  renderer.render(scene, camera);
-
-  return image;
-};
-
+  
     // ===== WARDROBE CATEGORY SELECTION =====
 
 function selectWardrobeCategory(category, button) {
@@ -1083,39 +1035,42 @@ function selectWardrobeCategory(category, button) {
   console.log("WARDROBE CATEGORY:", category);
   
   // แสดงไอเทมในแต่ละหมวด
-  if (category === "hat") {
+ 
+// แสดงไอเทมในแต่ละหมวด
+if (category === "hat") {
 
-    const hatItem = document.createElement("button");
-    hatItem.className = "wardrobe-item-card";
-   const previewImage = window.captureCowboyHatPreview();
+  const hatItem = document.createElement("button");
+  hatItem.className = "wardrobe-item-card";
 
-hatItem.innerHTML = `
-  <img
-    src="${previewImage}"
-    alt="COWBOY HAT"
-    class="wardrobe-item-preview"
-  >
-  <span>COWBOY HAT</span>
-`;
+  const previewImage = window.captureCowboyHatPreview();
 
-    hatItem.onclick = function() {
-      if (hatAnchor.children.includes(cowboyHat)) {
-        hatAnchor.remove(cowboyHat);
-        hatItem.classList.remove("selected");
-      } else {
-        hatAnchor.add(cowboyHat);
-        
+  hatItem.innerHTML = `
+    <img
+      src="${previewImage}"
+      alt="COWBOY HAT"
+      class="wardrobe-item-preview"
+    >
+    <span>COWBOY HAT</span>
+  `;
 
+  hatItem.onclick = function() {
 
+    if (window.hatAnchor.children.includes(window.cowboyHat)) {
 
-        hatItem.classList.add("selected");
-      }
-    };
+      window.hatAnchor.remove(window.cowboyHat);
+      hatItem.classList.remove("selected");
 
-    itemList.appendChild(hatItem);
-  }
+    } else {
 
+      window.hatAnchor.add(window.cowboyHat);
+      hatItem.classList.add("selected");
+
+    }
+  };
+
+  itemList.appendChild(hatItem);
 }
+
 
   
     
@@ -1281,6 +1236,18 @@ window.setCowMouthMood = function(mood) {
 
     // จัดวัวให้อยู่กลางจอ
     cow.position.sub(center);
+
+    // ===== COWBOY HAT PREVIEW RENDERER =====
+
+const hatPreviewRenderer = new THREE.WebGLRenderer({
+  antialias: true,
+  alpha: true,
+  preserveDrawingBuffer: true
+});
+
+hatPreviewRenderer.setSize(300, 300);
+hatPreviewRenderer.setPixelRatio(1);
+hatPreviewRenderer.setClearColor(0x000000, 0);
 
   
 // ===== WESTERN COWBOY HAT 3D =====
@@ -1455,6 +1422,57 @@ cowboyHat.scale.setScalar(1);
 hatAnchor.add(cowboyHat);
 
 console.log("HAT ANCHOR READY");
+
+    window.cowboyHat = cowboyHat;
+window.hatAnchor = hatAnchor;
+    
+// ===== CAPTURE COWBOY HAT PREVIEW =====
+
+window.captureCowboyHatPreview = function() {
+
+  const previewScene = new THREE.Scene();
+
+  previewScene.add(
+    new THREE.AmbientLight(0xffffff, 1.8)
+  );
+
+  const previewLight = new THREE.DirectionalLight(0xffffff, 2);
+  previewLight.position.set(3, 4, 6);
+  previewScene.add(previewLight);
+
+  const previewHat = cowboyHat.clone(true);
+
+  previewHat.position.set(0, 0, 0);
+  previewHat.rotation.set(0, 0, 0);
+  previewHat.scale.setScalar(1);
+
+  previewScene.add(previewHat);
+  previewScene.updateMatrixWorld(true);
+
+  const box = new THREE.Box3().setFromObject(previewHat);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+
+  previewHat.position.sub(center);
+
+  const maxSize = Math.max(size.x, size.y, size.z);
+
+  const previewCamera = new THREE.PerspectiveCamera(
+    35, 1, 0.1, 100
+  );
+
+  const distance = (maxSize / 2) /
+    Math.tan(THREE.MathUtils.degToRad(35 / 2)) * 2.2;
+
+  previewCamera.up.set(0, 0, 1);
+  previewCamera.position.set(0, distance, 0.1);
+  previewCamera.lookAt(0, 0, 0);
+
+  hatPreviewRenderer.render(previewScene, previewCamera);
+
+  return hatPreviewRenderer.domElement.toDataURL("image/png");
+};
+
 
 
 
