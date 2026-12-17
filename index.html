@@ -1236,6 +1236,12 @@ glassesItem.onclick = async function() {
 
   // เปลี่ยนแว่นทันที ไม่ต้องรอ Google Sheet
   window.cowGlasses.visible = newState;
+  // ซ่อนแว่นทองเมื่อเลือกแว่นดำ
+if (newState) {
+  window.goldRoundGlasses.visible = false;
+
+  goldGlassesItem.classList.remove("selected");
+}
 
   glassesItem.classList.toggle(
     "selected",
