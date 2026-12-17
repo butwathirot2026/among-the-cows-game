@@ -1037,39 +1037,67 @@ function selectWardrobeCategory(category, button) {
   // แสดงไอเทมในแต่ละหมวด
  
 // แสดงไอเทมในแต่ละหมวด
+
 if (category === "hat") {
 
-  const hatItem = document.createElement("button");
-  hatItem.className = "wardrobe-item-card";
+  // ===== COWBOY HAT ITEM =====
+  const cowboyItem = document.createElement("button");
+  cowboyItem.className = "wardrobe-item-card";
 
-  const previewImage = window.captureCowboyHatPreview();
+  const cowboyPreview = window.captureCowboyHatPreview();
 
-  hatItem.innerHTML = `
-    <img
-      src="${previewImage}"
-      alt="COWBOY HAT"
-      class="wardrobe-item-preview"
-    >
+  cowboyItem.innerHTML = `
+    <img src="${cowboyPreview}"
+         alt="COWBOY HAT"
+         class="wardrobe-item-preview">
     <span>COWBOY HAT</span>
   `;
 
-  hatItem.onclick = function() {
+  // ===== SANTA HAT ITEM =====
+  const santaItem = document.createElement("button");
+  santaItem.className = "wardrobe-item-card";
 
-    if (window.hatAnchor.children.includes(window.cowboyHat)) {
+  const santaPreview = window.captureSantaHatPreview();
 
-      window.hatAnchor.remove(window.cowboyHat);
-      hatItem.classList.remove("selected");
+  santaItem.innerHTML = `
+    <img src="${santaPreview}"
+         alt="SANTA HAT"
+         class="wardrobe-item-preview">
+    <span>SANTA HAT</span>
+  `;
 
-    } else {
+  // สถานะเริ่มต้น
+  cowboyItem.classList.toggle("selected", window.cowboyHat.visible);
+  santaItem.classList.toggle("selected", window.santaHat.visible);
 
-      window.hatAnchor.add(window.cowboyHat);
-      hatItem.classList.add("selected");
+  // ===== เลือก Cowboy Hat =====
+  cowboyItem.onclick = function() {
 
-    }
+    const isEquipped = window.cowboyHat.visible;
+
+    window.cowboyHat.visible = !isEquipped;
+    window.santaHat.visible = false;
+
+    cowboyItem.classList.toggle("selected", !isEquipped);
+    santaItem.classList.remove("selected");
   };
 
-   itemList.appendChild(hatItem);
-  }
+  // ===== เลือก Santa Hat =====
+  santaItem.onclick = function() {
+
+    const isEquipped = window.santaHat.visible;
+
+    window.santaHat.visible = !isEquipped;
+    window.cowboyHat.visible = false;
+
+    santaItem.classList.toggle("selected", !isEquipped);
+    cowboyItem.classList.remove("selected");
+  };
+
+  itemList.appendChild(cowboyItem);
+  itemList.appendChild(santaItem);
+}
+
 
 }
 
@@ -1407,6 +1435,68 @@ cowboyHat.rotation.set(0, 0, Math.PI);
 
 cow.add(cowboyHat);
 
+    
+ // ===== SANTA HAT 3D =====
+
+const santaHat = new THREE.Group();
+
+// วัสดุสีแดงและขาว
+const santaRed = new THREE.MeshBasicMaterial({
+  color: 0xc71925,
+  side: THREE.DoubleSide
+});
+
+const santaWhite = new THREE.MeshBasicMaterial({
+  color: 0xffffff,
+  side: THREE.DoubleSide
+});
+
+// ขอบขนสีขาว
+const santaBrim = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.19, 0.19, 0.07, 48),
+  santaWhite
+);
+
+santaBrim.rotation.x = Math.PI / 2;
+santaHat.add(santaBrim);
+
+// ตัวหมวกทรงกรวยโค้ง
+const santaProfile = [
+  new THREE.Vector2(0, 0),
+  new THREE.Vector2(0.18, 0),
+  new THREE.Vector2(0.15, 0.06),
+  new THREE.Vector2(0.11, 0.13),
+  new THREE.Vector2(0.075, 0.19),
+  new THREE.Vector2(0.045, 0.23),
+  new THREE.Vector2(0, 0.23)
+];
+
+const santaBody = new THREE.Mesh(
+  new THREE.LatheGeometry(santaProfile, 48),
+  santaRed
+);
+
+santaBody.rotation.x = Math.PI / 2;
+santaBody.position.z = 0.025;
+santaHat.add(santaBody);
+
+// ลูกปุยปลายหมวก
+const santaPom = new THREE.Mesh(
+  new THREE.SphereGeometry(0.055, 20, 20),
+  santaWhite
+);
+
+santaPom.position.set(0.045, 0, 0.25);
+santaHat.add(santaPom);
+
+// ขนาดและตำแหน่งให้ตรงกับหมวกคาวบอย
+santaHat.scale.setScalar(1.6);
+santaHat.position.set(0, 0.56, 3.06);
+santaHat.rotation.set(0, 0, Math.PI);
+
+console.log("SANTA HAT CREATED");
+
+
 // ===== HAT ANCHOR =====
 const hatAnchor = new THREE.Group();
 
@@ -1422,6 +1512,23 @@ cowboyHat.rotation.set(0, 0, 0);
 cowboyHat.scale.setScalar(1);
 
 hatAnchor.add(cowboyHat);
+cowboyHat.visible = false;
+    
+ // ===== ADD SANTA HAT TO ANCHOR =====
+
+santaHat.position.set(0, 0, 0);
+santaHat.rotation.set(0, 0, 0);
+santaHat.scale.setScalar(1);
+
+// ซ่อน Santa Hat ไว้ก่อน
+santaHat.visible = false;
+
+hatAnchor.add(santaHat);
+
+window.santaHat = santaHat;
+
+console.log("SANTA HAT ATTACHED");
+
 
 console.log("HAT ANCHOR READY");
 
@@ -1474,6 +1581,55 @@ window.captureCowboyHatPreview = function() {
 
   return hatPreviewRenderer.domElement.toDataURL("image/png");
 };
+
+    
+// ===== CAPTURE SANTA HAT PREVIEW =====
+
+window.captureSantaHatPreview = function() {
+
+  const previewScene = new THREE.Scene();
+
+  previewScene.add(
+    new THREE.AmbientLight(0xffffff, 1.8)
+  );
+
+  const previewLight = new THREE.DirectionalLight(0xffffff, 2);
+  previewLight.position.set(3, 4, 6);
+  previewScene.add(previewLight);
+
+  const previewHat = santaHat.clone(true);
+
+  previewHat.position.set(0, 0, 0);
+  previewHat.rotation.set(0, 0, 0);
+  previewHat.scale.setScalar(1);
+
+  previewScene.add(previewHat);
+  previewScene.updateMatrixWorld(true);
+
+  const box = new THREE.Box3().setFromObject(previewHat);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+
+  previewHat.position.sub(center);
+
+  const maxSize = Math.max(size.x, size.y, size.z);
+
+  const previewCamera = new THREE.PerspectiveCamera(
+    35, 1, 0.1, 100
+  );
+
+  const distance = (maxSize / 2) /
+    Math.tan(THREE.MathUtils.degToRad(35 / 2)) * 2.2;
+
+  previewCamera.up.set(0, 0, 1);
+  previewCamera.position.set(0, distance, 0.1);
+  previewCamera.lookAt(0, 0, 0);
+
+  hatPreviewRenderer.render(previewScene, previewCamera);
+
+  return hatPreviewRenderer.domElement.toDataURL("image/png");
+};
+
 
 
 
