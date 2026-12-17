@@ -1795,17 +1795,38 @@ const starGlasses = new THREE.Group();
 // ===== MATERIALS =====
 
 // กรอบสีรุ้งสะท้อนแสง
+// ===== RAINBOW CHROME TEXTURE =====
+const rainbowCanvas = document.createElement("canvas");
+rainbowCanvas.width = 512;
+rainbowCanvas.height = 128;
+
+const rainbowCtx = rainbowCanvas.getContext("2d");
+
+const rainbowGradient = rainbowCtx.createLinearGradient(
+  0, 0, 512, 0
+);
+
+rainbowGradient.addColorStop(0.00, "#ff3030");
+rainbowGradient.addColorStop(0.16, "#ffb52e");
+rainbowGradient.addColorStop(0.32, "#faff38");
+rainbowGradient.addColorStop(0.48, "#38ff8b");
+rainbowGradient.addColorStop(0.64, "#35cfff");
+rainbowGradient.addColorStop(0.80, "#7655ff");
+rainbowGradient.addColorStop(1.00, "#ff45d4");
+
+rainbowCtx.fillStyle = rainbowGradient;
+rainbowCtx.fillRect(0, 0, 512, 128);
+
+const rainbowTexture = new THREE.CanvasTexture(rainbowCanvas);
+rainbowTexture.colorSpace = THREE.SRGBColorSpace;
+
 const starRainbowMaterial = new THREE.MeshPhysicalMaterial({
-  color: 0xffa8ed,
-  metalness: 0.35,
-  roughness: 0.2,
-  iridescence: 1,
-  iridescenceIOR: 1.8,
-  iridescenceThicknessRange: [100, 700],
+  map: rainbowTexture,
+  color: 0xffffff,
+  metalness: 0.65,
+  roughness: 0.18,
   clearcoat: 1,
-  clearcoatRoughness: 0.08,
-  emissive: 0x551044,
-  emissiveIntensity: 0.25,
+  clearcoatRoughness: 0.06,
   side: THREE.DoubleSide
 });
 
