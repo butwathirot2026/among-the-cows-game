@@ -1796,15 +1796,17 @@ const starGlasses = new THREE.Group();
 
 // กรอบสีรุ้งสะท้อนแสง
 const starRainbowMaterial = new THREE.MeshPhysicalMaterial({
-  color: 0xffffff,
-  metalness: 1,
-  roughness: 0.08,
+  color: 0xffa8ed,
+  metalness: 0.35,
+  roughness: 0.2,
   iridescence: 1,
-  iridescenceIOR: 2.0,
-  iridescenceThicknessRange: [150, 650],
+  iridescenceIOR: 1.8,
+  iridescenceThicknessRange: [100, 700],
   clearcoat: 1,
-  clearcoatRoughness: 0.04,
-  envMapIntensity: 1.5
+  clearcoatRoughness: 0.08,
+  emissive: 0x551044,
+  emissiveIntensity: 0.25,
+  side: THREE.DoubleSide
 });
 
 // เลนส์สีชมพูโปร่งใส
