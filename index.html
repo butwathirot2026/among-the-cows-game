@@ -1284,11 +1284,13 @@ glassesItem.onclick = async function() {
 
   // เปลี่ยนแว่นทันที ไม่ต้องรอ Google Sheet
   window.cowGlasses.visible = newState;
-  // ซ่อนแว่นทองเมื่อเลือกแว่นดำ
+ // ซ่อนแว่นทองและแว่นดาวเมื่อเลือกแว่นดำ
 if (newState) {
   window.goldRoundGlasses.visible = false;
+  window.starGlasses.visible = false;
 
   goldGlassesItem.classList.remove("selected");
+  starGlassesItem.classList.remove("selected");
 }
 
   glassesItem.classList.toggle(
@@ -1349,17 +1351,20 @@ if (newState) {
   goldGlassesItem.onclick = function() {
 
     const newState = !window.goldRoundGlasses.visible;
+    
+// สลับแว่น ไม่ให้สวมพร้อมกัน
+window.cowGlasses.visible = false;
+window.starGlasses.visible = false;
+window.goldRoundGlasses.visible = newState;
 
-    // สลับแว่น ไม่ให้สวมพร้อมกัน
-    window.cowGlasses.visible = false;
-    window.goldRoundGlasses.visible = newState;
+// อัปเดตสถานะการ์ด
+glassesItem.classList.remove("selected");
+starGlassesItem.classList.remove("selected");
 
-    // อัปเดตสถานะการ์ด
-    goldGlassesItem.classList.toggle(
-      "selected",
-      newState
-    );
-
+goldGlassesItem.classList.toggle(
+  "selected",
+  newState
+);
     glassesItem.classList.toggle(
       "selected",
       false
