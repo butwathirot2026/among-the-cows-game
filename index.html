@@ -1348,7 +1348,7 @@ const darkLens = new THREE.MeshStandardMaterial({
 // ตำแหน่งกึ่งกลางดวงตา
 const eyeX = 0.34;
 const eyeY = 1.19;
-const eyeZ = 2.8;
+const eyeZ = 2.65;
 
 // เลนส์สองข้าง
 [-1, 1].forEach(side => {
@@ -1384,7 +1384,7 @@ bridge.position.set(0, eyeY + 0.035, eyeZ);
 glasses.add(bridge);
 
 
-   glasses.rotation.x = THREE.MathUtils.degToRad(-45);
+  glasses.rotation.set(0, 0, 0);
 // ยึดแว่นกับโมเดลวัว
 cow.add(glasses);
 
