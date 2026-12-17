@@ -2319,7 +2319,7 @@ royalCrown.add(crownRim);
 
 // ยอดแหลมมงกุฎ 5 ยอด ตั้งตรงรอบวง
 for (let i = 0; i < 5; i++) {
-  const angle = (i / 5) * Math.PI * 2;
+  const angle = (i / 5) * Math.PI * 2 + Math.PI / 5;
 
   const x = Math.sin(angle) * 0.24;
   const y = Math.cos(angle) * 0.24;
