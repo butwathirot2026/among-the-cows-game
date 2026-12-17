@@ -1307,6 +1307,24 @@ window.cow.traverse((obj) => {
 
 console.log("COW MESH LIST:", window.cowMeshNames);
 
+    window.cowEyeData = [];
+
+window.cow.traverse((obj) => {
+  if (obj.name.startsWith("Eye_") && obj.isMesh) {
+    const worldPos = new THREE.Vector3();
+    obj.getWorldPosition(worldPos);
+
+    window.cowEyeData.push({
+      name: obj.name,
+      x: worldPos.x,
+      y: worldPos.y,
+      z: worldPos.z
+    });
+  }
+});
+
+console.log("COW EYE DATA:", window.cowEyeData);
+
     // ตรวจสอบชิ้นส่วนปากและค่าการหมุน
     cow.traverse((obj) => {
       if (obj.name.startsWith("Smile_")) {
