@@ -2207,6 +2207,56 @@ window.captureGlassesPreview = function() {
 };
 
 console.log("GLASSES PREVIEW READY");
+    
+// ===== CAPTURE GOLD ROUND GLASSES PREVIEW =====
+
+window.captureGoldRoundGlassesPreview = function() {
+
+  const previewScene = new THREE.Scene();
+
+  previewScene.add(
+    new THREE.AmbientLight(0xffffff, 1.8)
+  );
+
+  const previewLight = new THREE.DirectionalLight(0xffffff, 2);
+  previewLight.position.set(3, 4, 6);
+  previewScene.add(previewLight);
+
+  const previewGlasses = window.goldRoundGlasses.clone(true);
+
+  previewGlasses.visible = true;
+  previewGlasses.position.set(0, 0, 0);
+  previewGlasses.scale.setScalar(1);
+
+  previewScene.add(previewGlasses);
+  previewScene.updateMatrixWorld(true);
+
+  const box = new THREE.Box3().setFromObject(previewGlasses);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+
+  previewGlasses.position.sub(center);
+
+  const maxSize = Math.max(size.x, size.y, size.z);
+
+  const previewCamera = new THREE.PerspectiveCamera(
+    35, 1, 0.1, 100
+  );
+
+  const distance = (maxSize / 2) /
+    Math.tan(THREE.MathUtils.degToRad(35 / 2)) * 2.2;
+
+  previewCamera.up.set(0, 0, 1);
+  previewCamera.position.set(0, distance, 0.1);
+  previewCamera.lookAt(0, 0, 0);
+
+  hatPreviewRenderer.render(previewScene, previewCamera);
+
+  return hatPreviewRenderer.domElement.toDataURL("image/png");
+};
+
+console.log("GOLD GLASSES PREVIEW READY");
+
 
 
 
