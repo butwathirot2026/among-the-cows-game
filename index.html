@@ -1787,6 +1787,218 @@ window.goldRoundGlasses = goldRoundGlasses;
 goldRoundGlasses.visible = true;
 
 console.log("GOLD ROUND GLASSES CREATED");
+    
+// ===== RAINBOW STAR GLASSES =====
+
+const starGlasses = new THREE.Group();
+
+// ===== MATERIALS =====
+
+// กรอบสีรุ้งสะท้อนแสง
+const starRainbowMaterial = new THREE.MeshPhysicalMaterial({
+  color: 0xffffff,
+  metalness: 0.85,
+  roughness: 0.16,
+  iridescence: 1,
+  iridescenceIOR: 1.8,
+  iridescenceThicknessRange: [100, 500],
+  clearcoat: 1
+});
+
+// เลนส์สีชมพูโปร่งใส
+const starPinkLensMaterial = new THREE.MeshPhysicalMaterial({
+  color: 0xff75c8,
+  metalness: 0.05,
+  roughness: 0.12,
+  transmission: 0.3,
+  transparent: true,
+  opacity: 0.38,
+  depthWrite: false,
+  clearcoat: 1,
+  side: THREE.DoubleSide
+});
+
+// ===== STAR SHAPE FUNCTION =====
+
+function makeStarShape(outerRadius, innerRadius) {
+  const shape = new THREE.Shape();
+
+  for (let i = 0; i < 10; i++) {
+    const angle = Math.PI / 2 + i * Math.PI / 5;
+
+    const radius = i % 2 === 0
+      ? outerRadius
+      : innerRadius;
+
+    const x = Math.cos(angle) * radius;
+    const y = Math.sin(angle) * radius;
+
+    if (i === 0) {
+      shape.moveTo(x, y);
+    } else {
+      shape.lineTo(x, y);
+    }
+  }
+
+  shape.closePath();
+  return shape;
+}
+
+// ===== TWO STAR FRAMES =====
+
+[-1, 1].forEach(side => {
+
+  const starX = side * eyeX;
+
+  // กรอบดาวแบบมีช่องตรงกลาง
+  const frameShape = makeStarShape(0.235, 0.115);
+
+  const innerHole = makeStarShape(0.205, 0.095);
+
+  const holePath = new THREE.Path();
+
+  const holePoints = innerHole.getPoints(10).reverse();
+
+  holePath.moveTo(
+    holePoints[0].x,
+    holePoints[0].y
+  );
+
+  for (let i = 1; i < holePoints.length; i++) {
+    holePath.lineTo(
+      holePoints[i].x,
+      holePoints[i].y
+    );
+  }
+
+  holePath.closePath();
+  frameShape.holes.push(holePath);
+
+  const frame = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(frameShape, {
+      depth: 0.018,
+      bevelEnabled: true,
+      bevelSegments: 2,
+      bevelSize: 0.004,
+      bevelThickness: 0.003
+    }),
+    starRainbowMaterial
+  );
+
+  frame.position.set(
+    starX,
+    eyeY,
+    eyeZ
+  );
+
+  starGlasses.add(frame);
+
+  // เลนส์ดาวสีชมพู
+  const lensShape = makeStarShape(0.205, 0.095);
+
+  const lens = new THREE.Mesh(
+    new THREE.ShapeGeometry(lensShape, 24),
+    starPinkLensMaterial
+  );
+
+  lens.position.set(
+    starX,
+    eyeY,
+    eyeZ + 0.022
+  );
+
+  starGlasses.add(lens);
+
+  // จุดเชื่อมขาแว่น
+  const hinge = new THREE.Mesh(
+    new THREE.SphereGeometry(0.022, 16, 16),
+    starRainbowMaterial
+  );
+
+  hinge.position.set(
+    starX + side * 0.23,
+    eyeY,
+    eyeZ
+  );
+
+  starGlasses.add(hinge);
+
+  // ขาแว่น
+  const armCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(
+      starX + side * 0.22,
+      eyeY,
+      eyeZ
+    ),
+    new THREE.Vector3(
+      starX + side * 0.32,
+      eyeY,
+      eyeZ - 0.015
+    ),
+    new THREE.Vector3(
+      starX + side * 0.43,
+      eyeY - 0.015,
+      eyeZ - 0.04
+    )
+  ]);
+
+  const arm = new THREE.Mesh(
+    new THREE.TubeGeometry(
+      armCurve,
+      24,
+      0.012,
+      8,
+      false
+    ),
+    starRainbowMaterial
+  );
+
+  starGlasses.add(arm);
+});
+
+// ===== BRIDGE =====
+
+const starBridgeCurve = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-0.17, eyeY + 0.015, eyeZ),
+  new THREE.Vector3(-0.10, eyeY - 0.005, eyeZ + 0.005),
+  new THREE.Vector3(0, eyeY - 0.035, eyeZ + 0.008),
+  new THREE.Vector3(0.10, eyeY - 0.005, eyeZ + 0.005),
+  new THREE.Vector3(0.17, eyeY + 0.015, eyeZ)
+]);
+
+const starBridge = new THREE.Mesh(
+  new THREE.TubeGeometry(
+    starBridgeCurve,
+    32,
+    0.014,
+    12,
+    false
+  ),
+  starRainbowMaterial
+);
+
+starGlasses.add(starBridge);
+
+// ===== POSITION ON COW =====
+
+starGlasses.rotation.set(
+  THREE.MathUtils.degToRad(260),
+  0,
+  0
+);
+
+starGlasses.position.set(
+  0, -0.95, 4.05
+);
+
+cow.add(starGlasses);
+
+window.starGlasses = starGlasses;
+
+starGlasses.visible = true;
+
+console.log("RAINBOW STAR GLASSES CREATED");
+
 
 
 console.log("3D GLASSES CREATED");
