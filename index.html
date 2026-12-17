@@ -1410,13 +1410,14 @@ function createRoundedLens(width, height, radius) {
       24
     ),
     new THREE.MeshPhysicalMaterial({
-      color: 0x18232b,
-      roughness: 0.12,
-      metalness: 0.3,
-      transparent: true,
-      opacity: 0.94,
-      side: THREE.DoubleSide
-    })
+  color: 0x26333d,
+  roughness: 0.06,
+  metalness: 0.65,
+  clearcoat: 1,
+  clearcoatRoughness: 0.04,
+  reflectivity: 1,
+  side: THREE.DoubleSide
+})
   );
 
   lens.position.set(
