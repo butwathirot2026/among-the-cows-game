@@ -1045,6 +1045,43 @@ async function saveCowHatToSheet(hat) {
   return result;
 }
 
+    
+// ===== SAVE COW GLASSES TO GOOGLE SHEETS =====
+async function saveGlassesToSheet(glasses) {
+
+  const idToken = liff.getIDToken();
+
+  if (!idToken) {
+    throw new Error("ไม่พบ LINE ID Token");
+  }
+
+  const response = await fetch(
+    "https://script.google.com/macros/s/AKfycbzfCU76qAcoYV0kBUFRKwYYTrYT6_RaxeBfiI059_jmDVTedRcxE7m3kEPMaEIh4gUqbA/exec",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "saveGlasses",
+        idToken: idToken,
+        glasses: glasses
+      })
+    }
+  );
+
+  const result = await response.json();
+
+  if (!result.success) {
+    throw new Error(result.message || "บันทึกแว่นไม่สำเร็จ");
+  }
+
+  console.log("GLASSES SAVED:", result.glasses);
+
+  return result;
+}
+
+
   
     // ===== WARDROBE CATEGORY SELECTION =====
 
@@ -1187,21 +1224,34 @@ if (category === "glasses") {
   );
 
   // ===== เลือก / ถอดแว่น =====
-  glassesItem.onclick = function() {
+ 
+glassesItem.onclick = async function() {
 
-    const isEquipped = window.cowGlasses.visible;
+  const isEquipped = window.cowGlasses.visible;
+  const newState = !isEquipped;
 
-    window.cowGlasses.visible = !isEquipped;
+  try {
+    await saveGlassesToSheet(
+      newState ? "black" : ""
+    );
+
+    window.cowGlasses.visible = newState;
 
     glassesItem.classList.toggle(
       "selected",
-      !isEquipped
+      newState
     );
 
     console.log(
-      !isEquipped ? "Black Glasses Equipped" : "Black Glasses Removed"
+      newState ? "Black Glasses Equipped" : "Black Glasses Removed"
     );
-  };
+
+  } catch (error) {
+    console.error("SAVE GLASSES ERROR:", error);
+    alert("บันทึกแว่นไม่สำเร็จ กรุณาลองอีกครั้ง");
+  }
+};
+
 
   itemList.appendChild(glassesItem);
 }
@@ -1871,6 +1921,11 @@ const savedHat = window.savedCowHat || "";
 
 cowboyHat.visible = savedHat === "cowboy";
 santaHat.visible = savedHat === "santa";
+
+    // ===== RESTORE SAVED GLASSES AFTER COW LOAD =====
+const savedGlasses = window.savedCowGlasses || "";
+
+glasses.visible = savedGlasses === "black";
     
 // ===== CAPTURE COWBOY HAT PREVIEW =====
 
