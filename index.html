@@ -2258,80 +2258,125 @@ cowboyHat.rotation.set(0, 0, Math.PI);
     
 
 cow.add(cowboyHat);
-    
-// ===== BUNNY EARS HEADBAND 3D =====
+  
+// ===== ROYAL CROWN 3D =====
 
-const bunnyEars = new THREE.Group();
+const royalCrown = new THREE.Group();
 
-// วัสดุที่คาดหัว
-const bunnyBandMaterial = new THREE.MeshStandardMaterial({
-  color: 0xf4eee4,
-  roughness: 0.35
+// วัสดุทอง
+const crownGold = new THREE.MeshStandardMaterial({
+  color: 0xffc928,
+  metalness: 0.85,
+  roughness: 0.2
 });
 
-// วัสดุหูกระต่ายด้านนอก
-const bunnyOuterMaterial = new THREE.MeshStandardMaterial({
-  color: 0xfff8ef,
-  roughness: 0.38
+// วัสดุทองอ่อน
+const crownLightGold = new THREE.MeshStandardMaterial({
+  color: 0xffe58a,
+  metalness: 0.75,
+  roughness: 0.18
 });
 
-// วัสดุด้านในหู
-const bunnyInnerMaterial = new THREE.MeshStandardMaterial({
-  color: 0xf49ab5,
-  roughness: 0.45
+// อัญมณี
+const crownRed = new THREE.MeshPhysicalMaterial({
+  color: 0xff1744,
+  metalness: 0.25,
+  roughness: 0.12,
+  clearcoat: 1
 });
 
-// ที่คาดหัว
-const bunnyBand = new THREE.Mesh(
-  new THREE.TorusGeometry(0.24, 0.025, 12, 48, Math.PI),
-  bunnyBandMaterial
+const crownBlue = new THREE.MeshPhysicalMaterial({
+  color: 0x168bff,
+  metalness: 0.25,
+  roughness: 0.12,
+  clearcoat: 1
+});
+
+const crownGreen = new THREE.MeshPhysicalMaterial({
+  color: 0x21d47b,
+  metalness: 0.25,
+  roughness: 0.12,
+  clearcoat: 1
+});
+
+// ฐานมงกุฎ
+const crownBase = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.25, 0.29, 0.10, 48, 1, true),
+  crownGold
 );
 
-bunnyBand.rotation.z = Math.PI;
-bunnyEars.add(bunnyBand);
+crownBase.rotation.x = Math.PI / 2;
+royalCrown.add(crownBase);
 
-// กลุ่มหูซ้ายและขวา
-const bunnyEarPivots = [];
+// ขอบล่างมงกุฎ
+const crownRim = new THREE.Mesh(
+  new THREE.TorusGeometry(0.27, 0.025, 12, 48),
+  crownLightGold
+);
 
-[-1, 1].forEach((side) => {
-  const earPivot = new THREE.Group();
+royalCrown.add(crownRim);
 
-  // หูด้านนอก
-  const outerEar = new THREE.Mesh(
-    new THREE.SphereGeometry(0.105, 24, 32),
-    bunnyOuterMaterial
+// ยอดแหลมมงกุฎ 5 ยอด
+for (let i = 0; i < 5; i++) {
+  const angle = (i / 5) * Math.PI * 2;
+
+  const point = new THREE.Mesh(
+    new THREE.ConeGeometry(0.055, 0.20, 12),
+    crownGold
   );
 
-  outerEar.scale.set(0.75, 1.8, 0.35);
-  outerEar.position.y = 0.25;
-  earPivot.add(outerEar);
-
-  // ด้านในหู
-  const innerEar = new THREE.Mesh(
-    new THREE.SphereGeometry(0.075, 24, 32),
-    bunnyInnerMaterial
+  point.position.set(
+    Math.sin(angle) * 0.24,
+    0,
+    0.13
   );
 
-  innerEar.scale.set(0.72, 1.55, 0.18);
-  innerEar.position.set(0, 0.255, 0.032);
-  earPivot.add(innerEar);
+  point.rotation.z = -Math.sin(angle) * 0.25;
+  royalCrown.add(point);
 
-  earPivot.position.set(side * 0.16, 0.12, 0);
-  bunnyEars.add(earPivot);
+  const tip = new THREE.Mesh(
+    new THREE.SphereGeometry(0.035, 16, 16),
+    crownLightGold
+  );
 
-  bunnyEarPivots.push(earPivot);
+  tip.position.set(
+    Math.sin(angle) * 0.24,
+    0,
+    0.245
+  );
+
+  royalCrown.add(tip);
+}
+
+// อัญมณีด้านหน้า
+const gemPositions = [
+  { x: 0, z: 0.10, material: crownRed, size: 0.065 },
+  { x: -0.12, z: 0.08, material: crownBlue, size: 0.04 },
+  { x: 0.12, z: 0.08, material: crownGreen, size: 0.04 }
+];
+
+gemPositions.forEach((gem) => {
+  const stone = new THREE.Mesh(
+    new THREE.OctahedronGeometry(gem.size, 1),
+    gem.material
+  );
+
+  stone.position.set(gem.x, -0.275, gem.z);
+  royalCrown.add(stone);
 });
 
-// ตำแหน่งบนศีรษะวัว
-bunnyEars.scale.setScalar(1.6);
-bunnyEars.position.set(0, 0.56, 3.06);
+// ขนาดและตำแหน่งบนหัววัว
+royalCrown.scale.setScalar(1.6);
+royalCrown.position.set(0, 0.56, 3.06);
+royalCrown.rotation.set(0, 0, Math.PI);
 
-cow.add(bunnyEars);
+cow.add(royalCrown);
 
-window.bunnyEars = bunnyEars;
-window.bunnyEarPivots = bunnyEarPivots;
+window.royalCrown = royalCrown;
 
-console.log("BUNNY EARS CREATED");
+console.log("ROYAL CROWN CREATED");
+  
+
 
 
     
