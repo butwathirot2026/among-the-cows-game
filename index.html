@@ -1367,6 +1367,43 @@ if (newState) {
   };
 
   itemList.appendChild(goldGlassesItem);
+    // ===== RAINBOW STAR GLASSES ITEM =====
+  const starGlassesItem = document.createElement("button");
+  starGlassesItem.className = "wardrobe-item-card";
+
+  const starGlassesPreview =
+    window.captureStarGlassesPreview();
+
+  starGlassesItem.innerHTML = `
+    <img src="${starGlassesPreview}"
+         alt="RAINBOW STAR GLASSES"
+         class="wardrobe-item-preview">
+    <span>RAINBOW STAR GLASSES</span>
+  `;
+
+  starGlassesItem.classList.toggle(
+    "selected",
+    window.starGlasses.visible
+  );
+
+  starGlassesItem.onclick = function() {
+
+    const newState = !window.starGlasses.visible;
+
+    window.cowGlasses.visible = false;
+    window.goldRoundGlasses.visible = false;
+    window.starGlasses.visible = newState;
+
+    glassesItem.classList.remove("selected");
+    goldGlassesItem.classList.remove("selected");
+
+    starGlassesItem.classList.toggle(
+      "selected",
+      newState
+    );
+  };
+
+  itemList.appendChild(starGlassesItem);
 
 }
 }
