@@ -1625,6 +1625,121 @@ cow.add(glasses);
 
 window.cowGlasses = glasses;
 glasses.visible = true;
+    
+// ===== GOLD ROUND GLASSES =====
+
+const goldRoundGlasses = new THREE.Group();
+
+const goldMaterial = new THREE.MeshStandardMaterial({
+  color: 0xffc52e,
+  metalness: 1,
+  roughness: 0.16
+});
+
+const goldLensMaterial = new THREE.MeshPhysicalMaterial({
+  color: 0xc9eaff,
+  metalness: 0.15,
+  roughness: 0.08,
+  transmission: 0.65,
+  transparent: true,
+  opacity: 0.42,
+  clearcoat: 1,
+  side: THREE.DoubleSide
+});
+
+const goldLensRadius = 0.19;
+const goldLensTube = 0.016;
+
+// ===== ROUND FRAMES =====
+
+[-1, 1].forEach(side => {
+
+  const x = side * eyeX;
+
+  // กรอบวงกลมทอง
+  const rim = new THREE.Mesh(
+    new THREE.TorusGeometry(
+      goldLensRadius,
+      goldLensTube,
+      16,
+      64
+    ),
+    goldMaterial
+  );
+
+  rim.position.set(x, eyeY, eyeZ);
+  goldRoundGlasses.add(rim);
+
+  // เลนส์ใส
+  const lens = new THREE.Mesh(
+    new THREE.CircleGeometry(
+      goldLensRadius - 0.012,
+      64
+    ),
+    goldLensMaterial
+  );
+
+  lens.position.set(x, eyeY, eyeZ + 0.008);
+  goldRoundGlasses.add(lens);
+
+  // จุดเชื่อมขาแว่น
+  const hinge = new THREE.Mesh(
+    new THREE.SphereGeometry(0.022, 16, 16),
+    goldMaterial
+  );
+
+  hinge.position.set(
+    x + side * 0.18,
+    eyeY,
+    eyeZ
+  );
+
+  goldRoundGlasses.add(hinge);
+});
+
+// ===== CURVED GOLD BRIDGE =====
+
+const bridgeCurve = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-0.17, eyeY + 0.015, eyeZ),
+  new THREE.Vector3(-0.10, eyeY - 0.005, eyeZ + 0.005),
+  new THREE.Vector3(0, eyeY - 0.035, eyeZ + 0.008),
+  new THREE.Vector3(0.10, eyeY - 0.005, eyeZ + 0.005),
+  new THREE.Vector3(0.17, eyeY + 0.015, eyeZ)
+]);
+
+const goldBridge = new THREE.Mesh(
+  new THREE.TubeGeometry(
+    bridgeCurve,
+    32,
+    0.014,
+    12,
+    false
+  ),
+  goldMaterial
+);
+
+goldRoundGlasses.add(goldBridge);
+
+// ===== POSITION ON COW =====
+
+goldRoundGlasses.rotation.set(
+  THREE.MathUtils.degToRad(260),
+  0,
+  0
+);
+
+goldRoundGlasses.position.set(
+  0, -0.95, 4.05
+);
+
+cow.add(goldRoundGlasses);
+
+window.goldRoundGlasses = goldRoundGlasses;
+
+goldRoundGlasses.visible = false;
+
+console.log("GOLD ROUND GLASSES CREATED");
+
 
 console.log("3D GLASSES CREATED");
     cow.updateMatrixWorld(true);
