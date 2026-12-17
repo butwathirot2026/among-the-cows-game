@@ -2258,6 +2258,81 @@ cowboyHat.rotation.set(0, 0, Math.PI);
     
 
 cow.add(cowboyHat);
+    
+// ===== BUNNY EARS HEADBAND 3D =====
+
+const bunnyEars = new THREE.Group();
+
+// วัสดุที่คาดหัว
+const bunnyBandMaterial = new THREE.MeshStandardMaterial({
+  color: 0xf4eee4,
+  roughness: 0.35
+});
+
+// วัสดุหูกระต่ายด้านนอก
+const bunnyOuterMaterial = new THREE.MeshStandardMaterial({
+  color: 0xfff8ef,
+  roughness: 0.38
+});
+
+// วัสดุด้านในหู
+const bunnyInnerMaterial = new THREE.MeshStandardMaterial({
+  color: 0xf49ab5,
+  roughness: 0.45
+});
+
+// ที่คาดหัว
+const bunnyBand = new THREE.Mesh(
+  new THREE.TorusGeometry(0.24, 0.025, 12, 48, Math.PI),
+  bunnyBandMaterial
+);
+
+bunnyBand.rotation.z = Math.PI;
+bunnyEars.add(bunnyBand);
+
+// กลุ่มหูซ้ายและขวา
+const bunnyEarPivots = [];
+
+[-1, 1].forEach((side) => {
+  const earPivot = new THREE.Group();
+
+  // หูด้านนอก
+  const outerEar = new THREE.Mesh(
+    new THREE.SphereGeometry(0.105, 24, 32),
+    bunnyOuterMaterial
+  );
+
+  outerEar.scale.set(0.75, 1.8, 0.35);
+  outerEar.position.y = 0.25;
+  earPivot.add(outerEar);
+
+  // ด้านในหู
+  const innerEar = new THREE.Mesh(
+    new THREE.SphereGeometry(0.075, 24, 32),
+    bunnyInnerMaterial
+  );
+
+  innerEar.scale.set(0.72, 1.55, 0.18);
+  innerEar.position.set(0, 0.255, 0.032);
+  earPivot.add(innerEar);
+
+  earPivot.position.set(side * 0.16, 0.12, 0);
+  bunnyEars.add(earPivot);
+
+  bunnyEarPivots.push(earPivot);
+});
+
+// ตำแหน่งบนศีรษะวัว
+bunnyEars.scale.setScalar(1.6);
+bunnyEars.position.set(0, 0.56, 3.06);
+
+cow.add(bunnyEars);
+
+window.bunnyEars = bunnyEars;
+window.bunnyEarPivots = bunnyEarPivots;
+
+console.log("BUNNY EARS CREATED");
+
 
     
  // ===== SANTA HAT 3D =====
