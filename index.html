@@ -1163,7 +1163,48 @@ itemList.appendChild(cowboyItem);
 itemList.appendChild(santaItem);
 
 }
-  
+  // ===== GLASSES CATEGORY =====
+
+if (category === "glasses") {
+
+  // ===== BLACK GLASSES ITEM =====
+  const glassesItem = document.createElement("button");
+  glassesItem.className = "wardrobe-item-card";
+
+  const glassesPreview = window.captureGlassesPreview();
+
+  glassesItem.innerHTML = `
+    <img src="${glassesPreview}"
+         alt="BLACK GLASSES"
+         class="wardrobe-item-preview">
+    <span>BLACK GLASSES</span>
+  `;
+
+  // สถานะเริ่มต้น
+  glassesItem.classList.toggle(
+    "selected",
+    window.cowGlasses.visible
+  );
+
+  // ===== เลือก / ถอดแว่น =====
+  glassesItem.onclick = function() {
+
+    const isEquipped = window.cowGlasses.visible;
+
+    window.cowGlasses.visible = !isEquipped;
+
+    glassesItem.classList.toggle(
+      "selected",
+      !isEquipped
+    );
+
+    console.log(
+      !isEquipped ? "Black Glasses Equipped" : "Black Glasses Removed"
+    );
+  };
+
+  itemList.appendChild(glassesItem);
+}
 }
 
 
@@ -1927,6 +1968,57 @@ window.captureSantaHatPreview = function() {
 
   return hatPreviewRenderer.domElement.toDataURL("image/png");
 };
+
+    
+// ===== CAPTURE BLACK GLASSES PREVIEW =====
+
+window.captureGlassesPreview = function() {
+
+  const previewScene = new THREE.Scene();
+
+  previewScene.add(
+    new THREE.AmbientLight(0xffffff, 1.8)
+  );
+
+  const previewLight = new THREE.DirectionalLight(0xffffff, 2);
+  previewLight.position.set(3, 4, 6);
+  previewScene.add(previewLight);
+
+  const previewGlasses = window.cowGlasses.clone(true);
+
+  previewGlasses.visible = true;
+  previewGlasses.position.set(0, 0, 0);
+  previewGlasses.scale.setScalar(1);
+
+  previewScene.add(previewGlasses);
+  previewScene.updateMatrixWorld(true);
+
+  const box = new THREE.Box3().setFromObject(previewGlasses);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+
+  previewGlasses.position.sub(center);
+
+  const maxSize = Math.max(size.x, size.y, size.z);
+
+  const previewCamera = new THREE.PerspectiveCamera(
+    35, 1, 0.1, 100
+  );
+
+  const distance = (maxSize / 2) /
+    Math.tan(THREE.MathUtils.degToRad(35 / 2)) * 2.2;
+
+  previewCamera.up.set(0, 0, 1);
+  previewCamera.position.set(0, distance, 0.1);
+  previewCamera.lookAt(0, 0, 0);
+
+  hatPreviewRenderer.render(previewScene, previewCamera);
+
+  return hatPreviewRenderer.domElement.toDataURL("image/png");
+};
+
+console.log("GLASSES PREVIEW READY");
+
 
 
 
