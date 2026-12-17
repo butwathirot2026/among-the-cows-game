@@ -999,6 +999,55 @@ if (hasCow) {
 
     initLIFF();
 
+    // ===== CAPTURE COWBOY HAT PREVIEW =====
+window.captureCowboyHatPreview = function() {
+
+  const previewScene = new THREE.Scene();
+
+  previewScene.add(
+    new THREE.AmbientLight(0xffffff, 1.8)
+  );
+
+  const previewLight = new THREE.DirectionalLight(0xffffff, 2);
+  previewLight.position.set(3, 4, 6);
+  previewScene.add(previewLight);
+
+ const previewHat = cowboyHat.clone(true);
+
+  previewHat.position.set(0, 0, 0);
+  previewScene.add(previewHat);
+
+  const box = new THREE.Box3().setFromObject(previewHat);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+
+  previewHat.position.set(-center.x, -center.y, -center.z);
+
+  const maxSize = Math.max(size.x, size.y, size.z);
+
+  const previewCamera = new THREE.PerspectiveCamera(
+    35,
+    renderer.domElement.width / renderer.domElement.height,
+    0.1,
+    100
+  );
+
+  const distance = (maxSize / 2) /
+    Math.tan(THREE.MathUtils.degToRad(35 / 2)) * 1.5;
+
+  previewCamera.up.set(0, 0, 1);
+  previewCamera.position.set(0, distance, 0.1);
+  previewCamera.lookAt(0, 0, 0);
+
+  renderer.render(previewScene, previewCamera);
+
+  const image = renderer.domElement.toDataURL("image/png");
+
+  renderer.render(scene, camera);
+
+  return image;
+};
+
     // ===== WARDROBE CATEGORY SELECTION =====
 
 function selectWardrobeCategory(category, button) {
@@ -1056,63 +1105,8 @@ hatItem.innerHTML = `
       } else {
         hatAnchor.add(cowboyHat);
         
-// ===== CAPTURE COWBOY HAT PREVIEW =====
-// ===== CAPTURE COWBOY HAT PREVIEW =====
-window.captureCowboyHatPreview = function() {
 
-  const previewScene = new THREE.Scene();
 
-  previewScene.add(
-    new THREE.AmbientLight(0xffffff, 1.8)
-  );
-
-  const previewLight = new THREE.DirectionalLight(0xffffff, 2);
-  previewLight.position.set(3, 4, 6);
-  previewScene.add(previewLight);
-
-  // คัดลอกหมวกพร้อมตำแหน่งและทิศทางจาก Anchor
-  const previewHat = hatAnchor.clone(true);
-
-  previewHat.position.set(0, 0, 0);
-  previewScene.add(previewHat);
-
-  // จัดหมวกให้อยู่กลางภาพ
-  const box = new THREE.Box3().setFromObject(previewHat);
-  const center = box.getCenter(new THREE.Vector3());
-  const size = box.getSize(new THREE.Vector3());
-
-  previewHat.position.set(
-    -center.x,
-    -center.y,
-    -center.z
-  );
-
-  const maxSize = Math.max(size.x, size.y, size.z);
-
-  const previewCamera = new THREE.PerspectiveCamera(
-    35,
-    renderer.domElement.width / renderer.domElement.height,
-    0.1,
-    100
-  );
-
-  const distance = (maxSize / 2) /
-    Math.tan(THREE.MathUtils.degToRad(35 / 2)) * 1.5;
-
-  previewCamera.up.set(0, 0, 1);
-  previewCamera.position.set(0, distance, 0.1);
-  previewCamera.lookAt(0, 0, 0);
-
-  // แสดงภาพหมวกชั่วคราว
-  renderer.render(previewScene, previewCamera);
-
-  const image = renderer.domElement.toDataURL("image/png");
-
-  // กลับไปแสดงฉากวัวตามปกติ
-  renderer.render(scene, camera);
-
-  return image;
-};
 
         hatItem.classList.add("selected");
       }
