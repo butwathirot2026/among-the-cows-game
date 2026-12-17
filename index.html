@@ -1383,6 +1383,8 @@ const bridge = new THREE.Mesh(
 bridge.position.set(0, eyeY + 0.035, eyeZ);
 glasses.add(bridge);
 
+
+    glasses.rotation.x = THREE.MathUtils.degToRad(45);
 // ยึดแว่นกับโมเดลวัว
 cow.add(glasses);
 
