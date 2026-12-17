@@ -2277,28 +2277,44 @@ const crownLightGold = new THREE.MeshStandardMaterial({
   roughness: 0.18
 });
 
+
 // อัญมณี
 const crownRed = new THREE.MeshPhysicalMaterial({
   color: 0xff1744,
-  metalness: 0.25,
-  roughness: 0.12,
-  clearcoat: 1
+  metalness: 0.15,
+  roughness: 0.03,
+  clearcoat: 1,
+  clearcoatRoughness: 0,
+  reflectivity: 1,
+  ior: 2.4,
+  emissive: 0x550014,
+  emissiveIntensity: 0.25
 });
 
 const crownBlue = new THREE.MeshPhysicalMaterial({
   color: 0x168bff,
-  metalness: 0.25,
-  roughness: 0.12,
-  clearcoat: 1
+  metalness: 0.15,
+  roughness: 0.03,
+  clearcoat: 1,
+  clearcoatRoughness: 0,
+  reflectivity: 1,
+  ior: 2.4,
+  emissive: 0x002b66,
+  emissiveIntensity: 0.25
 });
 
 const crownGreen = new THREE.MeshPhysicalMaterial({
   color: 0x21d47b,
-  metalness: 0.25,
-  roughness: 0.12,
-  clearcoat: 1
+  metalness: 0.15,
+  roughness: 0.03,
+  clearcoat: 1,
+  clearcoatRoughness: 0,
+  reflectivity: 1,
+  ior: 2.4,
+  emissive: 0x004d26,
+  emissiveIntensity: 0.25
 });
-
+    
 // ฐานมงกุฎ
 const crownBase = new THREE.Mesh(
   new THREE.CylinderGeometry(0.25, 0.29, 0.10, 48, 1, true),
