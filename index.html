@@ -1225,21 +1225,28 @@ if (category === "glasses") {
 
   // ===== เลือก / ถอดแว่น =====
  
+
 glassesItem.onclick = async function() {
 
-  const isEquipped = window.cowGlasses.visible;
-  const newState = !isEquipped;
+  // ป้องกันการกดซ้ำระหว่างบันทึก
+  if (glassesItem.disabled) return;
+
+  const previousState = window.cowGlasses.visible;
+  const newState = !previousState;
+
+  // เปลี่ยนแว่นทันที ไม่ต้องรอ Google Sheet
+  window.cowGlasses.visible = newState;
+
+  glassesItem.classList.toggle(
+    "selected",
+    newState
+  );
+
+  glassesItem.disabled = true;
 
   try {
     await saveGlassesToSheet(
       newState ? "black" : ""
-    );
-
-    window.cowGlasses.visible = newState;
-
-    glassesItem.classList.toggle(
-      "selected",
-      newState
     );
 
     console.log(
@@ -1247,11 +1254,22 @@ glassesItem.onclick = async function() {
     );
 
   } catch (error) {
+
+    // ถ้าบันทึกไม่สำเร็จ ให้คืนสถานะเดิม
+    window.cowGlasses.visible = previousState;
+
+    glassesItem.classList.toggle(
+      "selected",
+      previousState
+    );
+
     console.error("SAVE GLASSES ERROR:", error);
     alert("บันทึกแว่นไม่สำเร็จ กรุณาลองอีกครั้ง");
+
+  } finally {
+    glassesItem.disabled = false;
   }
 };
-
 
   itemList.appendChild(glassesItem);
 }
