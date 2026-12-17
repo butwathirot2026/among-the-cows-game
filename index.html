@@ -2317,7 +2317,7 @@ const crownRim = new THREE.Mesh(
 royalCrown.add(crownRim);
 
 
-// ยอดแหลมมงกุฎ 5 ยอด เรียงรอบวง
+// ยอดแหลมมงกุฎ 5 ยอด ตั้งตรงรอบวง
 for (let i = 0; i < 5; i++) {
   const angle = (i / 5) * Math.PI * 2;
 
@@ -2329,11 +2329,10 @@ for (let i = 0; i < 5; i++) {
     crownGold
   );
 
-  point.position.set(x, y, 0.10);
+  // วางกรวยให้ตั้งตรงตามแกน Z
+  point.rotation.x = Math.PI / 2;
 
-  // เอียงยอดออกจากจุดศูนย์กลาง
-  point.rotation.x = Math.cos(angle) * 0.35;
-  point.rotation.y = -Math.sin(angle) * 0.35;
+  point.position.set(x, y, 0.20);
 
   royalCrown.add(point);
 
@@ -2342,11 +2341,7 @@ for (let i = 0; i < 5; i++) {
     crownLightGold
   );
 
-  tip.position.set(
-    x + Math.sin(angle) * 0.10,
-    y + Math.cos(angle) * 0.10,
-    0.10
-  );
+  tip.position.set(x, y, 0.31);
 
   royalCrown.add(tip);
 }
