@@ -1272,6 +1272,48 @@ glassesItem.onclick = async function() {
 };
 
   itemList.appendChild(glassesItem);
+  
+  // ===== GOLD ROUND GLASSES ITEM =====
+  const goldGlassesItem = document.createElement("button");
+  goldGlassesItem.className = "wardrobe-item-card";
+
+  const goldGlassesPreview =
+    window.captureGoldRoundGlassesPreview();
+
+  goldGlassesItem.innerHTML = `
+    <img src="${goldGlassesPreview}"
+         alt="GOLD ROUND GLASSES"
+         class="wardrobe-item-preview">
+    <span>GOLD ROUND GLASSES</span>
+  `;
+
+  goldGlassesItem.classList.toggle(
+    "selected",
+    window.goldRoundGlasses.visible
+  );
+
+  goldGlassesItem.onclick = function() {
+
+    const newState = !window.goldRoundGlasses.visible;
+
+    // สลับแว่น ไม่ให้สวมพร้อมกัน
+    window.cowGlasses.visible = false;
+    window.goldRoundGlasses.visible = newState;
+
+    // อัปเดตสถานะการ์ด
+    goldGlassesItem.classList.toggle(
+      "selected",
+      newState
+    );
+
+    glassesItem.classList.toggle(
+      "selected",
+      false
+    );
+  };
+
+  itemList.appendChild(goldGlassesItem);
+
 }
 }
 
