@@ -2316,22 +2316,25 @@ const crownRim = new THREE.Mesh(
 
 royalCrown.add(crownRim);
 
-// ยอดแหลมมงกุฎ 5 ยอด
+
+// ยอดแหลมมงกุฎ 5 ยอด เรียงรอบวง
 for (let i = 0; i < 5; i++) {
   const angle = (i / 5) * Math.PI * 2;
+
+  const x = Math.sin(angle) * 0.24;
+  const y = Math.cos(angle) * 0.24;
 
   const point = new THREE.Mesh(
     new THREE.ConeGeometry(0.055, 0.20, 12),
     crownGold
   );
 
-  point.position.set(
-    Math.sin(angle) * 0.24,
-    0,
-    0.13
-  );
+  point.position.set(x, y, 0.10);
 
-  point.rotation.z = -Math.sin(angle) * 0.25;
+  // เอียงยอดออกจากจุดศูนย์กลาง
+  point.rotation.x = Math.cos(angle) * 0.35;
+  point.rotation.y = -Math.sin(angle) * 0.35;
+
   royalCrown.add(point);
 
   const tip = new THREE.Mesh(
@@ -2340,13 +2343,14 @@ for (let i = 0; i < 5; i++) {
   );
 
   tip.position.set(
-    Math.sin(angle) * 0.24,
-    0,
-    0.245
+    x + Math.sin(angle) * 0.10,
+    y + Math.cos(angle) * 0.10,
+    0.10
   );
 
   royalCrown.add(tip);
 }
+
 
 // อัญมณีด้านหน้า
 const gemPositions = [
