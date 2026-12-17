@@ -924,14 +924,21 @@ async function loadCowProfile() {
     // ===== RESTORE SAVED HAT =====
 window.savedCowHat = result.hat || "";
 
-if (window.cowboyHat && window.santaHat) {
+if (
+  window.cowboyHat &&
+  window.santaHat &&
+  window.royalCrown
+) {
   window.cowboyHat.visible =
     window.savedCowHat === "cowboy";
 
   window.santaHat.visible =
     window.savedCowHat === "santa";
-}
 
+  window.royalCrown.visible =
+    window.savedCowHat === "crown";
+}
+    
     document.getElementById("farmCowName").textContent =
       result.cowName || "วัวของคุณ";
 
@@ -1147,6 +1154,19 @@ if (category === "hat") {
          alt="SANTA HAT"
          class="wardrobe-item-preview">
     <span>SANTA HAT</span>
+  `;
+  
+    // ===== ROYAL CROWN ITEM =====
+  const crownItem = document.createElement("button");
+  crownItem.className = "wardrobe-item-card";
+
+  const crownPreview = window.captureRoyalCrownPreview();
+
+  crownItem.innerHTML = `
+    <img src="${crownPreview}"
+         alt="ROYAL CROWN"
+         class="wardrobe-item-preview">
+    <span>ROYAL CROWN</span>
   `;
 
   // สถานะเริ่มต้น
@@ -2600,7 +2620,53 @@ window.captureSantaHatPreview = function() {
 
   return hatPreviewRenderer.domElement.toDataURL("image/png");
 };
+    
+// ===== CAPTURE ROYAL CROWN PREVIEW =====
 
+window.captureRoyalCrownPreview = function() {
+
+  const previewScene = new THREE.Scene();
+
+  previewScene.add(
+    new THREE.AmbientLight(0xffffff, 1.8)
+  );
+
+  const previewLight = new THREE.DirectionalLight(0xffffff, 2);
+  previewLight.position.set(3, 4, 6);
+  previewScene.add(previewLight);
+
+  const previewCrown = royalCrown.clone(true);
+  previewCrown.visible = true;
+
+  previewCrown.position.set(0, 0, 0);
+  previewCrown.scale.setScalar(1);
+
+  previewScene.add(previewCrown);
+  previewScene.updateMatrixWorld(true);
+
+  const box = new THREE.Box3().setFromObject(previewCrown);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+
+  previewCrown.position.sub(center);
+
+  const maxSize = Math.max(size.x, size.y, size.z);
+
+  const previewCamera = new THREE.PerspectiveCamera(
+    35, 1, 0.1, 100
+  );
+
+  const distance = (maxSize / 2) /
+    Math.tan(THREE.MathUtils.degToRad(35 / 2)) * 2.2;
+
+  previewCamera.up.set(0, 0, 1);
+  previewCamera.position.set(0, distance, 0.1);
+  previewCamera.lookAt(0, 0, 0);
+
+  hatPreviewRenderer.render(previewScene, previewCamera);
+
+  return hatPreviewRenderer.domElement.toDataURL("image/png");
+};
     
 // ===== CAPTURE BLACK GLASSES PREVIEW =====
 
