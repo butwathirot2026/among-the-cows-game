@@ -1350,38 +1350,112 @@ const eyeX = 0.34;
 const eyeY = 1.19;
 const eyeZ = 2.65;
 
-// เลนส์สองข้าง
+
+// ===== PREMIUM WAYFARER GLASSES =====
+
+// สร้างทรงสี่เหลี่ยมมน
+function createRoundedLens(width, height, radius) {
+  const s = new THREE.Shape();
+
+  const x = -width / 2;
+  const y = -height / 2;
+
+  s.moveTo(x + radius, y);
+  s.lineTo(x + width - radius, y);
+  s.quadraticCurveTo(x + width, y, x + width, y + radius);
+  s.lineTo(x + width, y + height - radius);
+  s.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+  s.lineTo(x + radius, y + height);
+  s.quadraticCurveTo(x, y + height, x, y + height - radius);
+  s.lineTo(x, y + radius);
+  s.quadraticCurveTo(x, y, x + radius, y);
+
+  return s;
+}
+
+// กรอบและเลนส์
 [-1, 1].forEach(side => {
-  const lens = new THREE.Mesh(
-    new THREE.SphereGeometry(0.205, 32, 24),
-    darkLens
+
+  // กรอบดำทรง Wayfarer
+  const frame = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(
+      createRoundedLens(0.49, 0.34, 0.085),
+      {
+        depth: 0.045,
+        bevelEnabled: true,
+        bevelThickness: 0.012,
+        bevelSize: 0.008,
+        bevelSegments: 3
+      }
+    ),
+    new THREE.MeshStandardMaterial({
+      color: 0x080808,
+      roughness: 0.2,
+      metalness: 0.25
+    })
   );
 
-  lens.scale.set(0.95, 0.68, 0.12);
-  lens.position.set(side * eyeX, eyeY, eyeZ);
+  frame.position.set(
+    side * eyeX,
+    eyeY,
+    eyeZ - 0.025
+  );
+
+  glasses.add(frame);
+
+  // เลนส์สีดำเข้ม
+  const lens = new THREE.Mesh(
+    new THREE.ShapeGeometry(
+      createRoundedLens(0.405, 0.255, 0.065),
+      24
+    ),
+    new THREE.MeshPhysicalMaterial({
+      color: 0x18232b,
+      roughness: 0.12,
+      metalness: 0.3,
+      transparent: true,
+      opacity: 0.94,
+      side: THREE.DoubleSide
+    })
+  );
+
+  lens.position.set(
+    side * eyeX,
+    eyeY,
+    eyeZ + 0.025
+  );
 
   glasses.add(lens);
 
-  // กรอบรอบเลนส์
-  const rim = new THREE.Mesh(
-    new THREE.TorusGeometry(0.19, 0.025, 10, 48),
-    blackFrame
+  // จุดบานพับสีเงิน
+  const hinge = new THREE.Mesh(
+    new THREE.SphereGeometry(0.025, 16, 16),
+    new THREE.MeshStandardMaterial({
+      color: 0xb8b8b8,
+      metalness: 0.85,
+      roughness: 0.2
+    })
   );
 
-  rim.scale.set(1, 0.72, 1);
-  rim.position.set(side * eyeX, eyeY, eyeZ + 0.025);
+  hinge.position.set(
+    side * (eyeX + 0.235),
+    eyeY,
+    eyeZ + 0.035
+  );
 
-  glasses.add(rim);
+  glasses.add(hinge);
+
 });
 
 // สะพานแว่น
 const bridge = new THREE.Mesh(
-  new THREE.BoxGeometry(0.18, 0.045, 0.045),
+  new THREE.BoxGeometry(0.19, 0.055, 0.055),
   blackFrame
 );
 
-bridge.position.set(0, eyeY + 0.035, eyeZ);
+bridge.position.set(0, eyeY + 0.015, eyeZ);
 glasses.add(bridge);
+
 
 
  glasses.rotation.set(
