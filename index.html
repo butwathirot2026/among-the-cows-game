@@ -1179,11 +1179,13 @@ if (category === "hat") {
 
   const isEquipped = window.cowboyHat.visible;
 
-  window.cowboyHat.visible = !isEquipped;
-  window.santaHat.visible = false;
+ window.cowboyHat.visible = !isEquipped;
+window.santaHat.visible = false;
+window.royalCrown.visible = false;
 
-  cowboyItem.classList.toggle("selected", !isEquipped);
-  santaItem.classList.remove("selected");
+cowboyItem.classList.toggle("selected", !isEquipped);
+santaItem.classList.remove("selected");
+crownItem.classList.remove("selected");
 
   try {
     await saveCowHatToSheet(
@@ -1201,11 +1203,13 @@ santaItem.onclick = async function() {
   const isEquipped = window.santaHat.visible;
 
   window.santaHat.visible = !isEquipped;
-  window.cowboyHat.visible = false;
+window.cowboyHat.visible = false;
+window.royalCrown.visible = false;
 
-  santaItem.classList.toggle("selected", !isEquipped);
-  cowboyItem.classList.remove("selected");
-
+santaItem.classList.toggle("selected", !isEquipped);
+cowboyItem.classList.remove("selected");
+crownItem.classList.remove("selected");
+  
   try {
     await saveCowHatToSheet(
       isEquipped ? "" : "santa"
