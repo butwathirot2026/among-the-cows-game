@@ -1297,6 +1297,12 @@ window.setCowMouthMood = function(mood) {
 
     console.log("COW MODEL LOADED");
 
+    window.cow.traverse((obj) => {
+  if (obj.isMesh) {
+    console.log("COW MESH:", obj.name);
+  }
+});
+
     // ตรวจสอบชิ้นส่วนปากและค่าการหมุน
     cow.traverse((obj) => {
       if (obj.name.startsWith("Smile_")) {
