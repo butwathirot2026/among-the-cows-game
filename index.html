@@ -1427,6 +1427,29 @@ function createRoundedLens(width, height, radius) {
   );
 
   glasses.add(lens);
+  
+  // ===== SILVER LENS REFLECTION =====
+  const reflection = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.075, 0.22),
+    new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.38,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    })
+  );
+
+  reflection.position.set(
+    side * eyeX - 0.08,
+    eyeY + 0.015,
+    eyeZ + 0.032
+  );
+
+  reflection.rotation.z = THREE.MathUtils.degToRad(18);
+
+  glasses.add(reflection);
+
 
   // จุดบานพับสีเงิน
   const hinge = new THREE.Mesh(
