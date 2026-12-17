@@ -921,6 +921,17 @@ async function loadCowProfile() {
       return false;
     }
 
+    // ===== RESTORE SAVED HAT =====
+window.savedCowHat = result.hat || "";
+
+if (window.cowboyHat && window.santaHat) {
+  window.cowboyHat.visible =
+    window.savedCowHat === "cowboy";
+
+  window.santaHat.visible =
+    window.savedCowHat === "santa";
+}
+
     document.getElementById("farmCowName").textContent =
       result.cowName || "วัวของคุณ";
 
@@ -999,6 +1010,41 @@ if (hasCow) {
 
     initLIFF();
 
+    // ===== SAVE COW HAT TO GOOGLE SHEETS =====
+async function saveCowHatToSheet(hat) {
+
+  const idToken = liff.getIDToken();
+
+  if (!idToken) {
+    throw new Error("ไม่พบ LINE ID Token");
+  }
+
+  const response = await fetch(
+    "https://script.google.com/macros/s/AKfycbzfCU76qAcoYV0kBUFRKwYYTrYT6_RaxeBfiI059_jmDVTedRcxE7m3kEPMaEIh4gUqbA/exec",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        action: "saveHat",
+        idToken: idToken,
+        hat: hat
+      })
+    }
+  );
+
+  const result = await response.json();
+
+  if (!result.success) {
+    throw new Error(result.message || "บันทึกหมวกไม่สำเร็จ");
+  }
+
+  console.log("HAT SAVED:", result.hat);
+
+  return result;
+}
+
   
     // ===== WARDROBE CATEGORY SELECTION =====
 
@@ -1071,32 +1117,46 @@ if (category === "hat") {
   santaItem.classList.toggle("selected", window.santaHat.visible);
 
   // ===== เลือก Cowboy Hat =====
-  cowboyItem.onclick = function() {
+ cowboyItem.onclick = async function() {
 
-    const isEquipped = window.cowboyHat.visible;
+  const isEquipped = window.cowboyHat.visible;
 
-    window.cowboyHat.visible = !isEquipped;
-    window.santaHat.visible = false;
+  window.cowboyHat.visible = !isEquipped;
+  window.santaHat.visible = false;
 
-    cowboyItem.classList.toggle("selected", !isEquipped);
-    santaItem.classList.remove("selected");
-  };
+  cowboyItem.classList.toggle("selected", !isEquipped);
+  santaItem.classList.remove("selected");
+
+  try {
+    await saveCowHatToSheet(
+      isEquipped ? "" : "cowboy"
+    );
+    console.log("Cowboy Hat saved");
+  } catch (error) {
+    console.error("SAVE HAT ERROR:", error);
+  }
+};
 
   // ===== เลือก Santa Hat =====
-  santaItem.onclick = function() {
+santaItem.onclick = async function() {
 
-    const isEquipped = window.santaHat.visible;
+  const isEquipped = window.santaHat.visible;
 
-    window.santaHat.visible = !isEquipped;
-    window.cowboyHat.visible = false;
+  window.santaHat.visible = !isEquipped;
+  window.cowboyHat.visible = false;
 
-    santaItem.classList.toggle("selected", !isEquipped);
-    cowboyItem.classList.remove("selected");
-  };
+  santaItem.classList.toggle("selected", !isEquipped);
+  cowboyItem.classList.remove("selected");
 
-  itemList.appendChild(cowboyItem);
-  itemList.appendChild(santaItem);
-}
+  try {
+    await saveCowHatToSheet(
+      isEquipped ? "" : "santa"
+    );
+    console.log("Santa Hat saved");
+  } catch (error) {
+    console.error("SAVE HAT ERROR:", error);
+  }
+};
 
 
 }
@@ -1534,6 +1594,11 @@ console.log("HAT ANCHOR READY");
 
     window.cowboyHat = cowboyHat;
 window.hatAnchor = hatAnchor;
+    // ===== RESTORE SAVED HAT AFTER COW LOAD =====
+const savedHat = window.savedCowHat || "";
+
+cowboyHat.visible = savedHat === "cowboy";
+santaHat.visible = savedHat === "santa";
     
 // ===== CAPTURE COWBOY HAT PREVIEW =====
 
