@@ -1172,6 +1172,7 @@ if (category === "hat") {
   // สถานะเริ่มต้น
   cowboyItem.classList.toggle("selected", window.cowboyHat.visible);
   santaItem.classList.toggle("selected", window.santaHat.visible);
+    crownItem.classList.toggle("selected", window.royalCrown.visible);
 
   // ===== เลือก Cowboy Hat =====
  cowboyItem.onclick = async function() {
@@ -1210,6 +1211,28 @@ santaItem.onclick = async function() {
       isEquipped ? "" : "santa"
     );
     console.log("Santa Hat saved");
+  } catch (error) {
+    console.error("SAVE HAT ERROR:", error);
+  }
+};
+  // ===== เลือก Royal Crown =====
+crownItem.onclick = async function() {
+
+  const isEquipped = window.royalCrown.visible;
+
+  window.royalCrown.visible = !isEquipped;
+  window.cowboyHat.visible = false;
+  window.santaHat.visible = false;
+
+  crownItem.classList.toggle("selected", !isEquipped);
+  cowboyItem.classList.remove("selected");
+  santaItem.classList.remove("selected");
+
+  try {
+    await saveCowHatToSheet(
+      isEquipped ? "" : "crown"
+    );
+    console.log("Royal Crown saved");
   } catch (error) {
     console.error("SAVE HAT ERROR:", error);
   }
