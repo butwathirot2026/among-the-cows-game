@@ -1796,10 +1796,10 @@ glasses.visible = true;
 
 const goldRoundGlasses = new THREE.Group();
 
-const goldMaterial = new THREE.MeshStandardMaterial({
-  color: 0xffc52e,
-  metalness: 1,
-  roughness: 0.16
+const necklaceGoldMaterial = new THREE.MeshStandardMaterial({
+  color: 0xffc928,
+  metalness: 0.85,
+  roughness: 0.22
 });
 
 const goldLensMaterial = new THREE.MeshPhysicalMaterial({
@@ -2528,7 +2528,7 @@ console.log("NECKLACE ANCHOR CREATED");
 
 const cowNecklace = new THREE.Group();
 
-const goldMaterial = new THREE.MeshStandardMaterial({
+const necklaceGoldMaterial = new THREE.MeshStandardMaterial({
   color: 0xffc928,
   metalness: 0.85,
   roughness: 0.22
@@ -2552,7 +2552,7 @@ const chainPath = new THREE.CatmullRomCurve3(
 
 const chain = new THREE.Mesh(
   new THREE.TubeGeometry(chainPath, 96, chainTube, 8, true),
-  goldMaterial
+  necklaceGoldMaterial
 );
 
 cowNecklace.add(chain);
@@ -2560,7 +2560,7 @@ cowNecklace.add(chain);
 // กระดิ่ง
 const bell = new THREE.Mesh(
   new THREE.SphereGeometry(0.12, 24, 20),
-  goldMaterial
+  necklaceGoldMaterial
 );
 
 bell.scale.set(0.82, 1, 0.82);
@@ -2570,7 +2570,7 @@ cowNecklace.add(bell);
 // ปลายกระดิ่ง
 const bellBottom = new THREE.Mesh(
   new THREE.TorusGeometry(0.035, 0.012, 8, 20),
-  goldMaterial
+  necklaceGoldMaterial
 );
 
 bellBottom.position.set(0, -0.585, 0);
@@ -2579,7 +2579,7 @@ cowNecklace.add(bellBottom);
 // ห่วงเชื่อมกระดิ่ง
 const bellLoop = new THREE.Mesh(
   new THREE.TorusGeometry(0.045, 0.012, 8, 24),
-  goldMaterial
+  necklaceGoldMaterial
 );
 
 bellLoop.position.set(0, -0.34, 0);
