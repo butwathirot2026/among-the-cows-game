@@ -2511,6 +2511,31 @@ cow.add(royalCrown);
 window.royalCrown = royalCrown;
 
 console.log("ROYAL CROWN CREATED");
+    // ===== 3D NECKLACE TEST =====
+
+const cowNecklace = new THREE.Group();
+
+const necklaceMaterial = new THREE.MeshStandardMaterial({
+  color: 0xffc928,
+  metalness: 0.8,
+  roughness: 0.25
+});
+
+const necklaceRing = new THREE.Mesh(
+  new THREE.TorusGeometry(0.38, 0.025, 12, 64),
+  necklaceMaterial
+);
+
+cowNecklace.add(necklaceRing);
+
+// ตำแหน่งทดสอบบริเวณคอ
+cowNecklace.position.set(0, -0.03, 1.72);
+
+cow.add(cowNecklace);
+
+window.cowNecklace = cowNecklace;
+
+console.log("COW NECKLACE CREATED");
   
 
 
