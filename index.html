@@ -2558,7 +2558,7 @@ const chain = new THREE.Mesh(
 );
 
 cowNecklace.add(chain);
-    chain.rotation.x = THREE.MathUtils.degToRad(36);
+    
 
 // กระดิ่งห้อยใต้สร้อย
 const bell = new THREE.Mesh(
@@ -2594,6 +2594,8 @@ necklaceAnchor.add(cowNecklace);
 cowNecklace.scale.set(2.0, 2.0, 2.0);
 
 cowNecklace.rotation.y = Math.PI;
+    cowNecklace.rotation.x = THREE.MathUtils.degToRad(36);
+
 
 window.cowNecklace = cowNecklace;
 
