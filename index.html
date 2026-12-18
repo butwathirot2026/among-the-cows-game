@@ -2511,30 +2511,18 @@ cow.add(royalCrown);
 window.royalCrown = royalCrown;
 
 console.log("ROYAL CROWN CREATED");
-    // ===== 3D NECKLACE TEST =====
+    
+   // ===== NECKLACE ANCHOR =====
 
-const cowNecklace = new THREE.Group();
+const necklaceAnchor = new THREE.Group();
 
-const necklaceMaterial = new THREE.MeshStandardMaterial({
-  color: 0xffc928,
-  metalness: 0.8,
-  roughness: 0.25
-});
+necklaceAnchor.position.set(0, 0, 1.66);
 
-const necklaceRing = new THREE.Mesh(
-  new THREE.TorusGeometry(0.38, 0.025, 12, 64),
-  necklaceMaterial
-);
+cow.add(necklaceAnchor);
 
-cowNecklace.add(necklaceRing);
+window.necklaceAnchor = necklaceAnchor;
 
-// ตำแหน่งทดสอบบริเวณคอ
-cowNecklace.position.set(0, 0.45, 1.72);
-cow.add(cowNecklace);
-
-window.cowNecklace = cowNecklace;
-
-console.log("COW NECKLACE CREATED");
+console.log("NECKLACE ANCHOR CREATED");
   
 
 
