@@ -2169,76 +2169,7 @@ console.log("RAINBOW STAR GLASSES CREATED");
 
 console.log("3D GLASSES CREATED");
     
-// ===== 3D GOLD NECKLACE =====
 
-const necklace = new THREE.Group();
-
-const goldMaterial = new THREE.MeshStandardMaterial({
-  color: 0xD6A52A,
-  metalness: 0.8,
-  roughness: 0.25
-});
-
-// สร้างวงสร้อย
-const chainCurve = new THREE.EllipseCurve(
-  0, 0,
-  0.52, 0.38,
-  0, Math.PI * 2,
-  false,
-  0
-);
-
-const chainPoints = chainCurve.getPoints(100).map(p =>
-  new THREE.Vector3(p.x, p.y, 0)
-);
-
-const chainGeometry = new THREE.TubeGeometry(
-  new THREE.CatmullRomCurve3(chainPoints),
-  100,
-  0.025,
-  8,
-  false
-);
-
-const chain = new THREE.Mesh(chainGeometry, goldMaterial);
-necklace.add(chain);
-
-// จี้ดาว
-const pendantShape = new THREE.Shape();
-
-for (let i = 0; i < 10; i++) {
-  const angle = Math.PI / 2 + i * Math.PI / 5;
-  const radius = i % 2 === 0 ? 0.13 : 0.06;
-
-  const x = Math.cos(angle) * radius;
-  const y = Math.sin(angle) * radius;
-
-  if (i === 0) pendantShape.moveTo(x, y);
-  else pendantShape.lineTo(x, y);
-}
-
-pendantShape.closePath();
-
-const pendantGeometry = new THREE.ExtrudeGeometry(
-  pendantShape,
-  { depth: 0.035, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01 }
-);
-
-const pendant = new THREE.Mesh(pendantGeometry, goldMaterial);
-pendant.position.set(0, -0.35, 0.02);
-
-necklace.add(pendant);
-
-// ตำแหน่งสร้อยบนคอ
-necklace.position.set(0, 0.48, 1.55);
-necklace.rotation.x = THREE.MathUtils.degToRad(90);
-
-cow.add(necklace);
-
-window.cowNecklace = necklace;
-necklace.visible = true;
-
-console.log("GOLD NECKLACE CREATED");
 
     cow.updateMatrixWorld(true);
 
