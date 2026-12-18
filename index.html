@@ -2590,12 +2590,15 @@ cowNecklace.add(bellLoop);
 
 // ผูกเข้ากับ Anchor
 necklaceAnchor.add(cowNecklace);
-    cowNecklace.visible = true;
+
+cowNecklace.visible = true;
 cowNecklace.scale.set(2.0, 2.0, 2.0);
 
-cowNecklace.rotation.y = Math.PI;
-    cowNecklace.rotation.x = THREE.MathUtils.degToRad(36);
-
+cowNecklace.rotation.set(
+  THREE.MathUtils.degToRad(36),
+  Math.PI,
+  0
+);
 
 window.cowNecklace = cowNecklace;
 
