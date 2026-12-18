@@ -2538,17 +2538,20 @@ const necklaceGoldMaterial = new THREE.MeshStandardMaterial({
 const chainRadius = 0.48;
 const chainTube = 0.025;
 
+// สร้างวงโซ่แนวนอนรอบคอ
 const chainPath = new THREE.CatmullRomCurve3(
   Array.from({ length: 48 }, (_, i) => {
     const angle = (i / 48) * Math.PI * 2;
+
     return new THREE.Vector3(
       Math.sin(angle) * chainRadius,
-      0,
-      Math.cos(angle) * chainRadius * 0.72
+      Math.cos(angle) * chainRadius * 0.72,
+      0
     );
   }),
   true
 );
+
 const chain = new THREE.Mesh(
   new THREE.TubeGeometry(chainPath, 96, chainTube, 8, true),
   necklaceGoldMaterial
@@ -2556,14 +2559,14 @@ const chain = new THREE.Mesh(
 
 cowNecklace.add(chain);
 
-// กระดิ่ง
+// กระดิ่งห้อยใต้สร้อย
 const bell = new THREE.Mesh(
   new THREE.SphereGeometry(0.12, 24, 20),
   necklaceGoldMaterial
 );
 
 bell.scale.set(0.82, 1, 0.82);
-bell.position.set(0, 0.48, 0);
+bell.position.set(0, -0.48, 0);
 cowNecklace.add(bell);
 
 // ปลายกระดิ่ง
@@ -2572,7 +2575,7 @@ const bellBottom = new THREE.Mesh(
   necklaceGoldMaterial
 );
 
-bellBottom.position.set(0, 0.585, 0);
+bellBottom.position.set(0, -0.585, 0);
 cowNecklace.add(bellBottom);
 
 // ห่วงเชื่อมกระดิ่ง
@@ -2581,7 +2584,7 @@ const bellLoop = new THREE.Mesh(
   necklaceGoldMaterial
 );
 
-bellLoop.position.set(0, 0.34, 0);
+bellLoop.position.set(0, -0.34, 0);
 cowNecklace.add(bellLoop);
 
 // ผูกเข้ากับ Anchor
