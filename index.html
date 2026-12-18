@@ -2566,7 +2566,7 @@ const bell = new THREE.Mesh(
 );
 
 bell.scale.set(0.82, 1, 0.82);
-bell.position.set(0, -0.48, 0.35);
+bell.position.set(0, -0.48, 0);
 cowNecklace.add(bell);
 
 // ปลายกระดิ่ง
@@ -2591,6 +2591,8 @@ cowNecklace.add(bellLoop);
 necklaceAnchor.add(cowNecklace);
     cowNecklace.visible = true;
 cowNecklace.scale.set(2.0, 2.0, 2.0);
+
+cowNecklace.rotation.y = Math.PI;
 
 window.cowNecklace = cowNecklace;
 
