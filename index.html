@@ -1577,6 +1577,34 @@ console.log("COW EYE DATA:", window.cowEyeData);
     });
 
    scene.add(cow);
+    // ===== COW NECK POSITION DATA =====
+
+cow.updateMatrixWorld(true);
+
+window.cowNeckData = [];
+
+cow.traverse((obj) => {
+  if (
+    obj.isMesh &&
+    (obj.name === "Body_cream" || obj.name === "Head_cream")
+  ) {
+    const box = new THREE.Box3().setFromObject(obj);
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+
+    window.cowNeckData.push({
+      name: obj.name,
+      x: center.x,
+      y: center.y,
+      z: center.z,
+      width: size.x,
+      height: size.y,
+      depth: size.z
+    });
+  }
+});
+
+console.log("COW NECK DATA:", window.cowNeckData);
     // ===== 3D BLACK GLASSES =====
 const glasses = new THREE.Group();
 
