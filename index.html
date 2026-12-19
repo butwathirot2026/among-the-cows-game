@@ -2529,10 +2529,45 @@ console.log("NECKLACE ANCHOR CREATED");
 const cowNecklace = new THREE.Group();
 
 const necklaceGoldMaterial = new THREE.MeshStandardMaterial({
-  color: 0x4a2414,
+  color: 0x59321f,
   metalness: 0,
-  roughness: 0.85
+  roughness: 0.92,
+  bumpScale: 0.025
 });
+
+    // ===== LEATHER SURFACE DETAIL =====
+
+const leatherTextureCanvas = document.createElement("canvas");
+leatherTextureCanvas.width = 256;
+leatherTextureCanvas.height = 256;
+
+const leatherCtx = leatherTextureCanvas.getContext("2d");
+
+leatherCtx.fillStyle = "#59321f";
+leatherCtx.fillRect(0, 0, 256, 256);
+
+for (let i = 0; i < 1800; i++) {
+  const x = Math.random() * 256;
+  const y = Math.random() * 256;
+  const size = Math.random() * 2 + 0.5;
+
+  leatherCtx.fillStyle =
+    Math.random() > 0.5
+      ? "rgba(255,220,180,0.07)"
+      : "rgba(20,8,2,0.10)";
+
+  leatherCtx.beginPath();
+  leatherCtx.ellipse(x, y, size * 1.8, size, Math.random() * Math.PI, 0, Math.PI * 2);
+  leatherCtx.fill();
+}
+
+const leatherTexture = new THREE.CanvasTexture(leatherTextureCanvas);
+leatherTexture.wrapS = THREE.RepeatWrapping;
+leatherTexture.wrapT = THREE.RepeatWrapping;
+leatherTexture.repeat.set(4, 1);
+
+necklaceGoldMaterial.map = leatherTexture;
+necklaceGoldMaterial.needsUpdate = true;
     // ===== GOLD METAL MATERIAL =====
 
 const bellGoldMaterial = new THREE.MeshStandardMaterial({
