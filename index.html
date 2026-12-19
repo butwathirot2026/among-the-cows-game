@@ -2551,48 +2551,12 @@ const chainPath = new THREE.CatmullRomCurve3(
   }),
   true
 );
-// ===== GOLD CHAIN LINKS =====
+const chain = new THREE.Mesh(
+  new THREE.TubeGeometry(chainPath, 96, chainTube, 8, true),
+  necklaceGoldMaterial
+);
 
-const chainLinks = new THREE.Group();
-
-const linkCount = 48;
-const linkRadius = 0.48;
-const linkWidth = 0.055;
-const linkHeight = 0.085;
-const linkTube = 0.012;
-
-for (let i = 0; i < linkCount; i++) {
-
-  const angle = (i / linkCount) * Math.PI * 2;
-
-  const link = new THREE.Mesh(
-    new THREE.TorusGeometry(
-      linkWidth,
-      linkTube,
-      8,
-      16
-    ),
-    necklaceGoldMaterial
-  );
-
-  link.position.set(
-    Math.sin(angle) * linkRadius,
-    0,
-    Math.cos(angle) * linkRadius * 0.72
-  );
-
-  link.rotation.set(
-    Math.PI / 2,
-    0,
-    angle
-  );
-
-  link.scale.y = linkHeight / linkWidth;
-
-  chainLinks.add(link);
-}
-
-cowNecklace.add(chainLinks);
+cowNecklace.add(chain);
     
 
 // กระดิ่งห้อยใต้สร้อย
