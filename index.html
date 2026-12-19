@@ -2584,13 +2584,26 @@ for (let i = 0; i < linkCount; i++) {
 }
     
 
-// กระดิ่งห้อยใต้สร้อย
+// ===== REALISTIC GOLD COWBELL =====
+
+const bellGeometry = new THREE.LatheGeometry(
+  [
+    new THREE.Vector2(0.025, 0.00),
+    new THREE.Vector2(0.045, 0.025),
+    new THREE.Vector2(0.055, 0.075),
+    new THREE.Vector2(0.075, 0.13),
+    new THREE.Vector2(0.105, 0.19),
+    new THREE.Vector2(0.13, 0.24),
+    new THREE.Vector2(0.135, 0.26)
+  ],
+  32
+);
+
 const bell = new THREE.Mesh(
-  new THREE.SphereGeometry(0.12, 24, 20),
+  bellGeometry,
   necklaceGoldMaterial
 );
 
-bell.scale.set(0.82, 1, 0.82);
 bell.position.set(0, 0.48, 0);
 cowNecklace.add(bell);
 
