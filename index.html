@@ -2693,12 +2693,12 @@ const stitchCount = 64;
 const stitchRadius = 0.48;
 const stitchWidth = 0.095;
 
-const stitchGeometry = new THREE.BoxGeometry(
-  0.018,
-  0.009,
-  0.004
+const stitchGeometry = new THREE.CapsuleGeometry(
+  0.0035,
+  0.014,
+  3,
+  6
 );
-
 for (let edge of [-1, 1]) {
 
   for (let i = 0; i < stitchCount; i++) {
