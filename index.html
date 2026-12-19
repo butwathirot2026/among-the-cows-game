@@ -2716,7 +2716,11 @@ for (let edge of [-1, 1]) {
       edge * (stitchWidth / 2 - 0.012)
     );
 
-    stitch.rotation.z = -angle;
+  stitch.rotation.set(
+  Math.PI / 2,
+  0,
+  -angle + THREE.MathUtils.degToRad(35)
+);
 
     cowNecklace.add(stitch);
   }
