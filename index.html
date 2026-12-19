@@ -2588,19 +2588,32 @@ for (let i = 0; i < linkCount; i++) {
 
 const bellGeometry = new THREE.LatheGeometry(
   [
+    // ผิวด้านนอก
     new THREE.Vector2(0.025, 0.00),
     new THREE.Vector2(0.045, 0.025),
     new THREE.Vector2(0.055, 0.075),
     new THREE.Vector2(0.075, 0.13),
     new THREE.Vector2(0.105, 0.19),
     new THREE.Vector2(0.13, 0.24),
-    new THREE.Vector2(0.135, 0.26)
+    new THREE.Vector2(0.135, 0.26),
+
+    // ขอบปากและผิวด้านใน
+    new THREE.Vector2(0.118, 0.26),
+    new THREE.Vector2(0.115, 0.24),
+    new THREE.Vector2(0.09, 0.19),
+    new THREE.Vector2(0.065, 0.13),
+    new THREE.Vector2(0.048, 0.075),
+    new THREE.Vector2(0.038, 0.025),
+    new THREE.Vector2(0.025, 0.00)
   ],
-  32
+  48
 );
+const bellGoldMaterial = necklaceGoldMaterial.clone();
+bellGoldMaterial.side = THREE.DoubleSide;
+
 const bell = new THREE.Mesh(
   bellGeometry,
-  necklaceGoldMaterial
+  bellGoldMaterial
 );
 
 bell.position.set(0, 0.48, 0);
