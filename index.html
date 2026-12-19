@@ -2604,74 +2604,82 @@ const chainPath = new THREE.CatmullRomCurve3(
   }),
   true
 );
-// ===== LEATHER NECKLACE =====
 
 // ===== FLAT LEATHER STRAP =====
 
-const leatherStrapGeometry = new THREE.BufferGeometry();
+const strapGeometry = new THREE.BufferGeometry();
 
 const strapVertices = [];
-const strapUVs = [];
 const strapIndices = [];
 
 const strapSegments = 128;
 const strapWidth = 0.095;
+const strapThickness = 0.025;
 
 for (let i = 0; i <= strapSegments; i++) {
+
   const t = i / strapSegments;
-
   const point = chainPath.getPointAt(t);
-  const tangent = chainPath.getTangentAt(t);
 
-  const side = new THREE.Vector3(
-    -tangent.y,
-    tangent.x,
+  const radial = new THREE.Vector3(
+    point.x,
+    point.y,
     0
   ).normalize();
 
-  const left = point.clone().addScaledVector(side, strapWidth / 2);
-  const right = point.clone().addScaledVector(side, -strapWidth / 2);
-
-  left.z += 0.015;
-  right.z += 0.015;
-
-  strapVertices.push(
-    left.x, left.y, left.z,
-    right.x, right.y, right.z
+  const front = point.clone().addScaledVector(
+    radial,
+    strapThickness / 2
   );
 
-  strapUVs.push(t * 8, 1, t * 8, 0);
+  const back = point.clone().addScaledVector(
+    radial,
+    -strapThickness / 2
+  );
+
+  const zTop = point.z + strapWidth / 2;
+  const zBottom = point.z - strapWidth / 2;
+
+  strapVertices.push(
+    front.x, front.y, zTop,
+    front.x, front.y, zBottom,
+    back.x, back.y, zTop,
+    back.x, back.y, zBottom
+  );
 
   if (i < strapSegments) {
-    const a = i * 2;
+    const a = i * 4;
+    const b = a + 4;
 
     strapIndices.push(
-      a, a + 1, a + 2,
-      a + 1, a + 3, a + 2
+      a, b, a + 1,
+      a + 1, b, b + 1,
+
+      a + 2, a + 3, b + 2,
+      a + 3, b + 3, b + 2,
+
+      a, a + 2, b,
+      a + 2, b + 2, b
     );
   }
 }
 
-leatherStrapGeometry.setAttribute(
+strapGeometry.setAttribute(
   "position",
   new THREE.Float32BufferAttribute(strapVertices, 3)
 );
 
-leatherStrapGeometry.setAttribute(
-  "uv",
-  new THREE.Float32BufferAttribute(strapUVs, 2)
-);
-
-leatherStrapGeometry.setIndex(strapIndices);
-leatherStrapGeometry.computeVertexNormals();
+strapGeometry.setIndex(strapIndices);
+strapGeometry.computeVertexNormals();
 
 const leatherCord = new THREE.Mesh(
-  leatherStrapGeometry,
+  strapGeometry,
   necklaceGoldMaterial
 );
 
+leatherCord.material.side = THREE.DoubleSide;
+
 cowNecklace.add(leatherCord);
-    
 
 // ===== REALISTIC GOLD COWBELL =====
 
