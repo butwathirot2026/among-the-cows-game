@@ -2592,7 +2592,11 @@ const bellGeometry = new THREE.LatheGeometry(
   ],
   48
 );
-const bellGoldMaterial = bellGoldMaterial;
+const bellGoldMaterial = new THREE.MeshStandardMaterial({
+  color: 0xffc928,
+  metalness: 0.85,
+  roughness: 0.22
+});
 bellGoldMaterial.side = THREE.DoubleSide;
 
 // ===== BELL HANGING GROUP =====
