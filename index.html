@@ -2551,12 +2551,37 @@ const chainPath = new THREE.CatmullRomCurve3(
   }),
   true
 );
-const chain = new THREE.Mesh(
-  new THREE.TubeGeometry(chainPath, 96, chainTube, 8, true),
-  necklaceGoldMaterial
-);
+// ===== GOLD CHAIN LINKS =====
 
-cowNecklace.add(chain);
+const linkCount = 64;
+
+for (let i = 0; i < linkCount; i++) {
+
+  const t = i / linkCount;
+
+  const point = chainPath.getPointAt(t);
+  const tangent = chainPath.getTangentAt(t).normalize();
+
+  const link = new THREE.Mesh(
+    new THREE.TorusGeometry(0.035, 0.009, 8, 16),
+    necklaceGoldMaterial
+  );
+
+  link.position.copy(point);
+
+  // หันระนาบห่วงตามแนวโซ่
+  link.quaternion.setFromUnitVectors(
+    new THREE.Vector3(0, 0, 1),
+    tangent
+  );
+
+  // สลับแนวห่วงให้ดูเหมือนคล้องต่อกัน
+  if (i % 2 === 1) {
+    link.rotateZ(Math.PI / 2);
+  }
+
+  cowNecklace.add(link);
+}
     
 
 // กระดิ่งห้อยใต้สร้อย
