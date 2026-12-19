@@ -2566,8 +2566,17 @@ leatherTexture.wrapS = THREE.RepeatWrapping;
 leatherTexture.wrapT = THREE.RepeatWrapping;
 leatherTexture.repeat.set(4, 1);
 
+const leatherBumpTexture = new THREE.CanvasTexture(leatherTextureCanvas);
+
+leatherBumpTexture.wrapS = THREE.RepeatWrapping;
+leatherBumpTexture.wrapT = THREE.RepeatWrapping;
+leatherBumpTexture.repeat.set(8, 2);
+
 necklaceGoldMaterial.map = leatherTexture;
+necklaceGoldMaterial.bumpMap = leatherBumpTexture;
+necklaceGoldMaterial.bumpScale = 0.045;
 necklaceGoldMaterial.needsUpdate = true;
+    
     // ===== GOLD METAL MATERIAL =====
 
 const bellGoldMaterial = new THREE.MeshStandardMaterial({
