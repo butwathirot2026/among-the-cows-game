@@ -2687,6 +2687,13 @@ const leatherEdgeMaterial = new THREE.MeshStandardMaterial({
   roughness: 0.88,
   metalness: 0
 });
+    // ===== BURNISHED LEATHER EDGE =====
+
+const burnishedEdgeMaterial = new THREE.MeshStandardMaterial({
+  color: 0x241109,
+  roughness: 0.72,
+  metalness: 0
+});
     // ===== RAISED LEATHER EDGES =====
 
 for (let edge of [-1, 1]) {
@@ -2724,6 +2731,14 @@ for (let edge of [-1, 1]) {
   );
 
   cowNecklace.add(raisedEdge);
+  const burnishedEdge = new THREE.Mesh(
+  new THREE.TubeGeometry(edgeCurve, 128, 0.0035, 6, true),
+  burnishedEdgeMaterial
+);
+
+burnishedEdge.position.z += edge * 0.004;
+
+cowNecklace.add(burnishedEdge);
 }
    
     // ===== LEATHER STITCH MATERIAL =====
