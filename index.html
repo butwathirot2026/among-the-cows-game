@@ -2607,6 +2607,36 @@ const bell = new THREE.Mesh(
 bell.position.set(0, 0.48, 0);
 cowNecklace.add(bell);
 
+    // ===== COWBELL GOLD RIM =====
+
+const bellRim = new THREE.Mesh(
+  new THREE.TorusGeometry(0.135, 0.012, 10, 32),
+  necklaceGoldMaterial
+);
+
+bellRim.rotation.x = Math.PI / 2;
+bellRim.position.set(0, 0.48, 0);
+cowNecklace.add(bellRim);
+
+    // ===== COWBELL INNER CLAPPER =====
+
+const bellClapper = new THREE.Mesh(
+  new THREE.SphereGeometry(0.025, 16, 12),
+  necklaceGoldMaterial
+);
+
+bellClapper.position.set(0, 0.205, 0);
+cowNecklace.add(bellClapper);
+
+// ก้านลิ้นกระดิ่ง
+const clapperStem = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.009, 0.009, 0.07, 12),
+  necklaceGoldMaterial
+);
+
+clapperStem.position.set(0, 0.245, 0);
+cowNecklace.add(clapperStem);
+
 // ปลายกระดิ่ง
 const bellBottom = new THREE.Mesh(
   new THREE.TorusGeometry(0.035, 0.012, 8, 20),
