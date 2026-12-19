@@ -2533,6 +2533,13 @@ const necklaceGoldMaterial = new THREE.MeshStandardMaterial({
   metalness: 0,
   roughness: 0.85
 });
+    // ===== GOLD METAL MATERIAL =====
+
+const bellGoldMaterial = new THREE.MeshStandardMaterial({
+  color: 0xffc928,
+  metalness: 0.85,
+  roughness: 0.22
+});
 
 // สร้างโซ่เป็นวงรอบคอ
 const chainRadius = 0.48;
@@ -2585,7 +2592,7 @@ const bellGeometry = new THREE.LatheGeometry(
   ],
   48
 );
-const bellGoldMaterial = necklaceGoldMaterial.clone();
+const bellGoldMaterial = bellGoldMaterial;
 bellGoldMaterial.side = THREE.DoubleSide;
 
 // ===== BELL HANGING GROUP =====
