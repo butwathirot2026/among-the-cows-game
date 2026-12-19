@@ -2611,15 +2611,24 @@ const bellGeometry = new THREE.LatheGeometry(
 const bellGoldMaterial = necklaceGoldMaterial.clone();
 bellGoldMaterial.side = THREE.DoubleSide;
 
+// ===== BELL HANGING GROUP =====
+
+const bellGroup = new THREE.Group();
+
+bellGroup.position.set(0, 0.48, 0);
+
+cowNecklace.add(bellGroup);
+
+// ===== BELL BODY =====
+
 const bell = new THREE.Mesh(
   bellGeometry,
   bellGoldMaterial
 );
 
-bell.position.set(0, 0.48, 0);
-    bell.scale.set(0.75, 0.75, 0.75);
-cowNecklace.add(bell);
+bell.scale.set(0.75, 0.75, 0.75);
 
+bellGroup.add(bell);
     // ===== COWBELL GOLD RIM =====
 
 const bellRim = new THREE.Mesh(
@@ -2630,9 +2639,8 @@ const bellRim = new THREE.Mesh(
 bellRim.rotation.x = Math.PI / 2;
 bellRim.position.set(0, 0.74, 0);
     bellRim.scale.set(0.75, 0.75, 0.75);
-    bellRim.position.y = 0.48 + (0.26 * 0.75);
-    
-cowNecklace.add(bellRim);
+  bellRim.position.y = 0.26 * 0.75;
+bellGroup.add(bellRim);
 
     // ===== COWBELL INNER CLAPPER =====
 
@@ -2641,8 +2649,8 @@ const bellClapper = new THREE.Mesh(
   necklaceGoldMaterial
 );
 
-bellClapper.position.set(0, 0.205, 0);
-cowNecklace.add(bellClapper);
+bellClapper.position.set(0, -0.275, 0);
+bellGroup.add(bellClapper);
 
 // ก้านลิ้นกระดิ่ง
 const clapperStem = new THREE.Mesh(
@@ -2650,8 +2658,8 @@ const clapperStem = new THREE.Mesh(
   necklaceGoldMaterial
 );
 
-clapperStem.position.set(0, 0.245, 0);
-cowNecklace.add(clapperStem);
+clapperStem.position.set(0, -0.235, 0);
+bellGroup.add(clapperStem);
 
 // ปลายกระดิ่ง
 const bellBottom = new THREE.Mesh(
@@ -2668,8 +2676,8 @@ const bellLoop = new THREE.Mesh(
   necklaceGoldMaterial
 );
 
-bellLoop.position.set(0, 0.455, 0);
-cowNecklace.add(bellLoop);
+bellLoop.position.set(0, -0.025, 0);
+bellGroup.add(bellLoop);
 
 // ผูกเข้ากับ Anchor
 necklaceAnchor.add(cowNecklace);
@@ -2682,6 +2690,9 @@ cowNecklace.rotation.set(
   Math.PI,
   0
 );
+    // ===== KEEP BELL VERTICAL =====
+
+bellGroup.rotation.x = THREE.MathUtils.degToRad(32);
 
 window.cowNecklace = cowNecklace;
 
