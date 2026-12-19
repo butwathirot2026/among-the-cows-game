@@ -2680,6 +2680,47 @@ const leatherCord = new THREE.Mesh(
 leatherCord.material.side = THREE.DoubleSide;
 
 cowNecklace.add(leatherCord);
+    // ===== LEATHER STITCH MATERIAL =====
+
+const leatherStitchMaterial = new THREE.MeshStandardMaterial({
+  color: 0xd8b88a,
+  roughness: 0.9,
+  metalness: 0
+});
+    // ===== LEATHER STITCHES =====
+
+const stitchCount = 64;
+const stitchRadius = 0.48;
+const stitchWidth = 0.095;
+
+const stitchGeometry = new THREE.BoxGeometry(
+  0.018,
+  0.009,
+  0.004
+);
+
+for (let edge of [-1, 1]) {
+
+  for (let i = 0; i < stitchCount; i++) {
+
+    const angle = (i / stitchCount) * Math.PI * 2;
+
+    const stitch = new THREE.Mesh(
+      stitchGeometry,
+      leatherStitchMaterial
+    );
+
+    stitch.position.set(
+      Math.sin(angle) * stitchRadius,
+      Math.cos(angle) * stitchRadius * 0.72,
+      edge * (stitchWidth / 2 - 0.012)
+    );
+
+    stitch.rotation.z = -angle;
+
+    cowNecklace.add(stitch);
+  }
+}
 
 // ===== REALISTIC GOLD COWBELL =====
 
