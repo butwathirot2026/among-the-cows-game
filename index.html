@@ -2621,7 +2621,7 @@ bellGroup.add(bell);
 
 const bellRim = new THREE.Mesh(
   new THREE.TorusGeometry(0.135, 0.012, 10, 32),
-  necklaceGoldMaterial
+  bellGoldMaterial
 );
 
 bellRim.rotation.x = Math.PI / 2;
@@ -2634,16 +2634,16 @@ bellGroup.add(bellRim);
 
 const bellClapper = new THREE.Mesh(
   new THREE.SphereGeometry(0.025, 16, 12),
-  necklaceGoldMaterial
+  bellGoldMaterial
 );
-
+    
 bellClapper.position.set(0, -0.275, 0);
 bellGroup.add(bellClapper);
 
 // ก้านลิ้นกระดิ่ง
 const clapperStem = new THREE.Mesh(
   new THREE.CylinderGeometry(0.009, 0.009, 0.07, 12),
-  necklaceGoldMaterial
+  bellGoldMaterial
 );
 
 clapperStem.position.set(0, -0.235, 0);
@@ -2652,7 +2652,7 @@ bellGroup.add(clapperStem);
 // ปลายกระดิ่ง
 const bellBottom = new THREE.Mesh(
   new THREE.TorusGeometry(0.035, 0.012, 8, 20),
-  necklaceGoldMaterial
+  bellGoldMaterial
 );
 
 bellBottom.position.set(0, 0.585, 0);
@@ -2661,7 +2661,7 @@ cowNecklace.add(bellBottom);
 // ห่วงเชื่อมกระดิ่ง
 const bellLoop = new THREE.Mesh(
   new THREE.TorusGeometry(0.045, 0.012, 8, 24),
-  necklaceGoldMaterial
+  bellGoldMaterial
 );
 
 bellLoop.position.set(0, 0.025, 0);
