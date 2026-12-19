@@ -2605,8 +2605,67 @@ const chainPath = new THREE.CatmullRomCurve3(
 );
 // ===== LEATHER NECKLACE =====
 
+// ===== FLAT LEATHER STRAP =====
+
+const leatherStrapGeometry = new THREE.BufferGeometry();
+
+const strapVertices = [];
+const strapUVs = [];
+const strapIndices = [];
+
+const strapSegments = 128;
+const strapWidth = 0.095;
+
+for (let i = 0; i <= strapSegments; i++) {
+  const t = i / strapSegments;
+
+  const point = chainPath.getPointAt(t);
+  const tangent = chainPath.getTangentAt(t);
+
+  const side = new THREE.Vector3(
+    -tangent.y,
+    tangent.x,
+    0
+  ).normalize();
+
+  const left = point.clone().addScaledVector(side, strapWidth / 2);
+  const right = point.clone().addScaledVector(side, -strapWidth / 2);
+
+  left.z += 0.015;
+  right.z += 0.015;
+
+  strapVertices.push(
+    left.x, left.y, left.z,
+    right.x, right.y, right.z
+  );
+
+  strapUVs.push(t * 8, 1, t * 8, 0);
+
+  if (i < strapSegments) {
+    const a = i * 2;
+
+    strapIndices.push(
+      a, a + 1, a + 2,
+      a + 1, a + 3, a + 2
+    );
+  }
+}
+
+leatherStrapGeometry.setAttribute(
+  "position",
+  new THREE.Float32BufferAttribute(strapVertices, 3)
+);
+
+leatherStrapGeometry.setAttribute(
+  "uv",
+  new THREE.Float32BufferAttribute(strapUVs, 2)
+);
+
+leatherStrapGeometry.setIndex(strapIndices);
+leatherStrapGeometry.computeVertexNormals();
+
 const leatherCord = new THREE.Mesh(
-  new THREE.TubeGeometry(chainPath, 128, chainTube, 12, true),
+  leatherStrapGeometry,
   necklaceGoldMaterial
 );
 
