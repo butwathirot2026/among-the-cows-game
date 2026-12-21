@@ -2678,7 +2678,7 @@ const bellGoldMaterial = new THREE.MeshStandardMaterial({
 const swimRingMaterial = new THREE.MeshStandardMaterial({
   color: 0xffd600,
   metalness: 0,
-  roughness: 0.28,
+  roughness: 0.18,
   side: THREE.DoubleSide
 });
 
@@ -2782,6 +2782,55 @@ const swimRingMesh = new THREE.Mesh(
 );
 
 cowSwimRing.add(swimRingMesh);
+    // ===== SWIM RING SEAM =====
+
+const seamGeometry = new THREE.TorusGeometry(
+  0.42,
+  0.008,
+  8,
+  80
+);
+
+const seamMaterial = new THREE.MeshStandardMaterial({
+  color: 0xe6a900,
+  roughness: 0.45,
+  metalness: 0
+});
+
+const swimRingSeam = new THREE.Mesh(
+  seamGeometry,
+  seamMaterial
+);
+
+swimRingSeam.scale.set(1, 1, 1);
+swimRingSeam.position.z = 0.015;
+
+cowSwimRing.add(swimRingSeam);
+    // ===== SWIM RING AIR VALVE =====
+
+const valveMaterial = new THREE.MeshStandardMaterial({
+  color: 0xd9a900,
+  roughness: 0.35,
+  metalness: 0
+});
+
+const valveBase = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.035, 0.035, 0.025, 16),
+  valveMaterial
+);
+
+valveBase.position.set(0.42, 0, 0.02);
+
+cowSwimRing.add(valveBase);
+
+const valveCap = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.022, 0.022, 0.035, 16),
+  valveMaterial
+);
+
+valveCap.position.set(0.42, 0, 0.045);
+
+cowSwimRing.add(valveCap);
 
 // ผูกเข้ากับ Anchor
 necklaceAnchor.add(cowSwimRing);
