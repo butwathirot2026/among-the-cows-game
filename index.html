@@ -3143,9 +3143,9 @@ window.captureCowNecklacePreview = function() {
   const distance = (maxSize / 2) /
     Math.tan(THREE.MathUtils.degToRad(35 / 2)) * 2.2;
 
-  previewCamera.up.set(0, 1, 0);
-  previewCamera.position.set(0, 0, distance);
-  previewCamera.lookAt(0, 0, 0);
+  previewCamera.up.set(0, 0, 1);
+previewCamera.position.set(0, distance, 0.1);
+previewCamera.lookAt(0, 0, 0);
 
   hatPreviewRenderer.render(previewScene, previewCamera);
 
