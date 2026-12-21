@@ -1049,8 +1049,7 @@ if (!idToken) {
 
   const hasCow = await loadCowProfile();
 
-const params = new URLSearchParams(window.location.search);
-const openPage = params.get("page");
+const openPage = window.location.hash.replace("#", "");
 
 if (hasCow) {
   if (openPage === "rewards") {
