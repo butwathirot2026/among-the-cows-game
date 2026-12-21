@@ -2778,6 +2778,21 @@ const swimRingGeometry = new THREE.TorusGeometry(
   120
 );
     swimRingGeometry.clearGroups();
+// ===== ALTERNATING SWIM RING COLORS =====
+
+const ringRadialSegments = 32;
+const ringTubularSegments = 120;
+
+const indicesPerChamber = 30 * ringRadialSegments * 6;
+
+for (let i = 0; i < 4; i++) {
+  swimRingGeometry.addGroup(
+    i * indicesPerChamber,
+    indicesPerChamber,
+    i % 2
+  );
+}
+    
     // ===== SWIM RING WHITE MATERIAL =====
 
 const swimRingWhiteMaterial = new THREE.MeshStandardMaterial({
@@ -2785,26 +2800,7 @@ const swimRingWhiteMaterial = new THREE.MeshStandardMaterial({
   roughness: 0.2,
   metalness: 0
 });
-    // ===== ALTERNATING SWIM RING COLORS =====
-
-const ringRadialSegments = 32;
-const ringTubularSegments = 120;
-
-const verticesPerSegment = (ringRadialSegments + 1) * 6;
-
-for (let i = 0; i < 4; i++) {
-
-  const start = i * (ringTubularSegments / 4);
-  const count = ringTubularSegments / 4;
-
-  const materialIndex = i % 2;
-
-  swimRingGeometry.addGroup(
-    start * verticesPerSegment,
-    count * verticesPerSegment,
-    materialIndex
-  );
-}
+  
 
 const swimRingMesh = new THREE.Mesh(
   swimRingGeometry,
