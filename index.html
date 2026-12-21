@@ -2672,21 +2672,21 @@ weaveCtx.fillStyle = "#808080";
 weaveCtx.fillRect(0, 0, 128, 128);
 
 // เส้นใยแนวนอน
-for (let y = 0; y < 128; y += 4) {
-  weaveCtx.fillStyle = "#a0a0a0";
-  weaveCtx.fillRect(0, y, 128, 1);
+for (let y = 0; y < 128; y += 8) {
+  weaveCtx.fillStyle = "#ffffff";
+  weaveCtx.fillRect(0, y, 128, 3);
 
-  weaveCtx.fillStyle = "#606060";
-  weaveCtx.fillRect(0, y + 2, 128, 1);
+  weaveCtx.fillStyle = "#202020";
+  weaveCtx.fillRect(0, y + 4, 128, 3);
 }
 
 // เส้นใยแนวตั้ง
-for (let x = 0; x < 128; x += 4) {
-  weaveCtx.fillStyle = "#999999";
-  weaveCtx.fillRect(x, 0, 1, 128);
+for (let x = 0; x < 128; x += 8) {
+  weaveCtx.fillStyle = "#eeeeee";
+  weaveCtx.fillRect(x, 0, 3, 128);
 
-  weaveCtx.fillStyle = "#696969";
-  weaveCtx.fillRect(x + 2, 0, 1, 128);
+  weaveCtx.fillStyle = "#303030";
+  weaveCtx.fillRect(x + 4, 0, 3, 128);
 }
 
 const weaveTexture = new THREE.CanvasTexture(weaveCanvas);
