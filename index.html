@@ -1285,6 +1285,38 @@ itemList.appendChild(crownItem);
 
     itemList.appendChild(necklaceItem);
   }
+  // ===== SCARF ITEM =====
+
+const scarfItem = document.createElement("button");
+scarfItem.className = "wardrobe-item-card";
+
+const scarfPreview = window.captureCowScarfPreview();
+
+scarfItem.innerHTML = `
+  <img src="${scarfPreview}"
+       alt="SCARF"
+       class="wardrobe-item-preview">
+  <span>SCARF</span>
+`;
+
+scarfItem.classList.toggle(
+  "selected",
+  window.cowScarf.visible
+);
+
+scarfItem.onclick = function() {
+
+  const newState = !window.cowScarf.visible;
+
+  window.cowScarf.visible = newState;
+
+  scarfItem.classList.toggle(
+    "selected",
+    newState
+  );
+};
+
+itemList.appendChild(scarfItem);
 
   // ===== GLASSES CATEGORY =====
 
@@ -3435,6 +3467,54 @@ previewCamera.lookAt(0, 0, 0);
 
   return hatPreviewRenderer.domElement.toDataURL("image/png");
 };
+    
+// ===== CAPTURE COW SCARF PREVIEW =====
+
+window.captureCowScarfPreview = function() {
+
+  const previewScene = new THREE.Scene();
+
+  previewScene.add(
+    new THREE.AmbientLight(0xffffff, 1.8)
+  );
+
+  const previewLight = new THREE.DirectionalLight(0xffffff, 2);
+  previewLight.position.set(3, 4, 6);
+  previewScene.add(previewLight);
+
+  const previewScarf = cowScarf.clone(true);
+
+  previewScarf.visible = true;
+  previewScarf.position.set(0, 0, 0);
+  previewScarf.rotation.set(0, 0, 0);
+
+  previewScene.add(previewScarf);
+  previewScene.updateMatrixWorld(true);
+
+  const box = new THREE.Box3().setFromObject(previewScarf);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+
+  previewScarf.position.sub(center);
+
+  const maxSize = Math.max(size.x, size.y, size.z);
+
+  const previewCamera = new THREE.PerspectiveCamera(
+    35, 1, 0.1, 100
+  );
+
+  const distance = (maxSize / 2) /
+    Math.tan(THREE.MathUtils.degToRad(35 / 2)) * 2.2;
+
+  previewCamera.up.set(0, 0, 1);
+  previewCamera.position.set(0, distance, 0.1);
+  previewCamera.lookAt(0, 0, 0);
+
+  hatPreviewRenderer.render(previewScene, previewCamera);
+
+  return hatPreviewRenderer.domElement.toDataURL("image/png");
+};
+
  
 // ===== CAPTURE SANTA HAT PREVIEW =====
 
@@ -3483,6 +3563,7 @@ window.captureSantaHatPreview = function() {
 
   return hatPreviewRenderer.domElement.toDataURL("image/png");
 };
+    
     
 // ===== CAPTURE ROYAL CROWN PREVIEW =====
 
