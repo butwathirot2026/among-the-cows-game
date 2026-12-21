@@ -2765,9 +2765,29 @@ window.cowScarf = cowScarf;
     const scarfEndsGroup = new THREE.Group();
 cowScarf.add(scarfEndsGroup);
 
+// ===== WRINKLED SCARF GEOMETRY =====
+
 const scarfEndGeometry = new THREE.BoxGeometry(
-  0.19, 0.48, 0.045
+  0.19, 0.48, 0.045,
+  12, 24, 2
 );
+
+const positions = scarfEndGeometry.attributes.position;
+
+for (let i = 0; i < positions.count; i++) {
+  const x = positions.getX(i);
+  const y = positions.getY(i);
+  const z = positions.getZ(i);
+
+  const wrinkle =
+    Math.sin(y * 32 + x * 18) * 0.010 +
+    Math.sin(y * 55 - x * 25) * 0.004;
+
+  positions.setZ(i, z + wrinkle);
+}
+
+positions.needsUpdate = true;
+scarfEndGeometry.computeVertexNormals();
 
 // ชายผ้าด้านซ้าย
 const scarfEndLeft = new THREE.Mesh(
