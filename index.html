@@ -605,6 +605,10 @@ body:has(.game.farm-mode) {
       <span>🪙 MY POINTS</span>
       <span id="farmPoints">0 PTS</span>
     </div>
+
+    <button onclick="showPage('rewards')">
+  🎁 REWARDS
+</button>
     
   </div>
 
@@ -778,6 +782,9 @@ if (page === "farm" || page === "wardrobe") {
 
   document.getElementById("farmPage").hidden =
     page !== "farm" && page !== "wardrobe";
+  
+  document.getElementById("rewardsPage").hidden =
+  page !== "rewards";
 
   document.querySelector(".game").classList.toggle(
     "farm-mode",
