@@ -2879,6 +2879,10 @@ const fringeMaterial = new THREE.MeshStandardMaterial({
 
 for (const side of [-1, 1]) {
 
+  const parent = side === -1
+    ? scarfEndLeft
+    : scarfEndRight;
+
   for (let i = 0; i < 7; i++) {
 
     const fringe = new THREE.Mesh(
@@ -2887,22 +2891,36 @@ for (const side of [-1, 1]) {
       ),
       fringeMaterial
     );
-fringe.position.set(
-  side * 0.27 + (i - 3) * 0.022,
-  0.37,
-  0.449
-);
-    fringe.rotation.set(
-  THREE.MathUtils.degToRad(180),
-  0,
-  THREE.MathUtils.degToRad(side * -20)
-);
 
-   scarfEndsGroup.add(fringe);
+    const theta = side * 0.25;
+
+    const dx = side * 0.05 + (i - 3) * 0.022;
+    const dy = -0.23;
+
+    const localX =
+      dx * Math.cos(theta) +
+      dy * Math.sin(theta);
+
+    const localY =
+      -dx * Math.sin(theta) +
+      dy * Math.cos(theta);
+
+    fringe.position.set(
+      localX,
+      localY,
+      -0.001
+    );
+
+    fringe.rotation.set(
+      THREE.MathUtils.degToRad(180),
+      0,
+      THREE.MathUtils.degToRad(side * -20)
+    );
+
+    parent.add(fringe);
     window.scarfFringes.push(fringe);
   }
 }
-
 
 
 
