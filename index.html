@@ -2777,6 +2777,7 @@ const swimRingGeometry = new THREE.TorusGeometry(
   32,
   120
 );
+    
 
 const swimRingMesh = new THREE.Mesh(
   swimRingGeometry,
@@ -2784,6 +2785,30 @@ const swimRingMesh = new THREE.Mesh(
 );
 
 cowSwimRing.add(swimRingMesh);
+    // ===== WHITE SWIM RING STRIPE MATERIAL =====
+
+const swimRingWhiteMaterial = new THREE.MeshStandardMaterial({
+  color: 0xffffff,
+  roughness: 0.2,
+  metalness: 0
+});
+    // ===== WHITE SWIM RING STRIPE =====
+
+const stripeGeometry = new THREE.TorusGeometry(
+  0.42,
+  0.123,
+  16,
+  32,
+  Math.PI / 2
+);
+
+const swimRingStripe = new THREE.Mesh(
+  stripeGeometry,
+  swimRingWhiteMaterial
+);
+
+swimRingStripe.rotation.z = 0;
+cowSwimRing.add(swimRingStripe);
     
     // ===== SWIM RING SEAM =====
 
