@@ -2769,64 +2769,14 @@ const cowSwimRing = new THREE.Group();
     cowSwimRing.scale.set(1.8, 1.8, 1.8);
     cowSwimRing.rotation.x = THREE.MathUtils.degToRad(-32);
 
-// ===== 4-CHAMBER INFLATABLE RING GEOMETRY =====
 
-// ===== 4-CHAMBER INFLATABLE RING GEOMETRY =====
 
-const ringRadius = 0.42;
-const baseTubeRadius = 0.12;
-
-const pathSegments = 240;
-const radialSegments = 48;
-
-const positions = [];
-const indices = [];
-
-for (let i = 0; i <= pathSegments; i++) {
-
-  const angle = (i / pathSegments) * Math.PI * 2;
-
-  // ทำความหนาให้โป่ง 4 ช่วงรอบวง
-  const bulge = 1 + 0.16 * (
-    (1 + Math.cos(angle * 4)) / 2
-  );
-
-  const tubeRadius = baseTubeRadius * bulge;
-
-  for (let j = 0; j <= radialSegments; j++) {
-
-    const phi = (j / radialSegments) * Math.PI * 2;
-
-    const radius = ringRadius + tubeRadius * Math.cos(phi);
-
-    const x = radius * Math.cos(angle);
-    const y = radius * Math.sin(angle);
-    const z = tubeRadius * Math.sin(phi);
-
-    positions.push(x, y, z);
-  }
-}
-
-for (let i = 0; i < pathSegments; i++) {
-  for (let j = 0; j < radialSegments; j++) {
-
-    const a = i * (radialSegments + 1) + j;
-    const b = a + radialSegments + 1;
-
-    indices.push(a, b, a + 1);
-    indices.push(b, b + 1, a + 1);
-  }
-}
-
-const swimRingGeometry = new THREE.BufferGeometry();
-
-swimRingGeometry.setAttribute(
-  "position",
-  new THREE.Float32BufferAttribute(positions, 3)
+const swimRingGeometry = new THREE.TorusGeometry(
+  0.42,
+  0.12,
+  32,
+  120
 );
-
-swimRingGeometry.setIndex(indices);
-swimRingGeometry.computeVertexNormals();
 
 const swimRingMesh = new THREE.Mesh(
   swimRingGeometry,
