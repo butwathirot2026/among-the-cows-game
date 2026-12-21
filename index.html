@@ -2750,6 +2750,25 @@ const scarfGeometry = new THREE.TubeGeometry(
   false
 );
 
+// ===== WRINKLES ON NECK SCARF =====
+
+const scarfPositions = scarfGeometry.attributes.position;
+
+for (let i = 0; i < scarfPositions.count; i++) {
+  const x = scarfPositions.getX(i);
+  const y = scarfPositions.getY(i);
+  const z = scarfPositions.getZ(i);
+
+  const wrinkle =
+    Math.sin(x * 35 + y * 18) * 0.012 +
+    Math.sin(x * 60 - y * 25) * 0.006;
+
+  scarfPositions.setZ(i, z + wrinkle);
+}
+
+scarfPositions.needsUpdate = true;
+scarfGeometry.computeVertexNormals();
+
 const scarfBody = new THREE.Mesh(
   scarfGeometry,
   scarfMaterial
