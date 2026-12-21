@@ -2862,6 +2862,10 @@ scarfEndRight.position.set(0.22, 0.60, 0.45);
 scarfEndRight.rotation.z = 0.25;
 
 scarfEndsGroup.add(scarfEndRight);
+    window.scarfEndsGroup = scarfEndsGroup;
+window.scarfEndLeft = scarfEndLeft;
+window.scarfEndRight = scarfEndRight;
+window.scarfFringes = [];
 
 scarfEndsGroup.rotation.x = THREE.MathUtils.degToRad(220);
     scarfEndsGroup.position.y += 0.7;
@@ -2895,6 +2899,7 @@ fringe.position.set(
 );
 
    scarfEndsGroup.add(fringe);
+    window.scarfFringes.push(fringe);
   }
 }
 
@@ -3858,6 +3863,27 @@ window.setCowMouthMood("SAD");
 
    function animate() {
   requestAnimationFrame(animate);
+     // ===== SCARF CLOTH MOVEMENT =====
+
+const scarfTime = blinkClock.getElapsedTime();
+
+// ชายผ้าซ้าย
+if (window.scarfEndLeft) {
+  window.scarfEndLeft.rotation.z =
+    -0.25 + Math.sin(scarfTime * 2.0) * 0.035;
+
+  window.scarfEndLeft.rotation.x =
+    Math.sin(scarfTime * 1.7) * 0.045;
+}
+
+// ชายผ้าขวา
+if (window.scarfEndRight) {
+  window.scarfEndRight.rotation.z =
+    0.25 + Math.sin(scarfTime * 2.0 + 1.2) * 0.035;
+
+  window.scarfEndRight.rotation.x =
+    Math.sin(scarfTime * 1.7 + 1.5) * 0.045;
+}
 
   const t = blinkClock.getElapsedTime() % 4.2;
 
