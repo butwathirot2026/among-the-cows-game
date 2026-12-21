@@ -2750,6 +2750,9 @@ const scarfGeometry = new THREE.TubeGeometry(
   false
 );
 
+// Flatten scarf cross-section
+scarfGeometry.scale(1, 1, 0.55);
+
 // ===== WRINKLES ON NECK SCARF =====
 
 const scarfPositions = scarfGeometry.attributes.position;
