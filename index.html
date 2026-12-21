@@ -522,6 +522,61 @@ body:has(.game.farm-mode) {
   object-fit: contain;
   display: block;
 }
+    /* ===== REWARD CARD IMAGE ===== */
+
+.reward-image {
+  width: 100%;
+  max-width: 180px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+  margin: 0 auto 12px;
+}
+    /* ===== REWARD CARD ===== */
+
+.reward-card {
+  width: 100%;
+  max-width: 280px;
+  margin: 20px auto;
+  padding: 16px;
+  background: #fff5e3;
+  border: 2px solid #c99b62;
+  border-radius: 18px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.reward-card h3 {
+  margin: 8px 0;
+  color: #54351f;
+  font-size: 18px;
+}
+
+.reward-card p {
+  margin: 5px 0;
+  color: #795638;
+  font-size: 14px;
+}
+
+.reward-card strong {
+  display: block;
+  margin: 10px 0;
+  color: #9a641f;
+  font-size: 17px;
+}
+    .reward-card button {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 10px;
+  background: #8b6845;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: not-allowed;
+  opacity: 0.65;
+}
     
   </style>
 </head>
@@ -666,9 +721,27 @@ body:has(.game.farm-mode) {
     <strong id="rewardsPoints">0 PTS</strong>
   </div>
 
-  <div id="rewardsList">
-    <p>รายการของรางวัล</p>
+ <div id="rewardsList">
+
+  <div class="reward-card">
+
+    <img
+      src="https://cdn.phototourl.com/anon/2026-12-21-be2f033b-0e17-43c4-bf29-d4f6b61803e5.jpg"
+      alt="ไข่ดองซีอิ๊ว"
+      class="reward-image"
+    >
+
+    <h3>ไข่ดองซีอิ๊ว</h3>
+
+    <p>1 ฟอง</p>
+
+    <strong>100 PTS</strong>
+
+    <button disabled>REDEEM</button>
+
   </div>
+
+</div>
 
   <button onclick="showPage('farm')">
     ← BACK TO FARM
