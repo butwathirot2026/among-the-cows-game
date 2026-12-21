@@ -275,7 +275,27 @@ input:focus {
   color: #91663C;
   text-align: center;
 }
+/* ===== MY LITTLE COW POINTS ===== */
 
+.points-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  margin-top: 8px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #F9EBD4, #EBD5B5);
+  border: 1px solid #D8B98F;
+  color: #80502B;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+#farmPoints {
+  font-size: 14px;
+  font-weight: 900;
+  color: #A66B20;
+}
 
 /* ชื่อฟาร์ม */
 .farm-title {
@@ -580,7 +600,13 @@ body:has(.game.farm-mode) {
 
       <p>เก็บ EXP เพื่อเพิ่ม Level</p>
     </div>
-
+    
+ <!-- POINTS -->
+    <div class="points-heading">
+      <span>🪙 MY POINTS</span>
+      <span id="farmPoints">0 PTS</span>
+    </div>
+    
   </div>
 
   <h2 class="farm-title">MY LITTLE FARM</h2>
