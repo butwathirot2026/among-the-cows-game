@@ -2779,8 +2779,12 @@ fringe.position.set(
   0.37,
   0.449
 );
+    fringe.rotation.set(
+  THREE.MathUtils.degToRad(180),
+  THREE.MathUtils.degToRad(90),
+  THREE.MathUtils.degToRad(270)
+);
 
- fringe.rotation.set(THREE.MathUtils.degToRad(180), 90, 270);
    scarfEndsGroup.add(fringe);
   }
 }
