@@ -2782,6 +2782,35 @@ const swimRingMesh = new THREE.Mesh(
 );
 
 cowSwimRing.add(swimRingMesh);
+    // ===== SWIM RING INFLATABLE CHAMBERS =====
+
+const chamberMaterial = new THREE.MeshStandardMaterial({
+  color: 0xffd600,
+  roughness: 0.18,
+  metalness: 0,
+  side: THREE.DoubleSide
+});
+
+const chamberPositions = [
+  [0, 0.42, 0],
+  [0.42, 0, 0],
+  [0, -0.42, 0],
+  [-0.42, 0, 0]
+];
+
+chamberPositions.forEach((pos) => {
+
+  const chamber = new THREE.Mesh(
+    new THREE.SphereGeometry(0.16, 24, 16),
+    chamberMaterial
+  );
+
+  chamber.position.set(pos[0], pos[1], pos[2]);
+  chamber.scale.set(1.25, 1.25, 0.85);
+
+  cowSwimRing.add(chamber);
+
+});
     // ===== SWIM RING SEAM =====
 
 const seamGeometry = new THREE.TorusGeometry(
