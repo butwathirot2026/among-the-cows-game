@@ -2893,7 +2893,7 @@ for (const side of [-1, 1]) {
     );
 
   const dx = (i - 3) * 0.025;
-const dy = -0.235;
+const dy = -0.30;
 
   
    fringe.position.set(
@@ -2903,10 +2903,10 @@ const dy = -0.235;
 );
 
     fringe.rotation.set(
-      THREE.MathUtils.degToRad(180),
-      0,
-      THREE.MathUtils.degToRad(side * -20)
-    );
+  0,
+  0,
+  THREE.MathUtils.degToRad(side * -20)
+);
 
     parent.add(fringe);
     window.scarfFringes.push(fringe);
