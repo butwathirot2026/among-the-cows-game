@@ -2773,12 +2773,29 @@ for (let i = 0; i < scarfPositions.count; i++) {
 scarfPositions.needsUpdate = true;
 scarfGeometry.computeVertexNormals();
 
+// ===== SCARF FIRST LAYER =====
+
 const scarfBody = new THREE.Mesh(
   scarfGeometry,
   scarfMaterial
 );
 
 cowScarf.add(scarfBody);
+
+
+// ===== SCARF OVERLAPPING LAYER =====
+
+const scarfLayerGeometry = scarfGeometry.clone();
+
+const scarfLayer = new THREE.Mesh(
+  scarfLayerGeometry,
+  scarfMaterial
+);
+
+scarfLayer.position.set(0, 0.035, 0.045);
+scarfLayer.rotation.z = THREE.MathUtils.degToRad(8);
+
+cowScarf.add(scarfLayer);
 
 cowScarf.visible = true;    
 
