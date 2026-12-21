@@ -2892,24 +2892,15 @@ for (const side of [-1, 1]) {
       fringeMaterial
     );
 
-    const theta = side * 0.25;
+  const dx = (i - 3) * 0.025;
+const dy = -0.235;
 
-    const dx = side * 0.05 + (i - 3) * 0.022;
-    const dy = -0.23;
-
-    const localX =
-      dx * Math.cos(theta) +
-      dy * Math.sin(theta);
-
-    const localY =
-      -dx * Math.sin(theta) +
-      dy * Math.cos(theta);
-
-    fringe.position.set(
-      localX,
-      localY,
-      -0.001
-    );
+  
+   fringe.position.set(
+  dx,
+  dy,
+  0.025
+);
 
     fringe.rotation.set(
       THREE.MathUtils.degToRad(180),
