@@ -2807,8 +2807,19 @@ const swimRingStripe = new THREE.Mesh(
   swimRingWhiteMaterial
 );
 
-swimRingStripe.rotation.z = 0;
-cowSwimRing.add(swimRingStripe);
+// ===== WHITE SWIM RING STRIPES =====
+
+for (let i = 0; i < 4; i++) {
+
+  const stripe = new THREE.Mesh(
+    stripeGeometry,
+    swimRingWhiteMaterial
+  );
+
+  stripe.rotation.z = i * Math.PI / 2;
+
+  cowSwimRing.add(stripe);
+}
     
     // ===== SWIM RING SEAM =====
 
