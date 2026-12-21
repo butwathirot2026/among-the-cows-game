@@ -2816,11 +2816,15 @@ const bellGeometry = new THREE.LatheGeometry(
 
 // ===== BELL HANGING GROUP =====
 
+const bellPivot = new THREE.Group();
+
+bellPivot.position.set(0, 0.40, 0);
+
+cowNecklace.add(bellPivot);
+
 const bellGroup = new THREE.Group();
 
-bellGroup.position.set(0, 0.40, 0);
-
-cowNecklace.add(bellGroup);
+bellPivot.add(bellGroup);
 
 // ===== BELL BODY =====
 
@@ -3503,6 +3507,12 @@ if (!window.moodCheckTime) {
 
      // ระบบแกว่งหางอัตโนมัติ
 const tailTime = blinkClock.getElapsedTime();
+     // ===== BELL SWING =====
+
+if (bellPivot) {
+  bellPivot.rotation.z =
+    Math.sin(tailTime * 1.8) * 0.045;
+}
 
      
 // ===== เปลี่ยนอารมณ์ตามเวลา =====
