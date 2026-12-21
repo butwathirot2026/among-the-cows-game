@@ -2624,6 +2624,97 @@ const bellGoldMaterial = new THREE.MeshStandardMaterial({
   roughness: 0.22
 });
     bellGoldMaterial.side = THREE.DoubleSide; 
+    
+// ===== RED GREEN TARTAN SCARF TEXTURE =====
+
+const scarfCanvas = document.createElement("canvas");
+scarfCanvas.width = 512;
+scarfCanvas.height = 512;
+
+const scarfCtx = scarfCanvas.getContext("2d");
+
+// พื้นผ้าสีแดงเข้ม
+scarfCtx.fillStyle = "#8b1825";
+scarfCtx.fillRect(0, 0, 512, 512);
+
+// ลายตารางสีเขียว
+for (let i = 0; i < 512; i += 128) {
+
+  scarfCtx.fillStyle = "rgba(20, 75, 43, 0.85)";
+  scarfCtx.fillRect(i, 0, 38, 512);
+  scarfCtx.fillRect(0, i, 512, 38);
+
+  scarfCtx.fillStyle = "rgba(15, 35, 25, 0.65)";
+  scarfCtx.fillRect(i + 38, 0, 8, 512);
+  scarfCtx.fillRect(0, i + 38, 512, 8);
+
+  scarfCtx.fillStyle = "rgba(230, 190, 130, 0.65)";
+  scarfCtx.fillRect(i + 52, 0, 4, 512);
+  scarfCtx.fillRect(0, i + 52, 512, 4);
+}
+
+const scarfTexture = new THREE.CanvasTexture(scarfCanvas);
+
+scarfTexture.wrapS = THREE.RepeatWrapping;
+scarfTexture.wrapT = THREE.RepeatWrapping;
+scarfTexture.colorSpace = THREE.SRGBColorSpace;
+
+const scarfMaterial = new THREE.MeshStandardMaterial({
+  map: scarfTexture,
+  roughness: 0.95,
+  metalness: 0,
+  side: THREE.DoubleSide
+});
+
+    
+// ===== WINTER SCARF GROUP =====
+
+const cowScarf = new THREE.Group();
+
+necklaceAnchor.add(cowScarf);
+
+// ===== SCARF WRAPPED AROUND NECK =====
+
+const scarfRadius = 0.49;
+const scarfSegments = 128;
+const scarfPoints = [];
+
+for (let i = 0; i <= scarfSegments; i++) {
+
+  const angle = (i / scarfSegments) * Math.PI * 2;
+
+  scarfPoints.push(
+    new THREE.Vector3(
+      Math.sin(angle) * scarfRadius,
+      Math.cos(angle) * scarfRadius * 0.84,
+      0
+    )
+  );
+}
+
+const scarfCurve = new THREE.CatmullRomCurve3(
+  scarfPoints,
+  true
+);
+
+const scarfGeometry = new THREE.TubeGeometry(
+  scarfCurve,
+  scarfSegments,
+  0.075,
+  12,
+  false
+);
+
+const scarfBody = new THREE.Mesh(
+  scarfGeometry,
+  scarfMaterial
+);
+
+cowScarf.add(scarfBody);
+
+window.cowScarf = cowScarf;
+
+
 
 // สร้างโซ่เป็นวงรอบคอ
 const chainRadius = 0.46;
