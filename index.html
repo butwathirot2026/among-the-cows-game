@@ -2759,9 +2759,10 @@ for (let i = 0; i < scarfPositions.count; i++) {
   const y = scarfPositions.getY(i);
   const z = scarfPositions.getZ(i);
 
-  const wrinkle =
-    Math.sin(x * 35 + y * 18) * 0.012 +
-    Math.sin(x * 60 - y * 25) * 0.006;
+ const wrinkle =
+  Math.sin(x * 35 + y * 18) * 0.020 +
+  Math.sin(x * 60 - y * 25) * 0.010 +
+  Math.sin(y * 12) * 0.012;
 
   scarfPositions.setZ(i, z + wrinkle);
 }
