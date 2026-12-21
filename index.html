@@ -2671,6 +2671,17 @@ const bellGoldMaterial = new THREE.MeshStandardMaterial({
   roughness: 0.22
 });
     bellGoldMaterial.side = THREE.DoubleSide; 
+
+    
+// ===== YELLOW INFLATABLE SWIM RING MATERIAL =====
+
+const swimRingMaterial = new THREE.MeshStandardMaterial({
+  color: 0xffd600,
+  metalness: 0,
+  roughness: 0.28,
+  side: THREE.DoubleSide
+});
+
     
 // ===== RED GREEN TARTAN SCARF TEXTURE =====
 
@@ -2749,6 +2760,35 @@ const scarfMaterial = new THREE.MeshStandardMaterial({
   metalness: 0,
   side: THREE.DoubleSide
 });
+
+    
+// ===== YELLOW SWIM RING =====
+
+const cowSwimRing = new THREE.Group();
+
+const swimRingGeometry = new THREE.TorusGeometry(
+  0.42,  // รัศมีวงแหวน
+  0.12,  // ความหนาห่วงยาง
+  20,
+  80
+);
+
+const swimRingMesh = new THREE.Mesh(
+  swimRingGeometry,
+  swimRingMaterial
+);
+
+cowSwimRing.add(swimRingMesh);
+
+// ผูกเข้ากับ Anchor
+necklaceAnchor.add(cowSwimRing);
+
+cowSwimRing.visible = true;
+
+window.cowSwimRing = cowSwimRing;
+
+console.log("YELLOW SWIM RING CREATED");
+
 
     
 // ===== WINTER SCARF GROUP =====
