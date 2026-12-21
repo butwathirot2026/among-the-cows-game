@@ -2809,7 +2809,7 @@ cowScarf.add(scarfEndsGroup);
 
 const scarfEndGeometry = new THREE.BoxGeometry(
   0.19, 0.48, 0.045,
-  12, 24, 2
+  20, 32, 4
 );
 
 const positions = scarfEndGeometry.attributes.position;
@@ -2818,11 +2818,15 @@ for (let i = 0; i < positions.count; i++) {
   const x = positions.getX(i);
   const y = positions.getY(i);
   const z = positions.getZ(i);
+const edgeSoftness = Math.pow(
+  Math.abs(x) / 0.095,
+  2
+);
 
-  const wrinkle =
-    Math.sin(y * 32 + x * 18) * 0.010 +
-    Math.sin(y * 55 - x * 25) * 0.004;
-
+const wrinkle =
+  Math.sin(y * 32 + x * 18) * 0.010 +
+  Math.sin(y * 55 - x * 25) * 0.004 +
+  Math.sin(y * 18) * edgeSoftness * 0.012;
   positions.setZ(i, z + wrinkle);
 }
 
