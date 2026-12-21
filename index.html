@@ -1281,8 +1281,7 @@ itemList.appendChild(crownItem);
       window.cowNecklace.visible = newState;
 
       if (newState) {
-        window.cowScarf.visible = false;
-        scarfItem.classList.remove("selected");
+        window.cowScarf.visible = false;    
       }
 
       necklaceItem.classList.toggle(
@@ -1333,38 +1332,6 @@ itemList.appendChild(crownItem);
     itemList.appendChild(scarfItem);
   }
 
-  // ===== SCARF ITEM =====
-
-const scarfItem = document.createElement("button");
-scarfItem.className = "wardrobe-item-card";
-
-const scarfPreview = window.captureCowScarfPreview();
-
-scarfItem.innerHTML = `
-  <img src="${scarfPreview}"
-       alt="SCARF"
-       class="wardrobe-item-preview">
-  <span>SCARF</span>
-`;
-
-scarfItem.classList.toggle(
-  "selected",
-  window.cowScarf.visible
-);
-
-scarfItem.onclick = function() {
-
-  const newState = !window.cowScarf.visible;
-
-  window.cowScarf.visible = newState;
-
-  scarfItem.classList.toggle(
-    "selected",
-    newState
-  );
-};
-
-itemList.appendChild(scarfItem);
 
   // ===== GLASSES CATEGORY =====
 
