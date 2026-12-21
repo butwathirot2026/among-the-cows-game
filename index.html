@@ -2777,50 +2777,42 @@ const swimRingGeometry = new THREE.TorusGeometry(
   32,
   120
 );
-    
-
-const swimRingMesh = new THREE.Mesh(
-  swimRingGeometry,
-  swimRingMaterial
-);
-
-cowSwimRing.add(swimRingMesh);
-    // ===== WHITE SWIM RING STRIPE MATERIAL =====
+    swimRingGeometry.clearGroups();
+    // ===== SWIM RING WHITE MATERIAL =====
 
 const swimRingWhiteMaterial = new THREE.MeshStandardMaterial({
   color: 0xffffff,
   roughness: 0.2,
   metalness: 0
 });
-    // ===== WHITE SWIM RING STRIPE =====
+    // ===== ALTERNATING SWIM RING COLORS =====
 
-const stripeGeometry = new THREE.TorusGeometry(
-  0.42,
-  0.123,
-  16,
-  32,
-  Math.PI / 2
-);
+const ringRadialSegments = 32;
+const ringTubularSegments = 120;
 
-const swimRingStripe = new THREE.Mesh(
-  stripeGeometry,
-  swimRingWhiteMaterial
-);
-
-// ===== WHITE SWIM RING STRIPES =====
+const verticesPerSegment = (ringRadialSegments + 1) * 6;
 
 for (let i = 0; i < 4; i++) {
 
-  const stripe = new THREE.Mesh(
-    stripeGeometry,
-    swimRingWhiteMaterial
+  const start = i * (ringTubularSegments / 4);
+  const count = ringTubularSegments / 4;
+
+  const materialIndex = i % 2;
+
+  swimRingGeometry.addGroup(
+    start * verticesPerSegment,
+    count * verticesPerSegment,
+    materialIndex
   );
-
-  stripe.rotation.z = i * Math.PI / 2;
-
-  cowSwimRing.add(stripe);
 }
-    
+
+const swimRingMesh = new THREE.Mesh(
+  swimRingGeometry,
+  [swimRingMaterial, swimRingWhiteMaterial]
+);
+
+cowSwimRing.add(swimRingMesh);
+   
     // ===== SWIM RING SEAM =====
 
 const seamGeometry = new THREE.TorusGeometry(
