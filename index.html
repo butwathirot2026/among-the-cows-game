@@ -1047,10 +1047,17 @@ if (!idToken) {
     document.getElementById("customer").textContent =
       "สวัสดีคุณ " + profile.displayName;
 
-   const hasCow = await loadCowProfile();
+  const hasCow = await loadCowProfile();
+
+const params = new URLSearchParams(window.location.search);
+const openPage = params.get("page");
 
 if (hasCow) {
-  showPage("farm");
+  if (openPage === "rewards") {
+    showPage("rewards");
+  } else {
+    showPage("farm");
+  }
 } else {
   showPage("welcome");
   document.getElementById("adoptButton").hidden = false;
