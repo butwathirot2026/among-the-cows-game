@@ -2725,6 +2725,8 @@ cowScarf.visible = true;
 window.cowScarf = cowScarf;
     
 // ===== SCARF HANGING ENDS =====
+    const scarfEndsGroup = new THREE.Group();
+cowScarf.add(scarfEndsGroup);
 
 const scarfEndGeometry = new THREE.BoxGeometry(
   0.19, 0.48, 0.045
@@ -2739,7 +2741,7 @@ const scarfEndLeft = new THREE.Mesh(
 scarfEndLeft.position.set(-0.22, -0.28, 0.30);
 scarfEndLeft.rotation.z = -0.12;
 
-cowScarf.add(scarfEndLeft);
+scarfEndsGroup.add(scarfEndLeft);
 
 // ชายผ้าด้านขวา
 const scarfEndRight = new THREE.Mesh(
@@ -2750,7 +2752,9 @@ const scarfEndRight = new THREE.Mesh(
 scarfEndRight.position.set(0.22, -0.28, 0.30);
 scarfEndRight.rotation.z = 0.12;
 
-cowScarf.add(scarfEndRight);
+scarfEndsGroup.add(scarfEndRight);
+
+scarfEndsGroup.rotation.x = THREE.MathUtils.degToRad(32);
 
 // ===== SCARF FRINGES =====
 
