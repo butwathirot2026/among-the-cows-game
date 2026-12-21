@@ -1248,6 +1248,44 @@ itemList.appendChild(santaItem);
 itemList.appendChild(crownItem);
 
 }
+  
+  // ===== NECKLACE CATEGORY =====
+
+  if (category === "necklace") {
+
+    const necklaceItem = document.createElement("button");
+    necklaceItem.className = "wardrobe-item-card";
+
+    const necklacePreview =
+      window.captureCowNecklacePreview();
+
+    necklaceItem.innerHTML = `
+      <img src="${necklacePreview}"
+           alt="LEATHER NECKLACE"
+           class="wardrobe-item-preview">
+      <span>LEATHER NECKLACE</span>
+    `;
+
+    necklaceItem.classList.toggle(
+      "selected",
+      window.cowNecklace.visible
+    );
+
+    necklaceItem.onclick = function() {
+
+      const newState = !window.cowNecklace.visible;
+
+      window.cowNecklace.visible = newState;
+
+      necklaceItem.classList.toggle(
+        "selected",
+        newState
+      );
+    };
+
+    itemList.appendChild(necklaceItem);
+  }
+
   // ===== GLASSES CATEGORY =====
 
 if (category === "glasses") {
@@ -3066,7 +3104,54 @@ window.captureCowboyHatPreview = function() {
   return hatPreviewRenderer.domElement.toDataURL("image/png");
 };
 
-    
+   
+// ===== CAPTURE COW NECKLACE PREVIEW =====
+
+window.captureCowNecklacePreview = function() {
+
+  const previewScene = new THREE.Scene();
+
+  previewScene.add(
+    new THREE.AmbientLight(0xffffff, 1.8)
+  );
+
+  const previewLight = new THREE.DirectionalLight(0xffffff, 2);
+  previewLight.position.set(3, 4, 6);
+  previewScene.add(previewLight);
+
+  const previewNecklace = cowNecklace.clone(true);
+
+  previewNecklace.visible = true;
+  previewNecklace.position.set(0, 0, 0);
+  previewNecklace.rotation.set(0, 0, 0);
+
+  previewScene.add(previewNecklace);
+  previewScene.updateMatrixWorld(true);
+
+  const box = new THREE.Box3().setFromObject(previewNecklace);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+
+  previewNecklace.position.sub(center);
+
+  const maxSize = Math.max(size.x, size.y, size.z);
+
+  const previewCamera = new THREE.PerspectiveCamera(
+    35, 1, 0.1, 100
+  );
+
+  const distance = (maxSize / 2) /
+    Math.tan(THREE.MathUtils.degToRad(35 / 2)) * 2.2;
+
+  previewCamera.up.set(0, 1, 0);
+  previewCamera.position.set(0, 0, distance);
+  previewCamera.lookAt(0, 0, 0);
+
+  hatPreviewRenderer.render(previewScene, previewCamera);
+
+  return hatPreviewRenderer.domElement.toDataURL("image/png");
+};
+ 
 // ===== CAPTURE SANTA HAT PREVIEW =====
 
 window.captureSantaHatPreview = function() {
