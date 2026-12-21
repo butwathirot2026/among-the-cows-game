@@ -1250,88 +1250,126 @@ itemList.appendChild(crownItem);
 }
   
  
-  // ===== NECKLACE CATEGORY =====
+ // ===== NECKLACE CATEGORY =====
 
-  if (category === "necklace") {
+if (category === "necklace") {
 
-    // ===== LEATHER NECKLACE ITEM =====
+  // ===== LEATHER NECKLACE ITEM =====
 
-    const necklaceItem = document.createElement("button");
-    necklaceItem.className = "wardrobe-item-card";
+  const necklaceItem = document.createElement("button");
+  necklaceItem.className = "wardrobe-item-card";
 
-    const necklacePreview =
-      window.captureCowNecklacePreview();
+  const necklacePreview =
+    window.captureCowNecklacePreview();
 
-    necklaceItem.innerHTML = `
-      <img src="${necklacePreview}"
-           alt="LEATHER NECKLACE"
-           class="wardrobe-item-preview">
-      <span>LEATHER NECKLACE</span>
-    `;
+  necklaceItem.innerHTML = `
+    <img src="${necklacePreview}"
+         alt="LEATHER NECKLACE"
+         class="wardrobe-item-preview">
+    <span>LEATHER NECKLACE</span>
+  `;
 
-    necklaceItem.classList.toggle(
-      "selected",
-      window.cowNecklace.visible
-    );
+  necklaceItem.classList.toggle(
+    "selected",
+    window.cowNecklace.visible
+  );
 
-    necklaceItem.onclick = function() {
+  necklaceItem.onclick = function() {
 
-      const newState = !window.cowNecklace.visible;
+    const newState = !window.cowNecklace.visible;
 
-      window.cowNecklace.visible = newState;
+    window.cowNecklace.visible = newState;
 
-      if (newState) {
-        window.cowScarf.visible = false;    
-      }
+    if (newState) {
+      window.cowScarf.visible = false;
+      window.cowSwimRing.visible = false;
+    }
 
-      necklaceItem.classList.toggle(
-        "selected",
-        newState
-      );
-    };
+    necklaceItem.classList.toggle("selected", newState);
+    scarfItem.classList.toggle("selected", false);
+    swimRingItem.classList.toggle("selected", false);
+  };
 
-    itemList.appendChild(necklaceItem);
+  itemList.appendChild(necklaceItem);
 
 
-    // ===== SCARF ITEM =====
+  // ===== SCARF ITEM =====
 
-    const scarfItem = document.createElement("button");
-    scarfItem.className = "wardrobe-item-card";
+  const scarfItem = document.createElement("button");
+  scarfItem.className = "wardrobe-item-card";
 
-    const scarfPreview = window.captureCowScarfPreview();
+  const scarfPreview = window.captureCowScarfPreview();
 
-    scarfItem.innerHTML = `
-      <img src="${scarfPreview}"
-           alt="SCARF"
-           class="wardrobe-item-preview">
-      <span>SCARF</span>
-    `;
+  scarfItem.innerHTML = `
+    <img src="${scarfPreview}"
+         alt="SCARF"
+         class="wardrobe-item-preview">
+    <span>SCARF</span>
+  `;
 
-    scarfItem.classList.toggle(
-      "selected",
-      window.cowScarf.visible
-    );
+  scarfItem.classList.toggle(
+    "selected",
+    window.cowScarf.visible
+  );
 
-    scarfItem.onclick = function() {
+  scarfItem.onclick = function() {
 
-      const newState = !window.cowScarf.visible;
+    const newState = !window.cowScarf.visible;
 
-      window.cowScarf.visible = newState;
+    window.cowScarf.visible = newState;
 
-      if (newState) {
-        window.cowNecklace.visible = false;
-        necklaceItem.classList.remove("selected");
-      }
+    if (newState) {
+      window.cowNecklace.visible = false;
+      window.cowSwimRing.visible = false;
+    }
 
-      scarfItem.classList.toggle(
-        "selected",
-        newState
-      );
-    };
+    scarfItem.classList.toggle("selected", newState);
+    necklaceItem.classList.toggle("selected", false);
+    swimRingItem.classList.toggle("selected", false);
+  };
 
-    itemList.appendChild(scarfItem);
-  }
+  itemList.appendChild(scarfItem);
 
+
+  // ===== DUCK SWIM RING ITEM =====
+
+  const swimRingItem = document.createElement("button");
+  swimRingItem.className = "wardrobe-item-card";
+
+  const swimRingPreview =
+    window.captureCowSwimRingPreview();
+
+  swimRingItem.innerHTML = `
+    <img src="${swimRingPreview}"
+         alt="DUCK SWIM RING"
+         class="wardrobe-item-preview">
+    <span>DUCK SWIM RING</span>
+  `;
+
+  swimRingItem.classList.toggle(
+    "selected",
+    window.cowSwimRing.visible
+  );
+
+  swimRingItem.onclick = function() {
+
+    const newState = !window.cowSwimRing.visible;
+
+    window.cowSwimRing.visible = newState;
+
+    if (newState) {
+      window.cowNecklace.visible = false;
+      window.cowScarf.visible = false;
+    }
+
+    swimRingItem.classList.toggle("selected", newState);
+    necklaceItem.classList.toggle("selected", false);
+    scarfItem.classList.toggle("selected", false);
+  };
+
+  itemList.appendChild(swimRingItem);
+
+}
 
   // ===== GLASSES CATEGORY =====
 
@@ -3692,6 +3730,52 @@ window.captureCowScarfPreview = function() {
   const size = box.getSize(new THREE.Vector3());
 
   previewScarf.position.sub(center);
+
+  const maxSize = Math.max(size.x, size.y, size.z);
+
+  const previewCamera = new THREE.PerspectiveCamera(
+    35, 1, 0.1, 100
+  );
+
+  const distance = (maxSize / 2) /
+    Math.tan(THREE.MathUtils.degToRad(35 / 2)) * 2.2;
+
+  previewCamera.up.set(0, 0, 1);
+  previewCamera.position.set(0, distance, 0.1);
+  previewCamera.lookAt(0, 0, 0);
+
+  hatPreviewRenderer.render(previewScene, previewCamera);
+
+  return hatPreviewRenderer.domElement.toDataURL("image/png");
+};
+
+    // ===== CAPTURE COW SWIM RING PREVIEW =====
+
+window.captureCowSwimRingPreview = function() {
+
+  const previewScene = new THREE.Scene();
+
+  previewScene.add(
+    new THREE.AmbientLight(0xffffff, 1.8)
+  );
+
+  const previewLight = new THREE.DirectionalLight(0xffffff, 2);
+  previewLight.position.set(3, 4, 6);
+  previewScene.add(previewLight);
+
+  const previewSwimRing = cowSwimRing.clone(true);
+
+  previewSwimRing.visible = true;
+  previewSwimRing.position.set(0, 0, 0);
+
+  previewScene.add(previewSwimRing);
+  previewScene.updateMatrixWorld(true);
+
+  const box = new THREE.Box3().setFromObject(previewSwimRing);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+
+  previewSwimRing.position.sub(center);
 
   const maxSize = Math.max(size.x, size.y, size.z);
 
