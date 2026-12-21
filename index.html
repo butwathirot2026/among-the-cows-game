@@ -2892,21 +2892,15 @@ for (const side of [-1, 1]) {
       fringeMaterial
     );
 
-  const dx = (i - 3) * 0.025;
-const dy = -0.24;
+ const dx = (i - 3) * 0.025;
 
-  
-   fringe.position.set(
+fringe.position.set(
   dx,
-  dy,
+  -0.295,
   0.025
 );
 
-    fringe.rotation.set(
-  0,
-  0,
-  THREE.MathUtils.degToRad(side * -20)
-);
+fringe.rotation.set(0, 0, 0);
 
     parent.add(fringe);
     window.scarfFringes.push(fringe);
