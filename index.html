@@ -1249,9 +1249,12 @@ itemList.appendChild(crownItem);
 
 }
   
+ 
   // ===== NECKLACE CATEGORY =====
 
   if (category === "necklace") {
+
+    // ===== LEATHER NECKLACE ITEM =====
 
     const necklaceItem = document.createElement("button");
     necklaceItem.className = "wardrobe-item-card";
@@ -1277,6 +1280,11 @@ itemList.appendChild(crownItem);
 
       window.cowNecklace.visible = newState;
 
+      if (newState) {
+        window.cowScarf.visible = false;
+        scarfItem.classList.remove("selected");
+      }
+
       necklaceItem.classList.toggle(
         "selected",
         newState
@@ -1284,7 +1292,47 @@ itemList.appendChild(crownItem);
     };
 
     itemList.appendChild(necklaceItem);
+
+
+    // ===== SCARF ITEM =====
+
+    const scarfItem = document.createElement("button");
+    scarfItem.className = "wardrobe-item-card";
+
+    const scarfPreview = window.captureCowScarfPreview();
+
+    scarfItem.innerHTML = `
+      <img src="${scarfPreview}"
+           alt="SCARF"
+           class="wardrobe-item-preview">
+      <span>SCARF</span>
+    `;
+
+    scarfItem.classList.toggle(
+      "selected",
+      window.cowScarf.visible
+    );
+
+    scarfItem.onclick = function() {
+
+      const newState = !window.cowScarf.visible;
+
+      window.cowScarf.visible = newState;
+
+      if (newState) {
+        window.cowNecklace.visible = false;
+        necklaceItem.classList.remove("selected");
+      }
+
+      scarfItem.classList.toggle(
+        "selected",
+        newState
+      );
+    };
+
+    itemList.appendChild(scarfItem);
   }
+
   // ===== SCARF ITEM =====
 
 const scarfItem = document.createElement("button");
