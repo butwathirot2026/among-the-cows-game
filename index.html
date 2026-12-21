@@ -2672,16 +2672,77 @@ const bellGoldMaterial = new THREE.MeshStandardMaterial({
 });
     bellGoldMaterial.side = THREE.DoubleSide; 
 
+    // ===== DUCK PRINT TEXTURE =====
+
+const duckCanvas = document.createElement("canvas");
+duckCanvas.width = 512;
+duckCanvas.height = 512;
+
+const duckCtx = duckCanvas.getContext("2d");
+
+// พื้นหลังโปร่งใส
+duckCtx.clearRect(0, 0, 512, 512);
+
+// วาดเป็ดหลายตัว
+function drawDuck(x, y, scale = 1) {
+
+  duckCtx.save();
+  duckCtx.translate(x, y);
+  duckCtx.scale(scale, scale);
+
+  // ลำตัว
+  duckCtx.fillStyle = "#ffeb3b";
+  duckCtx.beginPath();
+  duckCtx.ellipse(0, 0, 19, 14, 0, 0, Math.PI * 2);
+  duckCtx.fill();
+
+  // หัว
+  duckCtx.beginPath();
+  duckCtx.arc(12, -13, 11, 0, Math.PI * 2);
+  duckCtx.fill();
+
+  // ปาก
+  duckCtx.fillStyle = "#ff8f00";
+  duckCtx.beginPath();
+  duckCtx.moveTo(21, -13);
+  duckCtx.lineTo(31, -10);
+  duckCtx.lineTo(21, -7);
+  duckCtx.closePath();
+  duckCtx.fill();
+
+  // ตา
+  duckCtx.fillStyle = "#292929";
+  duckCtx.beginPath();
+  duckCtx.arc(15, -16, 1.8, 0, Math.PI * 2);
+  duckCtx.fill();
+
+  duckCtx.restore();
+}
+
+// จัดเรียงเป็ดหลายตัว
+for (let y = 50; y < 512; y += 110) {
+  for (let x = 45; x < 512; x += 110) {
+    drawDuck(x, y, 1);
+  }
+}
+
+const duckTexture = new THREE.CanvasTexture(duckCanvas);
+duckTexture.colorSpace = THREE.SRGBColorSpace;
+duckTexture.wrapS = THREE.RepeatWrapping;
+duckTexture.wrapT = THREE.RepeatWrapping;
+duckTexture.repeat.set(2, 1);
+
     
 // ===== YELLOW INFLATABLE SWIM RING MATERIAL =====
 
 const swimRingMaterial = new THREE.MeshStandardMaterial({
   color: 0xffd600,
+  map: duckTexture,
   metalness: 0,
   roughness: 0.18,
   side: THREE.DoubleSide
 });
-
+  
     
 // ===== RED GREEN TARTAN SCARF TEXTURE =====
 
