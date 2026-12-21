@@ -2770,20 +2770,20 @@ for (const side of [-1, 1]) {
 
     const fringe = new THREE.Mesh(
       new THREE.CylinderGeometry(
-        0.006, 0.004, 0.09, 6
+        0.006, 0.004, 0.12, 6
       ),
       fringeMaterial
     );
 
-    fringe.position.set(
-      side * 0.22 + (i - 3) * 0.022,
-      -0.565,
-      0.30
-    );
+   fringe.position.set(
+  side * 0.22 + (i - 3) * 0.022,
+  -0.25,
+  0.30
+);
 
     fringe.rotation.z = (i - 3) * 0.035;
 
-    cowScarf.add(fringe);
+   scarfEndsGroup.add(fringe);
   }
 }
 
