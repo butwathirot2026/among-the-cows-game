@@ -3884,6 +3884,22 @@ if (window.scarfEndRight) {
   window.scarfEndRight.rotation.x =
     Math.sin(scarfTime * 1.7 + 1.5) * 0.045;
 }
+     // ===== SCARF FRINGE MOVEMENT =====
+
+if (window.scarfFringes) {
+  window.scarfFringes.forEach((fringe, i) => {
+
+    fringe.rotation.z =
+      THREE.MathUtils.degToRad(
+        (i % 7 - 3) * -20
+      ) +
+      Math.sin(scarfTime * 3 + i * 0.8) * 0.12;
+
+    fringe.rotation.x =
+      Math.sin(scarfTime * 2.5 + i * 0.6) * 0.10;
+
+  });
+}
 
   const t = blinkClock.getElapsedTime() % 4.2;
 
