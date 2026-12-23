@@ -1885,6 +1885,14 @@ console.log(
   "PINK SHIRT BODY FOUND:",
   !!window.cowPinkShirtBody
 );
+    window.cowPinkShirtBody.updateMatrixWorld(true);
+
+const shirtBodyBox = new THREE.Box3().setFromObject(
+  window.cowPinkShirtBody
+);
+
+console.log("SHIRT BODY MIN:", shirtBodyBox.min);
+console.log("SHIRT BODY MAX:", shirtBodyBox.max);
    scene.add(cow);
     // ===== COW NECK POSITION DATA =====
 
