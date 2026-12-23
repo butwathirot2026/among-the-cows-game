@@ -1904,7 +1904,9 @@ const outfitBody = new THREE.Mesh(
   pinkFurMaterial
 );
 
-outfitBody.position.set(0, 0, 1.15);
+outfitBody.position.set(0, 0, 1.55);
+    outfitBody.renderOrder = 2;
+outfitBody.material.side = THREE.DoubleSide;
 
 pinkCowOutfit.add(outfitBody);
 
