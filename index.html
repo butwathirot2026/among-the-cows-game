@@ -1905,6 +1905,36 @@ const shirtBodyMesh = new THREE.Mesh(
 
 shirtBodyMesh.position.set(0, 0, 1.15);
 pinkShirtGroup.add(shirtBodyMesh);
+    // ===== PINK T-SHIRT SHORT SLEEVES =====
+
+const sleeveGeometry = new THREE.CylinderGeometry(
+  0.25,
+  0.30,
+  0.55,
+  32,
+  1,
+  true
+);
+
+// แขนเสื้อซ้าย
+const leftSleeve = new THREE.Mesh(
+  sleeveGeometry,
+  shirtMaterial
+);
+
+leftSleeve.rotation.z = -Math.PI / 2;
+leftSleeve.position.set(-0.78, 0, 1.48);
+pinkShirtGroup.add(leftSleeve);
+
+// แขนเสื้อขวา
+const rightSleeve = new THREE.Mesh(
+  sleeveGeometry.clone(),
+  shirtMaterial
+);
+
+rightSleeve.rotation.z = -Math.PI / 2;
+rightSleeve.position.set(0.78, 0, 1.48);
+pinkShirtGroup.add(rightSleeve);
 
 // บันทึกเสื้อไว้
 window.cowPinkShirt = pinkShirtGroup;
