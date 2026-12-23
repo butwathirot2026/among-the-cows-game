@@ -1724,6 +1724,38 @@ if (container) {
   function (gltf) {
     const cow = gltf.scene;
     window.cow = cow;
+    // ===== COW BODY DIMENSION CHECK =====
+
+cow.updateMatrixWorld(true);
+
+const cowBox = new THREE.Box3().setFromObject(cow);
+
+const cowSize = new THREE.Vector3();
+cowBox.getSize(cowSize);
+
+const cowCenter = new THREE.Vector3();
+cowBox.getCenter(cowCenter);
+
+console.log("===== COW DIMENSIONS =====");
+console.log("SIZE:", cowSize);
+console.log("CENTER:", cowCenter);
+console.log("MIN:", cowBox.min);
+console.log("MAX:", cowBox.max);
+
+cow.traverse((obj) => {
+  if (obj.isMesh) {
+    const box = new THREE.Box3().setFromObject(obj);
+    const size = new THREE.Vector3();
+    box.getSize(size);
+
+    console.log(
+      "COW PART:",
+      obj.name,
+      "SIZE:",
+      size
+    );
+  }
+});
 
     // เก็บรูปทรงปากต้นฉบับไว้สำหรับเปลี่ยน Mood
 window.cowMouthOriginals = new Map();
