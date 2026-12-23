@@ -1909,7 +1909,43 @@ pinkShirtGroup.add(shirtBodyMesh);
 
 // บันทึกเสื้อไว้
 window.cowPinkShirt = pinkShirtGroup;
-window.cowPinkShirt.visible = true;
+window.cowPinkShirt.visible = false;
+    // ===== PINK FLUFFY COW OUTFIT =====
+
+const pinkCowOutfit = new THREE.Group();
+pinkCowOutfit.name = "Pink_Fluffy_Cow_Outfit";
+
+const pinkFurMaterial = new THREE.MeshStandardMaterial({
+  color: 0xf4a6c8,
+  roughness: 1,
+  metalness: 0
+});
+
+// ชุดคลุมลำตัว
+const outfitBodyGeometry = new THREE.SphereGeometry(
+  1,
+  48,
+  32
+);
+
+outfitBodyGeometry.scale(0.78, 0.96, 0.57);
+
+const outfitBody = new THREE.Mesh(
+  outfitBodyGeometry,
+  pinkFurMaterial
+);
+
+outfitBody.position.set(0, 0, 1.15);
+
+pinkCowOutfit.add(outfitBody);
+
+// เก็บชุดไว้สำหรับระบบ Wardrobe
+window.pinkCowOutfit = pinkCowOutfit;
+window.pinkCowOutfit.visible = true;
+
+cow.add(window.pinkCowOutfit);
+
+console.log("PINK COW OUTFIT CREATED");
 
 cow.add(window.cowPinkShirt);
 
