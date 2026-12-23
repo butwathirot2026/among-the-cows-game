@@ -1874,6 +1874,44 @@ console.log("COW EYE DATA:", window.cowEyeData);
 // ===== PINK FLUFFY T-SHIRT SETUP =====
 
 window.cowPinkShirt = null;
+    // ===== PINK FLUFFY T-SHIRT 3D MODEL =====
+
+const pinkShirtGroup = new THREE.Group();
+pinkShirtGroup.name = "Pink_Fluffy_T_Shirt";
+
+// เสื้อใช้แกน Z เป็นแนวตั้ง
+const shirtMaterial = new THREE.MeshStandardMaterial({
+  color: 0xf4a6c8,
+  roughness: 1,
+  metalness: 0
+});
+
+// ลำตัวเสื้อทดลอง
+const shirtBodyGeometry = new THREE.CylinderGeometry(
+  0.76,
+  0.76,
+  1.15,
+  48,
+  1,
+  true
+);
+
+// หมุนให้แกนทรงกระบอกตั้งตามแกน Z
+shirtBodyGeometry.rotateX(Math.PI / 2);
+
+const shirtBodyMesh = new THREE.Mesh(
+  shirtBodyGeometry,
+  shirtMaterial
+);
+
+shirtBodyMesh.position.set(0, 0, 1.15);
+pinkShirtGroup.add(shirtBodyMesh);
+
+// บันทึกเสื้อไว้
+window.cowPinkShirt = pinkShirtGroup;
+window.cowPinkShirt.visible = false;
+
+cow.add(window.cowPinkShirt);
 
 cow.traverse((obj) => {
   if (obj.isMesh && obj.name === "Body_cream") {
