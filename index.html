@@ -1870,7 +1870,21 @@ console.log("COW EYE DATA:", window.cowEyeData);
         );
       }
     });
+    
+// ===== PINK FLUFFY T-SHIRT SETUP =====
 
+window.cowPinkShirt = null;
+
+cow.traverse((obj) => {
+  if (obj.isMesh && obj.name === "Body_cream") {
+    window.cowPinkShirtBody = obj;
+  }
+});
+
+console.log(
+  "PINK SHIRT BODY FOUND:",
+  !!window.cowPinkShirtBody
+);
    scene.add(cow);
     // ===== COW NECK POSITION DATA =====
 
