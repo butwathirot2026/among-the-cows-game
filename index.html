@@ -1724,59 +1724,38 @@ if (container) {
   function (gltf) {
     const cow = gltf.scene;
     window.cow = cow;
-    // ===== COW BODY DIMENSION CHECK =====
+    // ===== DEBUG COW MESHES =====
 
-cow.updateMatrixWorld(true);
+window.cow.updateMatrixWorld(true);
 
-const cowBox = new THREE.Box3().setFromObject(cow);
+let meshCount = 0;
 
-const cowSize = new THREE.Vector3();
-cowBox.getSize(cowSize);
+window.cow.traverse((obj) => {
 
-const cowCenter = new THREE.Vector3();
-cowBox.getCenter(cowCenter);
+  if (!obj.isMesh) return;
 
-console.log("===== COW DIMENSIONS =====");
-console.log("SIZE:", cowSize);
-console.log("CENTER:", cowCenter);
-console.log("MIN:", cowBox.min);
-console.log("MAX:", cowBox.max);
+  meshCount++;
 
-cow.traverse((obj) => {
-  if (obj.isMesh) {
-    const box = new THREE.Box3().setFromObject(obj);
-    const size = new THREE.Vector3();
-    box.getSize(size);
+  const box = new THREE.Box3().setFromObject(obj);
+  const size = new THREE.Vector3();
+  const center = new THREE.Vector3();
 
-    console.log(
-      "COW PART:",
-      obj.name,
-      "SIZE:",
-      size
-    );
-  }
-});
-     // ===== FIND COW BODY MESH =====
+  box.getSize(size);
+  box.getCenter(center);
 
-  cow.traverse((obj) => {
-    if (!obj.isMesh) return;
-
-    const box = new THREE.Box3().setFromObject(obj);
-    const size = new THREE.Vector3();
-    const center = new THREE.Vector3();
-
-    box.getSize(size);
-    box.getCenter(center);
-
-    console.log("MESH:", obj.name, {
-      x: size.x,
-      y: size.y,
-      z: size.z,
-      centerX: center.x,
-      centerY: center.y,
-      centerZ: center.z
-    });
+  console.log("COW MESH #" + meshCount, {
+    name: obj.name,
+    sizeX: size.x,
+    sizeY: size.y,
+    sizeZ: size.z,
+    centerX: center.x,
+    centerY: center.y,
+    centerZ: center.z
   });
+
+});
+
+console.log("TOTAL COW MESHES:", meshCount);
 
     // เก็บรูปทรงปากต้นฉบับไว้สำหรับเปลี่ยน Mood
 window.cowMouthOriginals = new Map();
