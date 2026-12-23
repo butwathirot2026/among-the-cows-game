@@ -1885,15 +1885,19 @@ const pinkFurMaterial = new THREE.MeshStandardMaterial({
   roughness: 1,
   metalness: 0
 });
+// ===== PINK OUTFIT BODY SHAPE =====
 
-// ชุดคลุมลำตัว
-const outfitBodyGeometry = new THREE.SphereGeometry(
+const outfitBodyGeometry = new THREE.CylinderGeometry(
+  0.68,  // รัศมีด้านบน
+  0.68,  // รัศมีด้านล่าง
+  1.85,  // ความยาวลำตัว
+  64,
   1,
-  48,
-  32
+  true
 );
 
-outfitBodyGeometry.scale(0.78, 1.12, 0.62);
+// หมุนแกนให้แนวยาวของชุดอยู่ตามแกน Y
+outfitBodyGeometry.rotateX(Math.PI / 2);
 
 const outfitBody = new THREE.Mesh(
   outfitBodyGeometry,
@@ -1901,15 +1905,28 @@ const outfitBody = new THREE.Mesh(
 );
 
 outfitBody.position.set(0, 0, 1.15);
-    
 
 pinkCowOutfit.add(outfitBody);
+
+
+
+
+
+
 
 // เก็บชุดไว้สำหรับระบบ Wardrobe
 window.pinkCowOutfit = pinkCowOutfit;
 window.pinkCowOutfit.visible = true;
 
 cow.add(window.pinkCowOutfit);
+
+    cow.updateMatrixWorld(true);
+window.pinkCowOutfit.updateMatrixWorld(true);
+
+console.log(
+  "PINK OUTFIT BOX:",
+  new THREE.Box3().setFromObject(window.pinkCowOutfit)
+);
 
 console.log("PINK COW OUTFIT CREATED");
 
