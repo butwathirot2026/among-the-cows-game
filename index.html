@@ -1875,83 +1875,15 @@ console.log("COW EYE DATA:", window.cowEyeData);
 
 window.cowPinkShirt = null;
  
-    // ===== PINK FLUFFY COW OUTFIT =====
-
-const pinkCowOutfit = new THREE.Group();
-pinkCowOutfit.name = "Pink_Fluffy_Cow_Outfit";
-
-const pinkFurMaterial = new THREE.MeshStandardMaterial({
-  color: 0xf4a6c8,
-  roughness: 1,
-  metalness: 0
-});
-// ===== PINK OUTFIT BODY SHAPE =====
-
-const outfitBodyGeometry = new THREE.CylinderGeometry(
-  0.68,  // รัศมีด้านบน
-  0.68,  // รัศมีด้านล่าง
-  1.85,  // ความยาวลำตัว
-  64,
-  1,
-  true
-);
-
-// หมุนแกนให้แนวยาวของชุดอยู่ตามแกน Y
-outfitBodyGeometry.rotateX(Math.PI / 2);
-
-const outfitBody = new THREE.Mesh(
-  outfitBodyGeometry,
-  pinkFurMaterial
-);
-
-outfitBody.position.set(0, 0, 1.55);
-    outfitBody.renderOrder = 2;
-outfitBody.material.side = THREE.DoubleSide;
-
-pinkCowOutfit.add(outfitBody);
+ 
 
 
 
 
 
+ 
 
 
-// เก็บชุดไว้สำหรับระบบ Wardrobe
-window.pinkCowOutfit = pinkCowOutfit;
-window.pinkCowOutfit.visible = true;
-
-cow.add(window.pinkCowOutfit);
-
-    cow.updateMatrixWorld(true);
-window.pinkCowOutfit.updateMatrixWorld(true);
-
-console.log(
-  "PINK OUTFIT BOX:",
-  new THREE.Box3().setFromObject(window.pinkCowOutfit)
-);
-
-console.log("PINK COW OUTFIT CREATED");
-
-
-
-cow.traverse((obj) => {
-  if (obj.isMesh && obj.name === "Body_cream") {
-    window.cowPinkShirtBody = obj;
-  }
-});
-
-console.log(
-  "PINK SHIRT BODY FOUND:",
-  !!window.cowPinkShirtBody
-);
-    window.cowPinkShirtBody.updateMatrixWorld(true);
-
-const shirtBodyBox = new THREE.Box3().setFromObject(
-  window.cowPinkShirtBody
-);
-
-console.log("SHIRT BODY MIN:", shirtBodyBox.min);
-console.log("SHIRT BODY MAX:", shirtBodyBox.max);
    scene.add(cow);
     // ===== COW NECK POSITION DATA =====
 
