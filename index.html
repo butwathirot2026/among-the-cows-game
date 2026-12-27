@@ -190,6 +190,81 @@ input:focus {
   text-align: left;
 }
 
+    /* ===== CARE STATUS ===== */
+
+.care-status {
+  position: absolute;
+  top: 60px;
+  right: 20px;
+  z-index: 2;
+  width: 160px;
+  padding: 10px;
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    #FFF5E3,
+    #EBCB9F
+  );
+  color: #593719;
+  border: 2px solid #A96D37;
+  box-shadow:
+    0 6px 0 #875329,
+    0 10px 18px rgba(0, 0, 0, 0.25);
+}
+
+.care-status h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 900;
+  text-align: center;
+  color: #653B1D;
+}
+
+.care-item {
+  margin-bottom: 12px;
+}
+
+.care-item > span {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 900;
+  color: #80502B;
+}
+
+.care-item > span:nth-child(2) {
+  float: right;
+}
+
+.care-bar {
+  clear: both;
+  height: 9px;
+  margin-top: 5px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #CDB28F;
+  border: 1px solid #B18A5E;
+}
+
+#happinessBar,
+#fullnessBar,
+#cleanlinessBar {
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+}
+
+#happinessBar {
+  background: #55B879;
+}
+
+#fullnessBar {
+  background: #E9AC43;
+}
+
+#cleanlinessBar {
+  background: #55A9D6;
+}
+
 /* ส่วนโปรไฟล์วัว */
 .cow-profile {
   padding: 5px 6px 8px;
@@ -663,6 +738,37 @@ body:has(.game.farm-mode) {
 
   
   </div>
+
+  <!-- CARE STATUS -->
+<div class="care-status">
+
+  <h3>🐮 CARE STATUS</h3>
+
+  <div class="care-item">
+    <span>😊 HAPPINESS</span>
+    <span id="happinessValue">100%</span>
+    <div class="care-bar">
+      <div id="happinessBar"></div>
+    </div>
+  </div>
+
+  <div class="care-item">
+    <span>🍎 FULLNESS</span>
+    <span id="fullnessValue">100%</span>
+    <div class="care-bar">
+      <div id="fullnessBar"></div>
+    </div>
+  </div>
+
+  <div class="care-item">
+    <span>🧼 CLEANLINESS</span>
+    <span id="cleanlinessValue">100%</span>
+    <div class="care-bar">
+      <div id="cleanlinessBar"></div>
+    </div>
+  </div>
+
+</div>
 
   <h2 class="farm-title">MY LITTLE FARM</h2>
 
